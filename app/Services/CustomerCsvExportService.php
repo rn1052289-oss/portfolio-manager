@@ -4,12 +4,15 @@ namespace App\Services;
 
 use App\Models\Customer;
 use App\Models\User;
+use App\Services\Concerns\SanitizesCsvValues;
 use Illuminate\Database\Eloquent\Builder;
 use RuntimeException;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class CustomerCsvExportService
 {
+    use SanitizesCsvValues;
+
     /**
      * ExcelにUTF-8として認識させるためのBOMです。
      */
@@ -59,8 +62,7 @@ class CustomerCsvExportService
                      * 500件ずつ取得してCSVへ書き込みます。
                      */
                     foreach (
-                        $this->makeExportQuery($user)->lazy(500)
-                        as $customer
+                        $this->makeExportQuery($user)->lazy(500) as $customer
                     ) {
                         $this->writeCustomerRow(
                             $handle,
@@ -105,7 +107,7 @@ class CustomerCsvExportService
                 'customers.updated_at',
             ])
             ->withCount([
-                'projects' => fn(Builder $query) => $query
+                'projects' => fn (Builder $query) => $query
                     ->where('user_id', $user->id),
             ])
             ->orderByDesc('customers.updated_at')
@@ -256,7 +258,7 @@ class CustomerCsvExportService
     private function makeCustomerCode(
         Customer $customer
     ): string {
-        return 'CUS-' . str_pad(
+        return 'CUS-'.str_pad(
             (string) $customer->id,
             4,
             '0',
@@ -285,67 +287,7 @@ class CustomerCsvExportService
             return '';
         }
 
-        return "'" . $value;
-    }
-
-    /**
-     * CSVインジェクション対策を行います。
-     *
-     * Excelが数式として解釈する可能性がある値には、
-     * 先頭へシングルクォートを付けます。
-     */
-    private function sanitizeCsvValue(
-        mixed $value
-    ): string {
-        if ($value === null) {
-            return '';
-        }
-
-        $value = (string) $value;
-
-        if ($value === '') {
-            return '';
-        }
-
-        /*
-         * Windows・macOSなどで異なる改行コードを
-         * LFへ統一します。
-         *
-         * セル内改行はfputcsv()が適切に処理します。
-         */
-        $value = str_replace(
-            ["\r\n", "\r"],
-            "\n",
-            $value
-        );
-
-        /*
-         * 空白や改行の後ろに数式記号がある場合も
-         * 検出できるようにします。
-         */
-        $trimmedValue = ltrim($value);
-
-        if ($trimmedValue === '') {
-            return $value;
-        }
-
-        $firstCharacter = mb_substr(
-            $trimmedValue,
-            0,
-            1
-        );
-
-        if (
-            in_array(
-                $firstCharacter,
-                ['=', '+', '-', '@'],
-                true
-            )
-        ) {
-            return "'" . $value;
-        }
-
-        return $value;
+        return "'".$value;
     }
 
     /**

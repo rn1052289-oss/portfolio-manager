@@ -4,12 +4,15 @@ namespace App\Services;
 
 use App\Models\Project;
 use App\Models\User;
+use App\Services\Concerns\SanitizesCsvValues;
 use Illuminate\Database\Eloquent\Builder;
 use RuntimeException;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class ProjectCsvExportService
 {
+    use SanitizesCsvValues;
+
     /**
      * CSVに出力する案件ステータスの日本語表示です。
      *
@@ -229,50 +232,6 @@ class ProjectCsvExportService
         return $project->tags
             ->pluck('name')
             ->implode(' / ');
-    }
-
-    /**
-     * CSVインジェクション対策を行います。
-     *
-     * Excelなどが数式として解釈する可能性のある
-     * 先頭文字を持つ値には、先頭へシングルクォートを付けます。
-     */
-    private function sanitizeCsvValue(
-        mixed $value
-    ): string {
-        if ($value === null) {
-            return '';
-        }
-
-        $value = (string) $value;
-
-        if ($value === '') {
-            return '';
-        }
-
-        $trimmedValue = ltrim($value);
-
-        if ($trimmedValue === '') {
-            return $value;
-        }
-
-        $firstCharacter = mb_substr(
-            $trimmedValue,
-            0,
-            1
-        );
-
-        if (
-            in_array(
-                $firstCharacter,
-                ['=', '+', '-', '@'],
-                true
-            )
-        ) {
-            return "'".$value;
-        }
-
-        return $value;
     }
 
     /**

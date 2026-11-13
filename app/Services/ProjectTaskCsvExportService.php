@@ -5,12 +5,15 @@ namespace App\Services;
 use App\Models\Project;
 use App\Models\Task;
 use App\Models\User;
+use App\Services\Concerns\SanitizesCsvValues;
 use Illuminate\Database\Eloquent\Builder;
 use RuntimeException;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class ProjectTaskCsvExportService
 {
+    use SanitizesCsvValues;
+
     /**
      * ExcelにUTF-8として認識させるためのBOMです。
      */
@@ -313,7 +316,7 @@ class ProjectTaskCsvExportService
     private function makeTaskCode(
         Task $task
     ): string {
-        return 'TSK-' . str_pad(
+        return 'TSK-'.str_pad(
             (string) $task->id,
             4,
             '0',
@@ -329,7 +332,7 @@ class ProjectTaskCsvExportService
     private function makeProjectCode(
         Project $project
     ): string {
-        return 'WEB-' . str_pad(
+        return 'WEB-'.str_pad(
             (string) $project->id,
             4,
             '0',
@@ -343,7 +346,7 @@ class ProjectTaskCsvExportService
     private function makeStatusLabel(
         mixed $status
     ): string {
-        if (!is_string($status)) {
+        if (! is_string($status)) {
             return '';
         }
 
@@ -357,72 +360,12 @@ class ProjectTaskCsvExportService
     private function makePriorityLabel(
         mixed $priority
     ): string {
-        if (!is_string($priority)) {
+        if (! is_string($priority)) {
             return '';
         }
 
         return self::PRIORITY_LABELS[$priority]
             ?? $this->sanitizeCsvValue($priority);
-    }
-
-    /**
-     * CSVインジェクション対策を行います。
-     *
-     * Excelが数式として解釈する可能性がある値には、
-     * 先頭へシングルクォートを付けます。
-     */
-    private function sanitizeCsvValue(
-        mixed $value
-    ): string {
-        if ($value === null) {
-            return '';
-        }
-
-        $value = (string) $value;
-
-        if ($value === '') {
-            return '';
-        }
-
-        /*
-         * Windows・macOSなどで異なる改行コードを
-         * LFへ統一します。
-         *
-         * セル内改行はfputcsv()が適切に処理します。
-         */
-        $value = str_replace(
-            ["\r\n", "\r"],
-            "\n",
-            $value
-        );
-
-        /*
-         * 先頭に空白や改行を置いてから
-         * 数式記号を書くパターンも検出します。
-         */
-        $trimmedValue = ltrim($value);
-
-        if ($trimmedValue === '') {
-            return $value;
-        }
-
-        $firstCharacter = mb_substr(
-            $trimmedValue,
-            0,
-            1
-        );
-
-        if (
-            in_array(
-                $firstCharacter,
-                ['=', '+', '-', '@'],
-                true
-            )
-        ) {
-            return "'" . $value;
-        }
-
-        return $value;
     }
 
     /**
