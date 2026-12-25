@@ -10,12 +10,15 @@
                 <span class="auth-logo__text">ClientWork Manager</span>
             </div>
 
-            <p class="auth-card__label">Welcome back</p>
             <h1 class="auth-card__title">ログイン</h1>
             <p class="auth-card__lead">
                 案件・顧客・タスクをまとめて管理しましょう。
             </p>
         </div>
+
+        @if (session('status'))
+            <p class="auth-status" role="status">{{ session('status') }}</p>
+        @endif
 
         @if ($errors->any())
             <div class="auth-alert" role="alert">
@@ -56,6 +59,8 @@
                     <input type="checkbox" name="remember" value="1" class="form-check__input">
                     <span>ログイン状態を保持する</span>
                 </label>
+
+                <a href="{{ route('password.request') }}" class="auth-form__link">パスワードを忘れた方</a>
             </div>
 
             <button type="submit" class="auth-button">
