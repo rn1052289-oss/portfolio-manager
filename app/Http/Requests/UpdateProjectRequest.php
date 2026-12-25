@@ -1,8 +1,10 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Http\Requests;
 
-class UpdateProjectRequest extends StoreProjectRequest
+final class UpdateProjectRequest extends StoreProjectRequest
 {
     public function authorize(): bool
     {

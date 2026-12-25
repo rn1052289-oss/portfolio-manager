@@ -32,12 +32,8 @@ class StoreCustomerRequest extends FormRequest
                 'string',
                 'max:255',
                 Rule::unique('customers', 'name')
-                    ->where(function ($query) {
-                        $query->where(
-                            'user_id',
-                            $this->user()->id
-                        );
-                    }),
+                    ->where('user_id', $this->user()->id)
+                    ->ignore($this->route('customer')),
             ],
 
             'contact_name' => [
