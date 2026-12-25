@@ -282,8 +282,8 @@
 
                         @if ($invoice->paid_at !== null)
                             <p class="invoice-payment-result__date">
-                                入金確認日時：
-                                {{ $invoice->paid_at->format('Y年m月d日 H:i') }}
+                                入金日：
+                                {{ $invoice->paid_at->format('Y年n月j日') }}
                             </p>
                         @endif
                     </section>

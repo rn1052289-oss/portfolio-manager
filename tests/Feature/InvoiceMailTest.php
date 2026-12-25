@@ -10,9 +10,14 @@ use App\Models\Invoice;
 use App\Models\Project;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Mail\Events\MessageSending;
 use Illuminate\Mail\Mailables\Attachment;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Storage;
+use RuntimeException;
 use Tests\TestCase;
 
 final class InvoiceMailTest extends TestCase
@@ -621,6 +626,70 @@ final class InvoiceMailTest extends TestCase
             );
 
         $response->assertNotFound();
+    }
+
+    public function test_payment_page_is_open_and_no_lock_is_held_while_sending(): void
+    {
+        Storage::fake('local');
+        $invoice = $this->createInvoice();
+        $baseLevel = DB::transactionLevel();
+
+        Event::listen(MessageSending::class, function () use ($invoice, $baseLevel): void {
+            $this->assertSame($baseLevel, DB::transactionLevel());
+            $this->assertTrue($invoice->fresh()->isSent());
+        });
+
+        $this->actingAs($invoice->user)
+            ->post(route('invoices.mail.store', $invoice), $this->validPayload())
+            ->assertSessionHas('success', '請求書をメールで送信しました。');
+
+        $this->assertSame(1, $invoice->refresh()->send_count);
+    }
+
+    public function test_draft_is_restored_when_mail_fails(): void
+    {
+        Storage::fake('local');
+        $invoice = $this->createInvoice();
+
+        Event::listen(MessageSending::class, fn () => throw new RuntimeException('SMTPエラー'));
+
+        $this->actingAs($invoice->user)
+            ->post(route('invoices.mail.store', $invoice), $this->validPayload())
+            ->assertSessionHasErrors('mail');
+
+        $invoice->refresh();
+        $this->assertTrue($invoice->isDraft());
+        $this->assertSame(0, $invoice->send_count);
+        $this->assertNull($invoice->sent_at);
+    }
+
+    public function test_failed_resend_keeps_invoice_sent(): void
+    {
+        Storage::fake('local');
+        $invoice = $this->createInvoice(overrides: ['status' => Invoice::STATUS_SENT, 'send_count' => 1]);
+
+        Event::listen(MessageSending::class, fn () => throw new RuntimeException('SMTPエラー'));
+
+        $this->actingAs($invoice->user)
+            ->post(route('invoices.mail.store', $invoice), $this->validPayload())
+            ->assertSessionHasErrors('mail');
+
+        $this->assertTrue($invoice->refresh()->isSent());
+        $this->assertSame(1, $invoice->send_count);
+    }
+
+    public function test_mail_is_not_sent_twice_while_sending(): void
+    {
+        Mail::fake();
+        $invoice = $this->createInvoice();
+        Cache::lock("invoice-mail:{$invoice->id}", 60)->get();
+
+        $this->actingAs($invoice->user)
+            ->post(route('invoices.mail.store', $invoice), $this->validPayload())
+            ->assertSessionHasErrors('mail');
+
+        Mail::assertNothingSent();
+        $this->assertTrue($invoice->refresh()->isDraft());
     }
 
     /**

@@ -8,6 +8,7 @@ use App\Http\Controllers\InvoiceController;
 use App\Http\Controllers\InvoiceMailController;
 use App\Http\Controllers\InvoicePaymentController;
 use App\Http\Controllers\InvoicePdfController;
+use App\Http\Controllers\InvoiceStatusController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\ProjectCsvExportController;
@@ -164,6 +165,17 @@ Route::middleware('auth')->group(function () {
 
             Route::post('/', 'store')
                 ->name('store');
+        });
+
+    Route::controller(InvoiceStatusController::class)
+        ->prefix('invoices/{invoice}')
+        ->name('invoices.')
+        ->group(function (): void {
+            Route::patch('/paid', 'markAsPaid')
+                ->name('mark-as-paid');
+
+            Route::patch('/cancel', 'cancel')
+                ->name('cancel');
         });
 
     Route::resource('invoices', InvoiceController::class)

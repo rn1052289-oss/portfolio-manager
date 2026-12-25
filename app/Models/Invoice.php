@@ -56,6 +56,16 @@ final class Invoice extends Model
     ];
 
     /**
+     * 顧客が支払える状態。
+     *
+     * @var array<int, string>
+     */
+    public const PAYABLE_STATUSES = [
+        self::STATUS_SENT,
+        self::STATUS_OVERDUE,
+    ];
+
+    /**
      * 一括代入を許可するカラムです。
      *
      * @var array<int, string>
@@ -210,5 +220,16 @@ final class Invoice extends Model
     public function isCanceled(): bool
     {
         return $this->status === self::STATUS_CANCELED;
+    }
+
+    public function isPayable(): bool
+    {
+        return in_array($this->status, self::PAYABLE_STATUSES, true);
+    }
+
+    public function matchesAmount(int $amount, string $currency): bool
+    {
+        return (int) $this->total_amount === $amount
+            && strtolower($this->currency) === strtolower($currency);
     }
 }

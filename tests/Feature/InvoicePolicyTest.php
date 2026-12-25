@@ -92,7 +92,7 @@ final class InvoicePolicyTest extends TestCase
             ->create();
 
         $this->assertTrue(
-            $user->can('pay', $invoice)
+            $user->can('markAsPaid', $invoice)
         );
     }
 
@@ -125,7 +125,7 @@ final class InvoicePolicyTest extends TestCase
         $this->assertFalse($other->can('update', $invoice));
         $this->assertFalse($other->can('delete', $invoice));
         $this->assertFalse($other->can('send', $invoice));
-        $this->assertFalse($other->can('pay', $invoice));
+        $this->assertFalse($other->can('markAsPaid', $invoice));
         $this->assertFalse($other->can('cancel', $invoice));
     }
 }

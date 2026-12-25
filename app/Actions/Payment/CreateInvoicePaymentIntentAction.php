@@ -15,19 +15,17 @@ use LogicException;
 use Ramsey\Uuid\Uuid;
 use Stripe\PaymentIntent;
 
+/**
+ * 請求書のPaymentIntentを準備する。
+ *
+ * Stripeとの通信中はDBロックを持たない。代わりに「請求書ID＋試行回数」から
+ * 毎回同じ冪等性キーを作るので、同時に実行されてもStripe側のPaymentIntentは1件になる。
+ */
 final class CreateInvoicePaymentIntentAction
 {
-    /**
-     * 再利用できる決済状態です。
-     *
-     * @var array<int, string>
-     */
-    private const REUSABLE_PAYMENT_STATUSES = [
-        Payment::STATUS_REQUIRES_PAYMENT_METHOD,
-        Payment::STATUS_REQUIRES_CONFIRMATION,
-        Payment::STATUS_REQUIRES_ACTION,
-        Payment::STATUS_PROCESSING,
-    ];
+    private const MIN_AMOUNT = 50;
+
+    private const MAX_AMOUNT = 99_999_999;
 
     public function __construct(
         private readonly StripeServiceInterface $stripeService,
@@ -35,332 +33,167 @@ final class CreateInvoicePaymentIntentAction
     ) {}
 
     /**
-     * 請求書用のPaymentIntentを準備します。
-     *
-     * 支払い途中のPaymentがすでに存在する場合は、
-     * 新しく作成せず既存のPaymentIntentを再利用します。
-     *
-     * @return array{
-     *     payment: Payment,
-     *     payment_intent: PaymentIntent,
-     *     reused: bool
-     * }
+     * @return array{payment: Payment, payment_intent: PaymentIntent, reused: bool}
      */
     public function execute(Invoice $invoice): array
     {
         if (! $invoice->exists) {
-            throw new InvalidArgumentException(
-                '保存されていない請求書は決済できません。'
-            );
+            throw new InvalidArgumentException('保存されていない請求書は決済できません。');
         }
 
-        /*
-         * 同じ請求書に対する同時リクエストを直列化し、
-         * PaymentIntentの二重作成を防ぎます。
-         *
-         * 現在のpaymentsテーブルには決済作成中を表す
-         * 予約レコードを保存できないため、Stripe作成処理まで
-         * Invoiceの行ロックを維持します。
-         */
+        $openPayment = $this->inspect($invoice)['open_payment'];
+
+        if ($openPayment instanceof Payment) {
+            $result = $this->reuse($invoice, $openPayment);
+
+            if ($result !== null) {
+                return $result;
+            }
+        }
+
+        // 直前の決済がStripe側でキャンセル済みだった場合に備え、試行回数を数え直す。
+        return $this->create($invoice, $this->inspect($invoice)['attempt']);
+    }
+
+    /**
+     * 支払える請求書かを確認し、続きから使える決済と次の試行回数を返す。
+     *
+     * @return array{open_payment: Payment|null, attempt: int}
+     */
+    private function inspect(Invoice $invoice): array
+    {
         return DB::transaction(function () use ($invoice): array {
-            $lockedInvoice = Invoice::query()
-                ->whereKey($invoice->getKey())
-                ->lockForUpdate()
-                ->firstOrFail();
+            $locked = $this->lockPayableInvoice($invoice);
 
-            $this->ensureInvoiceIsPayable($lockedInvoice);
+            return [
+                'open_payment' => $locked->payments()
+                    ->whereIn('status', Payment::OPEN_STATUSES)
+                    ->latest('id')
+                    ->first(),
+                'attempt' => $locked->payments()->count() + 1,
+            ];
+        });
+    }
 
-            $amount = (int) $lockedInvoice->total_amount;
-            $currency = strtolower(
-                trim((string) $lockedInvoice->currency)
-            );
+    /**
+     * 支払い途中の決済を再利用する。キャンセル済みで使えなければnullを返す。
+     *
+     * @return array{payment: Payment, payment_intent: PaymentIntent, reused: bool}|null
+     */
+    private function reuse(Invoice $invoice, Payment $payment): ?array
+    {
+        $paymentIntent = $this->stripeService
+            ->retrievePaymentIntent($payment->stripe_payment_intent_id);
 
-            $this->validatePaymentDetails(
-                amount: $amount,
-                currency: $currency,
-            );
+        $payment = DB::transaction(function () use ($invoice, $payment, $paymentIntent): Payment {
+            $lockedInvoice = $this->lockPayableInvoice($invoice);
+            $lockedPayment = Payment::query()->whereKey($payment->getKey())->lockForUpdate()->firstOrFail();
 
-            /*
-             * 成功済みPaymentが存在する場合は、
-             * InvoiceのWebhook反映が遅れていても再決済させません。
-             */
-            if (
-                $lockedInvoice->payments()
-                    ->where(
-                        'status',
-                        Payment::STATUS_SUCCEEDED
-                    )
-                    ->exists()
-            ) {
-                throw new LogicException(
-                    'この請求書には成功済みの決済があります。'
-                );
+            if (! $lockedPayment->matchesInvoice($lockedInvoice)) {
+                throw new LogicException('決済と請求書の紐付けが一致しません。');
             }
 
-            $reusablePayment = $lockedInvoice->payments()
-                ->whereIn(
-                    'status',
-                    self::REUSABLE_PAYMENT_STATUSES
-                )
-                ->latest('id')
+            $this->ensurePaymentIntentMatches($paymentIntent, $lockedInvoice);
+
+            return $this->paymentIntentSynchronizer->sync($lockedPayment, $paymentIntent);
+        });
+
+        if ($payment->isCanceled()) {
+            return null;
+        }
+
+        if ($payment->isSucceeded()) {
+            throw new LogicException('この請求書の支払いはすでに完了しています。');
+        }
+
+        return ['payment' => $payment, 'payment_intent' => $paymentIntent, 'reused' => true];
+    }
+
+    /**
+     * @return array{payment: Payment, payment_intent: PaymentIntent, reused: bool}
+     */
+    private function create(Invoice $invoice, int $attempt): array
+    {
+        $idempotencyKey = $this->idempotencyKey($invoice, $attempt);
+        $description = Str::limit("請求書 {$invoice->invoice_number}：{$invoice->title}", 500, '');
+        $metadata = [
+            'payment_type' => 'invoice',
+            'invoice_id' => (string) $invoice->getKey(),
+        ];
+
+        $paymentIntent = $this->stripeService->createPaymentIntent(
+            amount: (int) $invoice->total_amount,
+            currency: strtolower($invoice->currency),
+            description: $description,
+            metadata: $metadata,
+            idempotencyKey: $idempotencyKey,
+        );
+
+        return DB::transaction(function () use ($invoice, $paymentIntent, $idempotencyKey, $description, $metadata): array {
+            // 通信中に入金済み・キャンセルになった請求書では、決済画面を開かせない。
+            $locked = $this->lockPayableInvoice($invoice);
+
+            $this->ensurePaymentIntentMatches($paymentIntent, $locked);
+
+            // 同時に実行された別のリクエストが、先に同じ決済を保存している場合がある。
+            $existing = $locked->payments()
+                ->where('stripe_payment_intent_id', $paymentIntent->id)
                 ->first();
 
-            if ($reusablePayment instanceof Payment) {
-                $this->ensurePaymentBelongsToInvoice(
-                    payment: $reusablePayment,
-                    invoice: $lockedInvoice,
-                );
-
-                /*
-                 * Laravel側の状態だけを信用せず、
-                 * Stripeから最新のPaymentIntentを取得します。
-                 */
-                $paymentIntent = $this->stripeService
-                    ->retrievePaymentIntent(
-                        $reusablePayment->stripe_payment_intent_id
-                    );
-
-                $this->ensurePaymentIntentMatches(
-                    paymentIntent: $paymentIntent,
-                    amount: $amount,
-                    currency: $currency,
-                    expectedPaymentIntentId: $reusablePayment->stripe_payment_intent_id,
-                );
-
-                $reusablePayment = $this->paymentIntentSynchronizer
-                    ->sync(
-                        payment: $reusablePayment,
-                        paymentIntent: $paymentIntent,
-                    );
-
-                /*
-                 * Stripe側でキャンセル済みになっていた場合だけ、
-                 * 既存Paymentを再利用せず新しい決済を作成します。
-                 */
-                if (! $reusablePayment->isCanceled()) {
-                    if ($reusablePayment->isSucceeded()) {
-                        throw new LogicException(
-                            'この請求書の支払いはすでに完了しています。'
-                        );
-                    }
-
-                    return [
-                        'payment' => $reusablePayment,
-                        'payment_intent' => $paymentIntent,
-                        'reused' => true,
-                    ];
-                }
+            if ($existing instanceof Payment) {
+                return ['payment' => $existing, 'payment_intent' => $paymentIntent, 'reused' => true];
             }
 
-            /*
-             * 決済試行回数から決定的なUUIDを生成します。
-             *
-             * Stripe作成後にDB保存が失敗して再実行された場合も、
-             * 同じ試行番号なら同じ冪等性キーが生成されるため、
-             * Stripe側でPaymentIntentが重複作成されません。
-             */
-            $attemptNumber = $lockedInvoice->payments()
-                ->count() + 1;
-
-            $idempotencyKey = $this->makeIdempotencyKey(
-                invoice: $lockedInvoice,
-                attemptNumber: $attemptNumber,
-            );
-
-            $metadata = [
-                'payment_type' => 'invoice',
-                'invoice_id' => (string) $lockedInvoice->getKey(),
-            ];
-
-            $description = Str::limit(
-                sprintf(
-                    '請求書 %s：%s',
-                    $lockedInvoice->invoice_number,
-                    $lockedInvoice->title,
-                ),
-                500,
-                ''
-            );
-
-            /*
-             * 金額と通貨はブラウザから受け取らず、
-             * Invoiceに保存された値を使用します。
-             */
-            $paymentIntent = $this->stripeService
-                ->createPaymentIntent(
-                    amount: $amount,
-                    currency: $currency,
-                    description: $description,
-                    metadata: $metadata,
-                    idempotencyKey: $idempotencyKey,
-                );
-
-            $this->ensurePaymentIntentMatches(
-                paymentIntent: $paymentIntent,
-                amount: $amount,
-                currency: $currency,
-            );
-
-            $failureMessage = data_get(
-                $paymentIntent,
-                'last_payment_error.message'
-            );
-
             $payment = new Payment([
-                'project_id' => $lockedInvoice->project_id,
+                'project_id' => $locked->project_id,
                 'stripe_payment_intent_id' => $paymentIntent->id,
                 'idempotency_key' => $idempotencyKey,
                 'amount' => (int) $paymentIntent->amount,
-                'currency' => strtolower(
-                    (string) $paymentIntent->currency
-                ),
+                'currency' => strtolower((string) $paymentIntent->currency),
                 'status' => (string) $paymentIntent->status,
                 'description' => $description,
-                'failure_message' => is_string($failureMessage)
-                    ? $failureMessage
-                    : null,
-                'paid_at' => $paymentIntent->status
-                    === Payment::STATUS_SUCCEEDED
-                    ? now()
-                    : null,
-                'canceled_at' => $paymentIntent->status
-                    === Payment::STATUS_CANCELED
-                    ? now()
-                    : null,
                 'metadata' => $metadata,
             ]);
 
-            /*
-             * user_idは外部入力や一括代入から設定せず、
-             * 請求書所有者から明示的に引き継ぎます。
-             */
-            $payment->user_id = $lockedInvoice->user_id;
+            $payment->user_id = $locked->user_id;
+            $locked->payments()->save($payment);
 
-            /*
-             * payments()経由で保存し、
-             * invoice_idを対象請求書へ固定します。
-             */
-            $lockedInvoice->payments()->save($payment);
-
-            return [
-                'payment' => $payment->refresh(),
-                'payment_intent' => $paymentIntent,
-                'reused' => false,
-            ];
-        }, 3);
+            return ['payment' => $payment->refresh(), 'payment_intent' => $paymentIntent, 'reused' => false];
+        });
     }
 
-    /**
-     * 請求書がオンライン決済可能な状態か確認します。
-     */
-    private function ensureInvoiceIsPayable(
-        Invoice $invoice
-    ): void {
-        if (
-            ! in_array(
-                $invoice->status,
-                [
-                    Invoice::STATUS_SENT,
-                    Invoice::STATUS_OVERDUE,
-                ],
-                true
-            )
-        ) {
-            throw new LogicException(
-                'この請求書は現在支払いできません。'
-            );
+    private function lockPayableInvoice(Invoice $invoice): Invoice
+    {
+        $locked = Invoice::query()->whereKey($invoice->getKey())->lockForUpdate()->firstOrFail();
+
+        if (! $locked->isPayable()) {
+            throw new LogicException('この請求書は現在支払いできません。');
+        }
+
+        // Webhookの反映が遅れていても、二重に支払わせない。
+        if ($locked->payments()->where('status', Payment::STATUS_SUCCEEDED)->exists()) {
+            throw new LogicException('この請求書には成功済みの決済があります。');
+        }
+
+        if ($locked->total_amount < self::MIN_AMOUNT || $locked->total_amount > self::MAX_AMOUNT) {
+            throw new InvalidArgumentException('請求金額が許可された決済範囲外です。');
+        }
+
+        return $locked;
+    }
+
+    private function ensurePaymentIntentMatches(PaymentIntent $paymentIntent, Invoice $invoice): void
+    {
+        if (! $invoice->matchesAmount((int) $paymentIntent->amount, (string) $paymentIntent->currency)) {
+            throw new LogicException('Stripeと請求書の決済情報が一致しません。');
         }
     }
 
-    /**
-     * 請求金額と通貨を検証します。
-     */
-    private function validatePaymentDetails(
-        int $amount,
-        string $currency,
-    ): void {
-        /*
-         * 既存の案件決済と同じ金額範囲を使用します。
-         */
-        if ($amount < 50 || $amount > 99999999) {
-            throw new InvalidArgumentException(
-                '請求金額が許可された決済範囲外です。'
-            );
-        }
-
-        if (
-            strlen($currency) !== 3
-            || ! ctype_alpha($currency)
-        ) {
-            throw new InvalidArgumentException(
-                '請求書の通貨が正しくありません。'
-            );
-        }
-    }
-
-    /**
-     * 再利用対象PaymentとInvoiceの所有関係を確認します。
-     */
-    private function ensurePaymentBelongsToInvoice(
-        Payment $payment,
-        Invoice $invoice,
-    ): void {
-        if (
-            (int) $payment->invoice_id
-            !== (int) $invoice->getKey()
-            || (int) $payment->user_id
-            !== (int) $invoice->user_id
-            || (
-                $payment->project_id !== null
-                && (int) $payment->project_id
-                !== (int) $invoice->project_id
-            )
-        ) {
-            throw new LogicException(
-                '決済と請求書の紐付けが一致しません。'
-            );
-        }
-    }
-
-    /**
-     * StripeとInvoiceの決済情報が一致するか確認します。
-     */
-    private function ensurePaymentIntentMatches(
-        PaymentIntent $paymentIntent,
-        int $amount,
-        string $currency,
-        ?string $expectedPaymentIntentId = null,
-    ): void {
-        if (
-            (
-                $expectedPaymentIntentId !== null
-                && $paymentIntent->id
-                !== $expectedPaymentIntentId
-            )
-            || (int) $paymentIntent->amount !== $amount
-            || strtolower((string) $paymentIntent->currency)
-            !== $currency
-        ) {
-            throw new LogicException(
-                'Stripeと請求書の決済情報が一致しません。'
-            );
-        }
-    }
-
-    /**
-     * 請求書と決済試行回数から冪等性キーを生成します。
-     */
-    private function makeIdempotencyKey(
-        Invoice $invoice,
-        int $attemptNumber,
-    ): string {
+    private function idempotencyKey(Invoice $invoice, int $attempt): string
+    {
         return Uuid::uuid5(
             Uuid::NAMESPACE_URL,
-            sprintf(
-                'clientwork-manager:invoice-payment:%d:attempt:%d',
-                $invoice->getKey(),
-                $attemptNumber,
-            )
+            sprintf('clientwork-manager:invoice-payment:%d:attempt:%d', $invoice->getKey(), $attempt),
         )->toString();
     }
 }

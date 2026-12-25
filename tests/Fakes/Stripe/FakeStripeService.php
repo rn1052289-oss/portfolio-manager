@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Tests\Fakes\Stripe;
 
 use App\Contracts\Stripe\StripeServiceInterface;
+use Closure;
 use LogicException;
 use Stripe\PaymentIntent;
 
@@ -31,6 +32,21 @@ final class FakeStripeService implements StripeServiceInterface
      * @var array<int, string>
      */
     private array $retrievePaymentIntentIds = [];
+
+    /** @var array<int, string> */
+    private array $canceledPaymentIntentIds = [];
+
+    private ?Closure $duringRequest = null;
+
+    /**
+     * Stripeとの通信中に起きた出来事を再現します。
+     */
+    public function duringRequest(Closure $callback): self
+    {
+        $this->duringRequest = $callback;
+
+        return $this;
+    }
 
     /**
      * Fakeが返すPaymentIntentを設定します。
@@ -116,10 +132,39 @@ final class FakeStripeService implements StripeServiceInterface
     }
 
     /**
+     * 取り消しに成功した状態のPaymentIntentを返します。
+     */
+    public function cancelPaymentIntent(
+        string $paymentIntentId,
+        string $idempotencyKey,
+    ): PaymentIntent {
+        $this->canceledPaymentIntentIds[] = $paymentIntentId;
+
+        return PaymentIntent::constructFrom([
+            ...$this->paymentIntent()->toArray(),
+            'status' => 'canceled',
+        ]);
+    }
+
+    /**
+     * @return array<int, string>
+     */
+    public function canceledPaymentIntentIds(): array
+    {
+        return $this->canceledPaymentIntentIds;
+    }
+
+    /**
      * 設定済みのPaymentIntentを取得します。
      */
     private function paymentIntent(): PaymentIntent
     {
+        if ($this->duringRequest !== null) {
+            $callback = $this->duringRequest;
+            $this->duringRequest = null;
+            $callback();
+        }
+
         if (! $this->paymentIntentToReturn instanceof PaymentIntent) {
             throw new LogicException(
                 'FakeStripeServiceへ返却するPaymentIntentが設定されていません。'

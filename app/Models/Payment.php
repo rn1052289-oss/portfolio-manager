@@ -25,6 +25,18 @@ final class Payment extends Model
     public const STATUS_CANCELED = 'canceled';
 
     /**
+     * 支払いが終わっておらず、続きから再開できる状態。
+     *
+     * @var array<int, string>
+     */
+    public const OPEN_STATUSES = [
+        self::STATUS_REQUIRES_PAYMENT_METHOD,
+        self::STATUS_REQUIRES_CONFIRMATION,
+        self::STATUS_REQUIRES_ACTION,
+        self::STATUS_PROCESSING,
+    ];
+
+    /**
      * 一括代入を許可するカラムです。
      *
      * user_idはリクエストから直接受け取らず、
@@ -73,6 +85,17 @@ final class Payment extends Model
     public function isCanceled(): bool
     {
         return $this->status === self::STATUS_CANCELED;
+    }
+
+    /**
+     * 所有者・案件・金額・通貨まで含めて、請求書と対応する決済か判定する。
+     */
+    public function matchesInvoice(Invoice $invoice): bool
+    {
+        return (int) $this->invoice_id === (int) $invoice->getKey()
+            && (int) $this->user_id === (int) $invoice->user_id
+            && ($this->project_id === null || (int) $this->project_id === (int) $invoice->project_id)
+            && $invoice->matchesAmount((int) $this->amount, (string) $this->currency);
     }
 
     /**
