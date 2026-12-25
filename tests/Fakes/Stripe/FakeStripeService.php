@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Tests\Fakes\Stripe;
 
 use App\Contracts\Stripe\StripeServiceInterface;
+use Closure;
 use LogicException;
 use Stripe\PaymentIntent;
 
@@ -31,6 +32,18 @@ final class FakeStripeService implements StripeServiceInterface
      * @var array<int, string>
      */
     private array $retrievePaymentIntentIds = [];
+
+    private ?Closure $duringRequest = null;
+
+    /**
+     * Stripeとの通信中に起きた出来事を再現します。
+     */
+    public function duringRequest(Closure $callback): self
+    {
+        $this->duringRequest = $callback;
+
+        return $this;
+    }
 
     /**
      * Fakeが返すPaymentIntentを設定します。
@@ -120,6 +133,12 @@ final class FakeStripeService implements StripeServiceInterface
      */
     private function paymentIntent(): PaymentIntent
     {
+        if ($this->duringRequest !== null) {
+            $callback = $this->duringRequest;
+            $this->duringRequest = null;
+            $callback();
+        }
+
         if (! $this->paymentIntentToReturn instanceof PaymentIntent) {
             throw new LogicException(
                 'FakeStripeServiceへ返却するPaymentIntentが設定されていません。'

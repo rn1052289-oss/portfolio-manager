@@ -9,6 +9,7 @@ use App\Contracts\Stripe\StripeServiceInterface;
 use App\Models\Invoice;
 use App\Models\Payment;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use LogicException;
 use Stripe\PaymentIntent;
@@ -337,6 +338,90 @@ final class CreateInvoicePaymentIntentActionTest extends TestCase
             1,
             $fakeStripeService->createPaymentIntentCalls()
         );
+    }
+
+    public function test_stripe_is_called_without_holding_a_transaction(): void
+    {
+        $invoice = Invoice::factory()->sent()->create();
+        $baseLevel = DB::transactionLevel();
+        $levels = [];
+
+        $fake = $this->fakeStripe('pi_new', $invoice)
+            ->duringRequest(function () use (&$levels): void {
+                $levels[] = DB::transactionLevel();
+            });
+
+        $this->execute($invoice);
+
+        // 2回目は、保存済みの決済をStripeから取得し直す。
+        $fake->duringRequest(function () use (&$levels): void {
+            $levels[] = DB::transactionLevel();
+        });
+
+        $this->execute($invoice);
+
+        $this->assertSame([$baseLevel, $baseLevel], $levels);
+    }
+
+    public function test_concurrent_requests_share_one_payment(): void
+    {
+        $invoice = Invoice::factory()->sent()->create();
+        $fake = $this->fakeStripe('pi_shared', $invoice);
+        $inner = null;
+
+        $fake->duringRequest(function () use ($invoice, &$inner): void {
+            $inner = $this->execute($invoice);
+        });
+
+        $outer = $this->execute($invoice);
+
+        $this->assertSame($inner['payment']->id, $outer['payment']->id);
+        $this->assertDatabaseCount('payments', 1);
+
+        $keys = array_column($fake->createPaymentIntentCalls(), 'idempotency_key');
+        $this->assertCount(2, $keys);
+        $this->assertSame($keys[0], $keys[1]);
+    }
+
+    public function test_payment_is_not_opened_when_invoice_is_canceled_during_request(): void
+    {
+        $invoice = Invoice::factory()->sent()->create();
+
+        $this->fakeStripe('pi_late', $invoice)
+            ->duringRequest(fn () => Invoice::query()
+                ->whereKey($invoice->id)
+                ->update(['status' => Invoice::STATUS_CANCELED]));
+
+        try {
+            $this->execute($invoice);
+            $this->fail('キャンセル済みの請求書で決済が始まりました。');
+        } catch (LogicException) {
+            $this->assertDatabaseCount('payments', 0);
+        }
+    }
+
+    /**
+     * @return array{payment: Payment, payment_intent: PaymentIntent, reused: bool}
+     */
+    private function execute(Invoice $invoice): array
+    {
+        return $this->app->make(CreateInvoicePaymentIntentAction::class)->execute($invoice);
+    }
+
+    private function fakeStripe(string $id, Invoice $invoice): FakeStripeService
+    {
+        $fake = (new FakeStripeService)->returnPaymentIntent(PaymentIntent::constructFrom([
+            'id' => $id,
+            'object' => 'payment_intent',
+            'amount' => $invoice->total_amount,
+            'currency' => 'jpy',
+            'status' => Payment::STATUS_REQUIRES_PAYMENT_METHOD,
+            'last_payment_error' => null,
+        ]));
+
+        $this->app->instance(StripeServiceInterface::class, $fake);
+
+        return $fake;
     }
 
     /**
