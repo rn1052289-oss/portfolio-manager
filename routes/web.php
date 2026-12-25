@@ -12,6 +12,7 @@ use App\Http\Controllers\InvoicePdfController;
 use App\Http\Controllers\InvoiceStatusController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ProjectController;
+use App\Http\Controllers\ProjectCoverImageController;
 use App\Http\Controllers\ProjectCsvExportController;
 use App\Http\Controllers\ProjectTaskCsvExportController;
 use App\Http\Controllers\TagController;
@@ -68,6 +69,11 @@ Route::middleware('auth')->group(function () {
         '/projects/export',
         ProjectCsvExportController::class
     )->name('projects.export');
+
+    Route::get(
+        '/projects/{project}/cover-image',
+        ProjectCoverImageController::class
+    )->name('projects.cover-image');
 
     Route::resource('projects', ProjectController::class);
 

@@ -6,10 +6,12 @@ use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 use RuntimeException;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class ProjectImageService
 {
-    private const DISK = 'public';
+    // 公開前の制作物も入るため、URLだけで開ける公開フォルダには置かない。
+    private const DISK = 'local';
 
     private const DIRECTORY = 'projects/covers';
 
@@ -27,6 +29,21 @@ class ProjectImageService
         }
 
         return $path;
+    }
+
+    public function exists(?string $path): bool
+    {
+        return $path !== null
+            && preg_match('#\A'.self::DIRECTORY.'/[A-Za-z0-9][A-Za-z0-9._-]*\z#', $path) === 1
+            && Storage::disk(self::DISK)->exists($path);
+    }
+
+    public function response(string $path): StreamedResponse
+    {
+        return Storage::disk(self::DISK)->response($path, headers: [
+            'Cache-Control' => 'private, no-cache',
+            'ETag' => '"'.md5($path).'"',
+        ]);
     }
 
     public function delete(?string $path): bool
