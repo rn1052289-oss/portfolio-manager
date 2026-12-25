@@ -33,6 +33,9 @@ final class FakeStripeService implements StripeServiceInterface
      */
     private array $retrievePaymentIntentIds = [];
 
+    /** @var array<int, string> */
+    private array $canceledPaymentIntentIds = [];
+
     private ?Closure $duringRequest = null;
 
     /**
@@ -126,6 +129,29 @@ final class FakeStripeService implements StripeServiceInterface
         }
 
         return $paymentIntent;
+    }
+
+    /**
+     * 取り消しに成功した状態のPaymentIntentを返します。
+     */
+    public function cancelPaymentIntent(
+        string $paymentIntentId,
+        string $idempotencyKey,
+    ): PaymentIntent {
+        $this->canceledPaymentIntentIds[] = $paymentIntentId;
+
+        return PaymentIntent::constructFrom([
+            ...$this->paymentIntent()->toArray(),
+            'status' => 'canceled',
+        ]);
+    }
+
+    /**
+     * @return array<int, string>
+     */
+    public function canceledPaymentIntentIds(): array
+    {
+        return $this->canceledPaymentIntentIds;
     }
 
     /**

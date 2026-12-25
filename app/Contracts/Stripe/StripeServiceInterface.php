@@ -27,4 +27,12 @@ interface StripeServiceInterface
     public function retrievePaymentIntent(
         string $paymentIntentId,
     ): PaymentIntent;
+
+    /**
+     * まだ支払われていないPaymentIntentを取り消す。
+     */
+    public function cancelPaymentIntent(
+        string $paymentIntentId,
+        string $idempotencyKey,
+    ): PaymentIntent;
 }

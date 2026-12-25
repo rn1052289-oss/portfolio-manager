@@ -697,6 +697,57 @@
 
 
 /* ========================================
+   入金の記録
+======================================== */
+
+.invoice-status-section {
+    padding: 18px;
+
+    border: 1px solid #e2e8f0;
+    border-radius: 9px;
+
+    background: #ffffff;
+}
+
+.invoice-status-section h3 {
+    margin: 0;
+
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.invoice-status-section p {
+    margin: 8px 0 0;
+
+    color: #64748b;
+
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.invoice-status-section form {
+    display: grid;
+    gap: 8px;
+    margin-top: 14px;
+}
+
+.invoice-status-section label {
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.invoice-status-section input {
+    min-height: 44px;
+    padding: 8px 10px;
+
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+
+    font: inherit;
+}
+
+
+/* ========================================
    Delete
 ======================================== */
 

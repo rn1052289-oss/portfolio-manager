@@ -60,7 +60,7 @@
         $dueDate = $invoice->due_date?->format('Y年n月j日')
             ?? '未設定';
 
-        $paidAt = $invoice->paid_at?->format('Y年n月j日 H:i')
+        $paidAt = $invoice->paid_at?->format('Y年n月j日')
             ?? '未入金';
 
         $createdAt = $invoice->created_at?->format('Y年n月j日 H:i')
@@ -413,7 +413,7 @@
 
                         <div>
                             <dt>
-                                入金日時
+                                入金日
                             </dt>
 
                             <dd>
@@ -523,6 +523,57 @@
                     </div>
                 </section>
 
+                @if ($invoice->isPayable())
+                    <section class="invoice-status-section" aria-labelledby="invoice-status-title">
+                        <h3 id="invoice-status-title">
+                            振込の入金を記録
+                        </h3>
+
+                        <p>
+                            オンライン決済の入金は自動で反映されます。
+                        </p>
+
+                        <form method="POST" action="{{ route('invoices.mark-as-paid', $invoice) }}"
+                            data-confirm-message="入金済みにします。この操作は元に戻せません。よろしいですか？">
+                            @csrf
+                            @method('PATCH')
+
+                            <label for="paid_on">入金日</label>
+                            <input id="paid_on" type="date" name="paid_on" required max="{{ today()->toDateString() }}"
+                                value="{{ old('paid_on', today()->toDateString()) }}"
+                                @error('paid_on') aria-invalid="true" aria-describedby="paid_on_error" @enderror>
+
+                            @error('paid_on')
+                                <p id="paid_on_error" class="form-error">{{ $message }}</p>
+                            @enderror
+
+                            <button type="submit" class="button button--primary button--small">
+                                入金済みにする
+                            </button>
+                        </form>
+                    </section>
+
+                    <section class="invoice-delete-section">
+                        <h3>
+                            請求書のキャンセル
+                        </h3>
+
+                        <p>
+                            顧客は支払えなくなります。元には戻せません。
+                        </p>
+
+                        <form method="POST" action="{{ route('invoices.cancel', $invoice) }}"
+                            data-confirm-message="請求書「{{ $invoice->invoice_number }}」をキャンセルします。元に戻せません。よろしいですか？">
+                            @csrf
+                            @method('PATCH')
+
+                            <button type="submit" class="invoice-delete-button">
+                                この請求書をキャンセル
+                            </button>
+                        </form>
+                    </section>
+                @endif
+
                 @can('delete', $invoice)
                     <section class="invoice-delete-section">
                         <h3>
@@ -534,7 +585,7 @@
                                 削除した請求書は元に戻せません。
                             </p>
 
-                            <form method="POST" action="{{ route('invoices.destroy', $invoice) }}" data-invoice-delete-form
+                            <form method="POST" action="{{ route('invoices.destroy', $invoice) }}"
                                 data-confirm-message="請求書「{{ $invoice->title }}」を削除します。この操作は元に戻せません。よろしいですか？">
                                 @csrf
                                 @method('DELETE')
@@ -555,21 +606,11 @@
     </section>
 
     <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const deleteForms = document.querySelectorAll(
-                '[data-invoice-delete-form]'
-            );
-
-            deleteForms.forEach((form) => {
-                form.addEventListener('submit', (event) => {
-                    const message =
-                        form.dataset.confirmMessage
-                        ?? 'この請求書を削除します。よろしいですか？';
-
-                    if (!window.confirm(message)) {
-                        event.preventDefault();
-                    }
-                });
+        document.querySelectorAll('[data-confirm-message]').forEach((form) => {
+            form.addEventListener('submit', (event) => {
+                if (!window.confirm(form.dataset.confirmMessage)) {
+                    event.preventDefault();
+                }
             });
         });
     </script>

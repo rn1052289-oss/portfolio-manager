@@ -59,6 +59,17 @@ final class StripeService implements StripeServiceInterface
         );
     }
 
+    public function cancelPaymentIntent(
+        string $paymentIntentId,
+        string $idempotencyKey,
+    ): PaymentIntent {
+        return $this->client()->paymentIntents->cancel(
+            $paymentIntentId,
+            [],
+            ['idempotency_key' => $idempotencyKey],
+        );
+    }
+
     /**
      * 請求書の表示だけならStripeの設定は不要なため、通信する時点で初めて生成する。
      *

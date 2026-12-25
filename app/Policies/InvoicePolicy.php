@@ -81,9 +81,9 @@ final class InvoicePolicy
     }
 
     /**
-     * 請求書の支払い処理を開始できるか判定します。
+     * 振込などの入金を記録できるか判定します。
      */
-    public function pay(User $user, Invoice $invoice): bool
+    public function markAsPaid(User $user, Invoice $invoice): bool
     {
         return $this->ownsInvoice($user, $invoice)
             && in_array($invoice->status, [
