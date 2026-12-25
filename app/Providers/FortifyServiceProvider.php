@@ -74,6 +74,10 @@ class FortifyServiceProvider extends ServiceProvider
             $request->routeIs('password.email', 'password.update') => Limit::perMinute(5)
                 ->by('password-reset|'.$request->ip())
                 ->response($this->tooManyAttempts(...)),
+            // アドレスを変えるたびに、変更先へ確認メールが届く。
+            $request->routeIs('user-profile-information.update') => Limit::perHour(10)
+                ->by('profile|'.$request->user()?->id)
+                ->response($this->tooManyAttempts(...)),
             default => Limit::none(),
         });
     }
@@ -87,6 +91,6 @@ class FortifyServiceProvider extends ServiceProvider
             ->withInput($request->only('name', 'email'))
             ->withErrors(['email' => trans('auth.throttle', [
                 'minutes' => (int) ceil($headers['Retry-After'] / 60),
-            ])]);
+            ])], $request->routeIs('user-profile-information.update') ? 'updateProfileInformation' : 'default');
     }
 }

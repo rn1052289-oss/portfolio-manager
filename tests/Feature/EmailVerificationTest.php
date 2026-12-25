@@ -82,6 +82,23 @@ final class EmailVerificationTest extends TestCase
         Notification::assertSentTo($user, VerifyEmail::class);
     }
 
+    public function test_repeated_address_changes_are_limited(): void
+    {
+        Notification::fake();
+        $user = User::factory()->create();
+        $this->actingAs($user);
+
+        foreach (range(1, 11) as $number) {
+            $response = $this->put(route('user-profile-information.update'), [
+                'name' => $user->name,
+                'email' => "changed{$number}@example.com",
+            ]);
+        }
+
+        $response->assertSessionHasErrors(['email'], null, 'updateProfileInformation');
+        Notification::assertSentToTimes($user, VerifyEmail::class, 10);
+    }
+
     public function test_due_reminders_are_not_sent_to_unverified_addresses(): void
     {
         Notification::fake();

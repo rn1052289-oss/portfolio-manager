@@ -692,6 +692,32 @@ final class InvoiceMailTest extends TestCase
      * @param  array<string, string>  $overrides
      * @return array<string, string>
      */
+    public function test_number_of_mails_is_limited_per_account(): void
+    {
+        Mail::fake();
+        $user = User::factory()->create();
+        $invoice = $this->createInvoice($user);
+        $this->actingAs($user);
+
+        // 件名が空の送信も回数に数える。
+        foreach (range(1, 30) as $attempt) {
+            $this->post(route('invoices.mail.store', $invoice), [])->assertSessionDoesntHaveErrors('mail');
+        }
+
+        $this->from(route('invoices.mail.create', $invoice))
+            ->post(route('invoices.mail.store', $invoice), $this->validPayload())
+            ->assertRedirect(route('invoices.mail.create', $invoice))
+            ->assertSessionHasErrors('mail');
+
+        Mail::assertNothingOutgoing();
+
+        // ほかのアカウントの送信は止めない。
+        $other = User::factory()->create();
+        $this->actingAs($other)
+            ->post(route('invoices.mail.store', $this->createInvoice($other)), [])
+            ->assertSessionDoesntHaveErrors('mail');
+    }
+
     private function validPayload(
         array $overrides = []
     ): array {

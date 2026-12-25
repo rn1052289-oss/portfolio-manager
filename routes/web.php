@@ -124,6 +124,7 @@ Route::middleware('auth')->group(function () {
                 ->name('create');
 
             Route::post('/', 'store')
+                ->middleware('throttle:invoice-mail')
                 ->name('store');
         });
 
