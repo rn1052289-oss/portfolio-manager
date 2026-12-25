@@ -17,17 +17,12 @@ final class UpdateBusinessProfileRequest extends FormRequest
      */
     protected $errorBag = 'updateBusinessProfile';
 
-    /**
-     * ログインユーザーだけ更新を許可します。
-     */
     public function authorize(): bool
     {
         return $this->user() !== null;
     }
 
     /**
-     * 事業者プロフィールのバリデーションルールです。
-     *
      * @return array<string, array<int, mixed>>
      */
     public function rules(): array
@@ -100,9 +95,6 @@ final class UpdateBusinessProfileRequest extends FormRequest
         ];
     }
 
-    /**
-     * 入力値をバリデーション前に整形します。
-     */
     protected function prepareForValidation(): void
     {
         $registrationNumber = $this->input(
@@ -128,9 +120,6 @@ final class UpdateBusinessProfileRequest extends FormRequest
         );
 
         if (is_string($bankAccountNumber)) {
-            /*
-             * 口座番号内の空白とハイフンを取り除きます。
-             */
             $bankAccountNumber = preg_replace(
                 '/[\s\-]+/',
                 '',
@@ -173,8 +162,6 @@ final class UpdateBusinessProfileRequest extends FormRequest
     }
 
     /**
-     * バリデーションメッセージです。
-     *
      * @return array<string, string>
      */
     public function messages(): array
@@ -188,8 +175,6 @@ final class UpdateBusinessProfileRequest extends FormRequest
     }
 
     /**
-     * 入力項目の日本語名です。
-     *
      * @return array<string, string>
      */
     public function attributes(): array

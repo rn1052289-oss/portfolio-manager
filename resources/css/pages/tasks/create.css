@@ -1,6 +1,4 @@
-/* ==============================
-   Task Create Page
-============================== */
+/* Task Create Page */
 
 .task-create-page {
     display: grid;
@@ -10,9 +8,7 @@
     min-width: 0;
 }
 
-/* ==============================
-   Create Card
-============================== */
+/* Create Card */
 
 .task-create-card {
     overflow: hidden;
@@ -53,9 +49,7 @@
     color: #dc2626;
 }
 
-/* ==============================
-   Form
-============================== */
+/* Form */
 
 .task-form {
     min-width: 0;
@@ -69,9 +63,7 @@
     padding: 26px 24px 28px;
 }
 
-/* ==============================
-   Form Group
-============================== */
+/* Form Group */
 
 .task-form-group {
     min-width: 0;
@@ -81,9 +73,7 @@
     grid-column: 1 / -1;
 }
 
-/* ==============================
-   Form Label
-============================== */
+/* Form Label */
 
 .task-form-label {
     display: inline-flex;
@@ -102,9 +92,7 @@
     font-weight: 900;
 }
 
-/* ==============================
-   Form Controls
-============================== */
+/* Form Controls */
 
 .task-form-control {
     display: block;
@@ -153,9 +141,7 @@
         0 0 0 3px rgba(220, 38, 38, 0.1);
 }
 
-/* ==============================
-   Select
-============================== */
+/* Select */
 
 .task-form-select-wrap {
     position: relative;
@@ -182,26 +168,20 @@
     cursor: pointer;
 }
 
-/* ==============================
-   Date
-============================== */
+/* Date */
 
 .task-form-control--date {
     cursor: pointer;
 }
 
-/* ==============================
-   Textarea
-============================== */
+/* Textarea */
 
 .task-form-textarea {
     min-height: 150px;
     resize: vertical;
 }
 
-/* ==============================
-   Form Help / Meta
-============================== */
+/* Form Help / Meta */
 
 .task-form-meta {
     display: flex;
@@ -232,9 +212,7 @@
     white-space: nowrap;
 }
 
-/* ==============================
-   Field Error
-============================== */
+/* Field Error */
 
 .task-form-error {
     margin: 7px 0 0;
@@ -244,9 +222,7 @@
     line-height: 1.55;
 }
 
-/* ==============================
-   Error Alert
-============================== */
+/* Error Alert */
 
 .task-form-alert {
     margin: 24px 24px 0;
@@ -275,9 +251,7 @@
     line-height: 1.6;
 }
 
-/* ==============================
-   Form Actions
-============================== */
+/* Form Actions */
 
 .task-form__actions {
     display: flex;
@@ -345,9 +319,7 @@
     outline-offset: 3px;
 }
 
-/* ==============================
-   Task Create Responsive
-============================== */
+/* Task Create Responsive */
 
 @media (max-width: 760px) {
     .task-create-page {

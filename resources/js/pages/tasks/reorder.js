@@ -16,8 +16,6 @@ if (taskList) {
     let statusTimer = null;
 
     /**
-     * 現在のDOM順からTask ID配列を取得する。
-     *
      * @returns {number[]}
      */
     const getTaskIds = () => {
@@ -27,8 +25,6 @@ if (taskList) {
     };
 
     /**
-     * 指定されたTask ID順へDOMを戻す。
-     *
      * @param {number[]} taskIds
      */
     const restoreTaskOrder = (taskIds) => {
@@ -50,8 +46,6 @@ if (taskList) {
     };
 
     /**
-     * 並び替え保存状態を画面へ表示する。
-     *
      * @param {'saving'|'success'|'error'} type
      * @param {string} message
      */

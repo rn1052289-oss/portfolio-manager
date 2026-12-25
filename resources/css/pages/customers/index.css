@@ -1,6 +1,4 @@
-/* ========================================
-   Customer Index
-======================================== */
+/* Customer Index */
 
 .customer-index {
     display: grid;
@@ -8,9 +6,7 @@
     width: 100%;
 }
 
-/* ========================================
-   Header Actions
-======================================== */
+/* Header Actions */
 
 .customer-index-actions {
     display: flex;
@@ -78,9 +74,7 @@
     outline-offset: 3px;
 }
 
-/* ========================================
-   Flash Message
-======================================== */
+/* Flash Message */
 
 .customer-index__flash {
     padding: 14px 18px;
@@ -93,9 +87,7 @@
     border-radius: 12px;
 }
 
-/* ========================================
-   Empty State
-======================================== */
+/* Empty State */
 
 .customer-empty {
     display: grid;
@@ -154,9 +146,7 @@
     border-radius: 10px;
 }
 
-/* ========================================
-   Desktop Table
-======================================== */
+/* Desktop Table */
 
 .customer-table-panel {
     overflow: hidden;
@@ -323,9 +313,7 @@
     text-align: center !important;
 }
 
-/* ========================================
-   Detail Link
-======================================== */
+/* Detail Link */
 
 .customer-detail-link {
     display: inline-flex;
@@ -355,9 +343,7 @@
     border-color: #93c5fd;
 }
 
-/* ========================================
-   Mobile Cards
-======================================== */
+/* Mobile Cards */
 
 .customer-card-list {
     display: none;
@@ -473,9 +459,7 @@
     font-weight: 700;
 }
 
-/* ========================================
-   Custom Pagination
-======================================== */
+/* Custom Pagination */
 
 .customer-pagination {
     display: flex;
@@ -582,9 +566,7 @@
     font-weight: 800;
 }
 
-/* ========================================
-   Responsive
-======================================== */
+/* Responsive */
 
 @media (max-width: 1100px) {
 
@@ -710,9 +692,7 @@
     }
 }
 
-/* ========================================
-   Reduced Motion
-======================================== */
+/* Reduced Motion */
 
 @media (prefers-reduced-motion: reduce) {
     .customer-index-action,

@@ -21,9 +21,6 @@ use Illuminate\View\View;
 
 final class InvoiceController extends Controller
 {
-    /**
-     * ログインユーザーの請求書一覧を表示します。
-     */
     public function index(): View
     {
         $this->authorize('viewAny', Invoice::class);
@@ -42,9 +39,6 @@ final class InvoiceController extends Controller
         ]);
     }
 
-    /**
-     * 請求書の新規作成画面を表示します。
-     */
     public function create(): View
     {
         $this->authorize('create', Invoice::class);
@@ -55,9 +49,6 @@ final class InvoiceController extends Controller
         ]);
     }
 
-    /**
-     * 新しい請求書を下書きとして保存します。
-     */
     public function store(
         StoreInvoiceRequest $request,
         InvoiceNumberGenerator $invoiceNumberGenerator
@@ -89,9 +80,6 @@ final class InvoiceController extends Controller
             ->with('success', '請求書を下書きとして保存しました。');
     }
 
-    /**
-     * 請求書の詳細画面を表示します。
-     */
     public function show(Invoice $invoice): View
     {
         $this->authorize('view', $invoice);
@@ -106,15 +94,8 @@ final class InvoiceController extends Controller
         ]);
     }
 
-    /**
-     * 請求書の編集画面を表示します。
-     */
     public function edit(Invoice $invoice): View
     {
-        /*
-         * InvoicePolicyにより、
-         * 所有者本人かつ下書きの場合だけ許可します。
-         */
         $this->authorize('update', $invoice);
 
         return view('invoices.form', [
@@ -123,9 +104,6 @@ final class InvoiceController extends Controller
         ]);
     }
 
-    /**
-     * 下書き請求書を更新します。
-     */
     public function update(
         UpdateInvoiceRequest $request,
         Invoice $invoice,
@@ -160,14 +138,8 @@ final class InvoiceController extends Controller
             ->with('success', '請求書を更新しました。');
     }
 
-    /**
-     * 下書き請求書を削除します。
-     */
     public function destroy(Invoice $invoice): RedirectResponse
     {
-        /*
-         * 所有者本人かつ下書きかをPolicyで確認します。
-         */
         $this->authorize('delete', $invoice);
 
         $result = DB::transaction(function () use ($invoice): string {
@@ -221,8 +193,6 @@ final class InvoiceController extends Controller
     }
 
     /**
-     * 請求書フォームで使用する案件と顧客を取得します。
-     *
      * @return array{
      *     projects: Collection<int, Project>,
      *     customers: Collection<int, Customer>
@@ -293,8 +263,6 @@ final class InvoiceController extends Controller
     }
 
     /**
-     * Customerから請求先スナップショットを作成します。
-     *
      * @return array<string, string|null>
      */
     private function customerSnapshot(Customer $customer): array
@@ -355,9 +323,6 @@ final class InvoiceController extends Controller
         ];
     }
 
-    /**
-     * 現在の税率と端数処理方法で消費税を計算します。
-     */
     private function calculateTaxAmount(int $subtotal): int
     {
         return intdiv(

@@ -13,14 +13,8 @@ use RuntimeException;
 
 final class InvoicePdfService
 {
-    /**
-     * PDFを保存するFilesystemディスクです。
-     */
     private const DISK = 'local';
 
-    /**
-     * localディスク内の非公開保存ディレクトリです。
-     */
     private const DIRECTORY = 'private/invoices';
 
     /**
@@ -63,9 +57,6 @@ final class InvoicePdfService
         return $missingFields;
     }
 
-    /**
-     * 請求書PDFをメモリ上に生成します。
-     */
     public function make(Invoice $invoice): PdfDocument
     {
         return PdfFacade::loadView(
@@ -107,9 +98,6 @@ final class InvoicePdfService
         return $path;
     }
 
-    /**
-     * ブラウザへ返すPDFファイル名を生成します。
-     */
     public function downloadFileName(Invoice $invoice): string
     {
         return sprintf(
@@ -118,9 +106,6 @@ final class InvoicePdfService
         );
     }
 
-    /**
-     * PDFの非公開保存先を生成します。
-     */
     private function storagePath(Invoice $invoice): string
     {
         return sprintf(
@@ -131,17 +116,11 @@ final class InvoicePdfService
         );
     }
 
-    /**
-     * PDF保存に使用するFilesystemを取得します。
-     */
     private function disk(): Filesystem
     {
         return Storage::disk(self::DISK);
     }
 
-    /**
-     * 請求書番号を安全なファイル名へ変換します。
-     */
     private function safeInvoiceNumber(Invoice $invoice): string
     {
         $invoiceNumber = preg_replace(

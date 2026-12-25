@@ -15,9 +15,6 @@ final class InvoiceCreateTest extends TestCase
 {
     use RefreshDatabase;
 
-    /**
-     * 未ログインユーザーは請求書作成画面を表示できません。
-     */
     public function test_guest_is_redirected_from_invoice_create_page(): void
     {
         $response = $this->get(
@@ -29,9 +26,6 @@ final class InvoiceCreateTest extends TestCase
         );
     }
 
-    /**
-     * ログインユーザーは請求書作成画面を表示できます。
-     */
     public function test_authenticated_user_can_view_invoice_create_page(): void
     {
         $user = User::factory()->create();
@@ -65,9 +59,6 @@ final class InvoiceCreateTest extends TestCase
             ->assertSeeText($customer->name);
     }
 
-    /**
-     * 作成画面にはログインユーザー本人の案件と顧客だけが表示されます。
-     */
     public function test_invoice_create_page_only_displays_owned_projects_and_customers(): void
     {
         $user = User::factory()->create();
@@ -136,9 +127,6 @@ final class InvoiceCreateTest extends TestCase
             ->assertDontSeeText($otherCustomer->name);
     }
 
-    /**
-     * 案件に紐づく顧客IDが選択肢のdata属性へ設定されます。
-     */
     public function test_project_option_contains_linked_customer_id(): void
     {
         $user = User::factory()->create();
@@ -167,9 +155,6 @@ final class InvoiceCreateTest extends TestCase
             ->assertSeeText($project->title);
     }
 
-    /**
-     * 顧客はあるが案件がない場合、案件登録への導線が表示されます。
-     */
     public function test_create_page_prompts_user_to_register_project_when_projects_are_empty(): void
     {
         $user = User::factory()->create();
@@ -195,9 +180,6 @@ final class InvoiceCreateTest extends TestCase
             );
     }
 
-    /**
-     * 案件はあるが顧客がない場合、顧客登録への導線が表示されます。
-     */
     public function test_create_page_prompts_user_to_register_customer_when_customers_are_empty(): void
     {
         $user = User::factory()->create();

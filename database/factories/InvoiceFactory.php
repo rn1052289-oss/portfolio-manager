@@ -17,15 +17,11 @@ use Illuminate\Support\Str;
 final class InvoiceFactory extends Factory
 {
     /**
-     * 対象モデルです。
-     *
      * @var class-string<Invoice>
      */
     protected $model = Invoice::class;
 
     /**
-     * 請求書の初期データを定義します。
-     *
      * @return array<string, mixed>
      */
     public function definition(): array
@@ -67,9 +63,6 @@ final class InvoiceFactory extends Factory
             'billing_postal_code' => fake()->postcode(),
             'billing_address' => fake()->address(),
 
-            /*
-             * 請求書発行時点の発行者情報です。
-             */
             'issuer_business_name' => 'ClientWork Studio',
             'issuer_representative_name' => '山田 太郎',
             'issuer_email' => 'billing@example.com',
@@ -109,9 +102,6 @@ final class InvoiceFactory extends Factory
         ];
     }
 
-    /**
-     * 送信済み請求書の状態です。
-     */
     public function sent(): static
     {
         return $this->state(fn (): array => [
@@ -122,9 +112,6 @@ final class InvoiceFactory extends Factory
         ]);
     }
 
-    /**
-     * 入金済み請求書の状態です。
-     */
     public function paid(): static
     {
         return $this->state(fn (): array => [
@@ -136,9 +123,6 @@ final class InvoiceFactory extends Factory
         ]);
     }
 
-    /**
-     * 支払期限切れ請求書の状態です。
-     */
     public function overdue(): static
     {
         return $this->state(fn (): array => [
@@ -151,9 +135,6 @@ final class InvoiceFactory extends Factory
         ]);
     }
 
-    /**
-     * キャンセル済み請求書の状態です。
-     */
     public function canceled(): static
     {
         return $this->state(fn (): array => [

@@ -46,9 +46,6 @@ final class InvoiceRequestTest extends TestCase
         );
     }
 
-    /**
-     * 正しい請求書入力はバリデーションを通過します。
-     */
     public function test_valid_invoice_store_request_passes_validation(): void
     {
         $user = User::factory()->create();
@@ -98,9 +95,6 @@ final class InvoiceRequestTest extends TestCase
             );
     }
 
-    /**
-     * 他ユーザーが所有する案件は請求書に指定できません。
-     */
     public function test_store_request_rejects_another_users_project(): void
     {
         $user = User::factory()->create();
@@ -141,9 +135,6 @@ final class InvoiceRequestTest extends TestCase
             ]);
     }
 
-    /**
-     * 他ユーザーが所有する顧客は請求書に指定できません。
-     */
     public function test_store_request_rejects_another_users_customer(): void
     {
         $user = User::factory()->create();
@@ -184,9 +175,6 @@ final class InvoiceRequestTest extends TestCase
             ]);
     }
 
-    /**
-     * 案件に紐づく顧客と異なる顧客は請求書に指定できません。
-     */
     public function test_store_request_rejects_customer_that_does_not_match_project(): void
     {
         $user = User::factory()->create();
@@ -225,9 +213,6 @@ final class InvoiceRequestTest extends TestCase
             ]);
     }
 
-    /**
-     * 小計と消費税の合計に一致しない合計金額は拒否されます。
-     */
     public function test_store_request_rejects_inconsistent_total_amount(): void
     {
         $user = User::factory()->create();
@@ -262,9 +247,6 @@ final class InvoiceRequestTest extends TestCase
             ]);
     }
 
-    /**
-     * 発行日より前の支払期限は拒否されます。
-     */
     public function test_store_request_rejects_due_date_before_issued_at(): void
     {
         $user = User::factory()->create();
@@ -299,9 +281,6 @@ final class InvoiceRequestTest extends TestCase
             ]);
     }
 
-    /**
-     * サーバー管理項目の改ざんは拒否されます。
-     */
     public function test_store_request_rejects_prohibited_fields(): void
     {
         $user = User::factory()->create();
@@ -327,7 +306,6 @@ final class InvoiceRequestTest extends TestCase
                 'issued_at' => '2026-07-21',
                 'due_date' => '2026-08-31',
 
-                // 改ざん対象
                 'user_id' => 999,
                 'status' => 'paid',
                 'invoice_number' => 'INV-999999',
@@ -354,9 +332,6 @@ final class InvoiceRequestTest extends TestCase
             ]);
     }
 
-    /**
-     * 所有者は下書き状態の請求書を更新できます。
-     */
     public function test_owner_can_update_draft_invoice(): void
     {
         $user = User::factory()->create();
@@ -413,9 +388,6 @@ final class InvoiceRequestTest extends TestCase
             );
     }
 
-    /**
-     * 送信済みの請求書は更新できません。
-     */
     public function test_owner_cannot_update_sent_invoice(): void
     {
         $user = User::factory()->create();
@@ -454,9 +426,6 @@ final class InvoiceRequestTest extends TestCase
         $response->assertForbidden();
     }
 
-    /**
-     * 支払済みの請求書は更新できません。
-     */
     public function test_owner_cannot_update_paid_invoice(): void
     {
         $user = User::factory()->create();
@@ -496,9 +465,6 @@ final class InvoiceRequestTest extends TestCase
         $response->assertForbidden();
     }
 
-    /**
-     * 他ユーザーの請求書は更新できません。
-     */
     public function test_user_cannot_update_another_users_invoice(): void
     {
         $user = User::factory()->create();

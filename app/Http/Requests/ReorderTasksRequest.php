@@ -7,9 +7,6 @@ use Illuminate\Foundation\Http\FormRequest;
 
 class ReorderTasksRequest extends FormRequest
 {
-    /**
-     * この並び替えリクエストを実行できるか判定する。
-     */
     public function authorize(): bool
     {
         $project = $this->route('project');
@@ -22,8 +19,6 @@ class ReorderTasksRequest extends FormRequest
     }
 
     /**
-     * タスク並び替えで受け付ける入力値を検証する。
-     *
      * @return array<string, array<int, string>>
      */
     public function rules(): array
@@ -45,8 +40,6 @@ class ReorderTasksRequest extends FormRequest
     }
 
     /**
-     * バリデーションエラーメッセージを定義する。
-     *
      * @return array<string, string>
      */
     public function messages(): array

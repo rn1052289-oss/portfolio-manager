@@ -3,9 +3,7 @@
     gap: 22px;
 }
 
-/* ========================================
-   Hero
-======================================== */
+/* Hero */
 
 .profile-hero {
     display: flex;
@@ -83,9 +81,7 @@
     overflow-wrap: anywhere;
 }
 
-/* ========================================
-   Summary
-======================================== */
+/* Summary */
 
 .profile-summary {
     display: grid;
@@ -110,9 +106,7 @@
     font-weight: 800;
 }
 
-/* ========================================
-   Content Layout
-======================================== */
+/* Content Layout */
 
 .profile-content-grid {
     display: grid;
@@ -193,9 +187,7 @@
     outline-offset: 3px;
 }
 
-/* ========================================
-   Feedback
-======================================== */
+/* Feedback */
 
 .profile-feedback {
     padding: 12px 14px;
@@ -215,9 +207,7 @@
     color: #15803d;
 }
 
-/* ========================================
-   Forms
-======================================== */
+/* Forms */
 
 .profile-form {
     display: grid;
@@ -379,9 +369,7 @@
     transform: translateY(0);
 }
 
-/* ========================================
-   Password Disclosure
-======================================== */
+/* Password Disclosure */
 
 .profile-panel--password {
     gap: 16px;
@@ -480,9 +468,7 @@
     border-top: 1px solid #e2e8f0;
 }
 
-/* ========================================
-   Business Profile
-======================================== */
+/* Business Profile */
 
 .profile-panel--business {
     gap: 16px;
@@ -707,9 +693,7 @@
     cursor: pointer;
 }
 
-/* ========================================
-   Recent Projects
-======================================== */
+/* Recent Projects */
 
 .profile-project-list {
     display: grid;
@@ -802,9 +786,7 @@
     font-weight: 700;
 }
 
-/* ========================================
-   Empty State
-======================================== */
+/* Empty State */
 
 .profile-empty {
     display: grid;
@@ -840,9 +822,7 @@
     text-decoration: underline;
 }
 
-/* ========================================
-   Responsive
-======================================== */
+/* Responsive */
 
 @media (max-width: 1180px) {
     .profile-summary {
@@ -976,9 +956,7 @@
     }
 }
 
-/* ========================================
-   Reduced Motion
-======================================== */
+/* Reduced Motion */
 
 @media (prefers-reduced-motion: reduce) {
     .profile-form__input,

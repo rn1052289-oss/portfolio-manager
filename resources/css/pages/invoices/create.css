@@ -1,6 +1,4 @@
-/* ========================================
-   Invoice Create Page
-======================================== */
+/* Invoice Create Page */
 
 .invoice-form-page {
     display: grid;
@@ -9,9 +7,7 @@
     min-width: 0;
 }
 
-/* ========================================
-   Page Header
-======================================== */
+/* Page Header */
 
 .invoice-form-page__header {
     display: flex;
@@ -64,9 +60,7 @@
     text-align: right;
 }
 
-/* ========================================
-   Requirements
-======================================== */
+/* Requirements */
 
 .invoice-form-requirements {
     padding: 36px;
@@ -114,9 +108,7 @@
     margin-top: 24px;
 }
 
-/* ========================================
-   Amount Section
-======================================== */
+/* Amount Section */
 
 .invoice-form__section--amount {
     overflow: hidden;
@@ -261,9 +253,7 @@
     line-height: 1.7;
 }
 
-/* ========================================
-   Payment Summary
-======================================== */
+/* Payment Summary */
 
 .invoice-form__calculation {
     display: flex;
@@ -383,9 +373,7 @@
     border-radius: 9px;
 }
 
-/* ========================================
-   Responsive
-======================================== */
+/* Responsive */
 
 @media (max-width: 1100px) {
     .invoice-form__amount-layout {
@@ -507,9 +495,7 @@
     }
 }
 
-/* ========================================
-   Reduced Motion
-======================================== */
+/* Reduced Motion */
 
 @media (prefers-reduced-motion: reduce) {
     .invoice-form__calculation {

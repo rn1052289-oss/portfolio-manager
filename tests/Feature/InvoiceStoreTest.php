@@ -16,9 +16,6 @@ final class InvoiceStoreTest extends TestCase
 {
     use RefreshDatabase;
 
-    /**
-     * 未ログインユーザーは請求書を保存できません。
-     */
     public function test_guest_cannot_store_invoice(): void
     {
         $response = $this->post(
@@ -41,9 +38,6 @@ final class InvoiceStoreTest extends TestCase
         );
     }
 
-    /**
-     * 正しい入力で請求書を下書き保存できます。
-     */
     public function test_authenticated_user_can_store_draft_invoice(): void
     {
         $user = User::factory()->create();
@@ -186,10 +180,6 @@ final class InvoiceStoreTest extends TestCase
         );
     }
 
-    /**
-     * 顧客情報を請求書作成時点の内容として保存し、
-     * 公開用トークンなどのシステム項目を生成します。
-     */
     public function test_store_snapshots_customer_information_and_generates_system_fields(): void
     {
         $user = User::factory()->create();
@@ -224,9 +214,6 @@ final class InvoiceStoreTest extends TestCase
             route('invoices.index')
         );
 
-        /*
-         * 請求書作成後に顧客マスタを変更します。
-         */
         $customer->update([
             'name' => '株式会社新顧客名',
             'contact_name' => '変更後担当者',
@@ -299,10 +286,6 @@ final class InvoiceStoreTest extends TestCase
         );
     }
 
-    /**
-     * 事業者プロフィールを請求書作成時点の発行者情報として保存し、
-     * 税情報と取引日もシステム側で設定します。
-     */
     public function test_store_snapshots_business_profile_and_tax_information(): void
     {
         $user = User::factory()->create();
@@ -347,12 +330,6 @@ final class InvoiceStoreTest extends TestCase
             ->assertRedirect(route('invoices.index'))
             ->assertSessionHasNoErrors();
 
-        /*
-         * 請求書作成後に事業者プロフィールを変更します。
-         *
-         * Invoiceへ保存したスナップショットが、
-         * 後から変化しないことを確認します。
-         */
         $businessProfile->update([
             'business_name' => '変更後の屋号',
             'bank_name' => '変更後銀行',
@@ -463,10 +440,6 @@ final class InvoiceStoreTest extends TestCase
         );
     }
 
-    /**
-     * 発行者スナップショットや税設定などのシステム項目は、
-     * リクエストから直接指定できません。
-     */
     public function test_store_rejects_system_managed_issuer_and_tax_fields(): void
     {
         $user = User::factory()->create();
@@ -535,10 +508,6 @@ final class InvoiceStoreTest extends TestCase
         );
     }
 
-    /**
-     * 同じユーザー・同じ発行月では、
-     * 請求書番号が0001から順番に発行されます。
-     */
     public function test_store_generates_sequential_invoice_numbers(): void
     {
         $user = User::factory()->create();
@@ -606,9 +575,6 @@ final class InvoiceStoreTest extends TestCase
         );
     }
 
-    /**
-     * 他ユーザーが所有する案件は使用できません。
-     */
     public function test_store_rejects_another_users_project(): void
     {
         $user = User::factory()->create();
@@ -658,9 +624,6 @@ final class InvoiceStoreTest extends TestCase
         );
     }
 
-    /**
-     * 他ユーザーが所有する顧客は使用できません。
-     */
     public function test_store_rejects_another_users_customer(): void
     {
         $user = User::factory()->create();
@@ -711,8 +674,6 @@ final class InvoiceStoreTest extends TestCase
     }
 
     /**
-     * 正常な請求書保存データです。
-     *
      * @return array<string, int|string>
      */
     private function validPayload(

@@ -32,9 +32,6 @@ final class InvoiceNumberGeneratorTest extends TestCase
         );
     }
 
-    /**
-     * 初回の請求書番号は0001から始まります。
-     */
     public function test_first_invoice_number_starts_at_0001(): void
     {
         $user = User::factory()->create();
@@ -65,9 +62,6 @@ final class InvoiceNumberGeneratorTest extends TestCase
         );
     }
 
-    /**
-     * 同じユーザー・同じ月の2件目は0002になります。
-     */
     public function test_second_invoice_number_in_same_month_is_0002(): void
     {
         $user = User::factory()->create();
@@ -110,9 +104,6 @@ final class InvoiceNumberGeneratorTest extends TestCase
         );
     }
 
-    /**
-     * 発行月が変わると連番は0001へ戻ります。
-     */
     public function test_invoice_number_resets_when_period_changes(): void
     {
         $user = User::factory()->create();
@@ -312,9 +303,6 @@ final class InvoiceNumberGeneratorTest extends TestCase
         );
     }
 
-    /**
-     * 既存請求書のランダムな番号は新しい採番へ影響しません。
-     */
     public function test_existing_random_invoice_number_does_not_affect_sequence(): void
     {
         $user = User::factory()->create();

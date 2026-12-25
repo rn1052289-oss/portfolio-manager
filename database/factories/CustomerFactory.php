@@ -14,15 +14,11 @@ use Illuminate\Database\Eloquent\Factories\Factory;
 final class CustomerFactory extends Factory
 {
     /**
-     * Factoryが対応するモデルです。
-     *
      * @var class-string<Customer>
      */
     protected $model = Customer::class;
 
     /**
-     * 顧客の初期テストデータを定義します。
-     *
      * @return array<string, mixed>
      */
     public function definition(): array

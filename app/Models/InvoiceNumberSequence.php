@@ -10,8 +10,6 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 final class InvoiceNumberSequence extends Model
 {
     /**
-     * 一括代入を許可するカラムです。
-     *
      * @var array<int, string>
      */
     protected $fillable = [
@@ -21,8 +19,6 @@ final class InvoiceNumberSequence extends Model
     ];
 
     /**
-     * 属性を適切なPHP型へ変換します。
-     *
      * @var array<string, string>
      */
     protected $casts = [
@@ -30,9 +26,6 @@ final class InvoiceNumberSequence extends Model
         'last_number' => 'integer',
     ];
 
-    /**
-     * この連番を所有するユーザーです。
-     */
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);

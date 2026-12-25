@@ -13,9 +13,6 @@ use OverflowException;
 
 final class InvoiceNumberGenerator
 {
-    /**
-     * 請求書番号の接頭辞です。
-     */
     private const PREFIX = 'INV';
 
     /**

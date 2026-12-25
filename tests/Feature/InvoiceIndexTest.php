@@ -16,9 +16,6 @@ final class InvoiceIndexTest extends TestCase
 {
     use RefreshDatabase;
 
-    /**
-     * 未ログインユーザーは請求書一覧を表示できません。
-     */
     public function test_guest_is_redirected_from_invoice_index(): void
     {
         $response = $this->get(route('invoices.index'));
@@ -26,9 +23,6 @@ final class InvoiceIndexTest extends TestCase
         $response->assertRedirect(route('login'));
     }
 
-    /**
-     * ログインユーザーは請求書一覧を表示できます。
-     */
     public function test_authenticated_user_can_view_invoice_index(): void
     {
         $user = User::factory()->create();
@@ -43,9 +37,6 @@ final class InvoiceIndexTest extends TestCase
             ->assertViewHas('invoices');
     }
 
-    /**
-     * 一覧にはログインユーザー本人の請求書だけが表示されます。
-     */
     public function test_invoice_index_only_displays_invoices_owned_by_authenticated_user(): void
     {
         $user = User::factory()->create();
@@ -100,9 +91,6 @@ final class InvoiceIndexTest extends TestCase
             ->assertDontSeeText($otherInvoice->title);
     }
 
-    /**
-     * 請求書に紐づく案件・顧客・金額・ステータスが表示されます。
-     */
     public function test_invoice_index_displays_invoice_related_information(): void
     {
         $user = User::factory()->create();
@@ -151,9 +139,6 @@ final class InvoiceIndexTest extends TestCase
             ->assertSeeText('2026/08/31');
     }
 
-    /**
-     * 請求書一覧は1ページあたり10件に分割されます。
-     */
     public function test_invoice_index_paginates_invoices_by_ten_items(): void
     {
         $user = User::factory()->create();

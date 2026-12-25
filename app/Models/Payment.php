@@ -60,8 +60,6 @@ final class Payment extends Model
     ];
 
     /**
-     * 属性を適切なPHP型へ変換します。
-     *
      * @var array<string, string>
      */
     protected $casts = [
@@ -71,25 +69,16 @@ final class Payment extends Model
         'metadata' => 'array',
     ];
 
-    /**
-     * 決済がすでに成功しているか判定する。
-     */
     public function isSucceeded(): bool
     {
         return $this->status === self::STATUS_SUCCEEDED;
     }
 
-    /**
-     * 決済がキャンセル済みか判定する。
-     */
     public function isCanceled(): bool
     {
         return $this->status === self::STATUS_CANCELED;
     }
 
-    /**
-     * 所有者・案件・金額・通貨まで含めて、請求書と対応する決済か判定する。
-     */
     public function matchesInvoice(Invoice $invoice): bool
     {
         return (int) $this->invoice_id === (int) $invoice->getKey()
@@ -98,25 +87,16 @@ final class Payment extends Model
             && $invoice->matchesAmount((int) $this->amount, (string) $this->currency);
     }
 
-    /**
-     * この決済を所有するユーザーです。
-     */
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
     }
 
-    /**
-     * この決済に紐づく案件です。
-     */
     public function project(): BelongsTo
     {
         return $this->belongsTo(Project::class);
     }
 
-    /**
-     * この決済に紐づく請求書です。
-     */
     public function invoice(): BelongsTo
     {
         return $this->belongsTo(Invoice::class);

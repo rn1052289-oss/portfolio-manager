@@ -11,9 +11,6 @@ class ProjectPriorityTest extends TestCase
 {
     use RefreshDatabase;
 
-    /**
-     * 案件登録時に選択した優先度を保存できることを確認します。
-     */
     public function test_project_priority_can_be_saved_when_creating_a_project(): void
     {
         $user = User::factory()->create();
@@ -37,9 +34,6 @@ class ProjectPriorityTest extends TestCase
         ]);
     }
 
-    /**
-     * 案件編集時に優先度を変更できることを確認します。
-     */
     public function test_project_priority_can_be_updated(): void
     {
         $user = User::factory()->create();
@@ -71,9 +65,6 @@ class ProjectPriorityTest extends TestCase
         ]);
     }
 
-    /**
-     * 許可されていない優先度を拒否できることを確認します。
-     */
     public function test_invalid_project_priority_is_rejected(): void
     {
         $user = User::factory()->create();
@@ -98,9 +89,6 @@ class ProjectPriorityTest extends TestCase
         ]);
     }
 
-    /**
-     * 優先度が未送信の場合に登録を拒否できることを確認します。
-     */
     public function test_project_priority_is_required(): void
     {
         $user = User::factory()->create();
@@ -124,9 +112,6 @@ class ProjectPriorityTest extends TestCase
         $this->assertDatabaseCount('projects', 0);
     }
 
-    /**
-     * Factoryで作成する案件の初期優先度が中であることを確認します。
-     */
     public function test_project_factory_uses_medium_priority_by_default(): void
     {
         $project = Project::factory()->make();
@@ -142,9 +127,6 @@ class ProjectPriorityTest extends TestCase
         );
     }
 
-    /**
-     * 案件一覧がステータスではなく保存済み優先度を表示することを確認します。
-     */
     public function test_project_index_displays_saved_priority_instead_of_status_based_priority(): void
     {
         $user = User::factory()->create();
@@ -170,9 +152,6 @@ class ProjectPriorityTest extends TestCase
             ->assertDontSee('project-priority--low', false);
     }
 
-    /**
-     * 他ユーザーが所有する案件の優先度を変更できないことを確認します。
-     */
     public function test_user_cannot_update_another_users_project_priority(): void
     {
         $owner = User::factory()->create();
@@ -204,8 +183,6 @@ class ProjectPriorityTest extends TestCase
     }
 
     /**
-     * 案件登録・更新テストで使用する正常な入力データです。
-     *
      * @param  array<string, mixed>  $overrides
      * @return array<string, mixed>
      */

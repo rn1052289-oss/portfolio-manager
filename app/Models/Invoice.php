@@ -40,19 +40,11 @@ final class Invoice extends Model
         self::STATUS_CANCELED => 'キャンセル',
     ];
 
-    /**
-     * 現在の標準税率です。
-     */
     public const DEFAULT_TAX_RATE = 10;
 
-    /**
-     * 消費税の端数を切り捨てます。
-     */
     public const TAX_ROUNDING_FLOOR = 'floor';
 
     /**
-     * 使用可能な請求書ステータスです。
-     *
      * @var array<int, string>
      */
     public const STATUSES = [
@@ -74,8 +66,6 @@ final class Invoice extends Model
     ];
 
     /**
-     * 一括代入を許可するカラムです。
-     *
      * @var array<int, string>
      */
     protected $fillable = [
@@ -96,9 +86,6 @@ final class Invoice extends Model
         'billing_postal_code',
         'billing_address',
 
-        /*
-         * 請求書作成・更新時点の発行者情報です。
-         */
         'issuer_business_name',
         'issuer_representative_name',
         'issuer_email',
@@ -112,9 +99,6 @@ final class Invoice extends Model
         'issuer_bank_account_number',
         'issuer_bank_account_holder',
 
-        /*
-         * 取引日・税率・端数処理方法です。
-         */
         'transaction_date',
         'tax_rate',
         'tax_rounding_method',
@@ -131,8 +115,6 @@ final class Invoice extends Model
     ];
 
     /**
-     * 属性を適切なPHP型へ変換します。
-     *
      * @var array<string, string>
      */
     protected $casts = [
@@ -158,73 +140,46 @@ final class Invoice extends Model
         'send_count' => 'integer',
     ];
 
-    /**
-     * この請求書を所有するユーザーです。
-     */
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
     }
 
-    /**
-     * この請求書に紐づく案件です。
-     */
     public function project(): BelongsTo
     {
         return $this->belongsTo(Project::class);
     }
 
-    /**
-     * この請求書に紐づく顧客です。
-     */
     public function customer(): BelongsTo
     {
         return $this->belongsTo(Customer::class);
     }
 
-    /**
-     * この請求書に紐づく決済一覧です。
-     */
     public function payments(): HasMany
     {
         return $this->hasMany(Payment::class);
     }
 
-    /**
-     * 下書きか判定します。
-     */
     public function isDraft(): bool
     {
         return $this->status === self::STATUS_DRAFT;
     }
 
-    /**
-     * 送信済みか判定します。
-     */
     public function isSent(): bool
     {
         return $this->status === self::STATUS_SENT;
     }
 
-    /**
-     * 入金済みか判定します。
-     */
     public function isPaid(): bool
     {
         return $this->status === self::STATUS_PAID;
     }
 
-    /**
-     * 支払期限切れか判定します。
-     */
     public function isOverdue(): bool
     {
         return $this->status === self::STATUS_OVERDUE;
     }
 
-    /**
-     * キャンセル済みか判定します。
-     */
     public function isCanceled(): bool
     {
         return $this->status === self::STATUS_CANCELED;

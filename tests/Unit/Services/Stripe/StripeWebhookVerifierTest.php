@@ -13,9 +13,6 @@ final class StripeWebhookVerifierTest extends TestCase
 {
     private const WEBHOOK_SECRET = 'whsec_test_webhook_secret';
 
-    /**
-     * 各テストで使用するWebhookシークレットを設定する。
-     */
     protected function setUp(): void
     {
         parent::setUp();
@@ -25,9 +22,6 @@ final class StripeWebhookVerifierTest extends TestCase
         ]);
     }
 
-    /**
-     * 正しい署名なら、検証済みのStripeイベントを取得できる。
-     */
     public function test_valid_signature_returns_verified_stripe_event(): void
     {
         $payload = $this->paymentIntentSucceededPayload();
@@ -57,9 +51,6 @@ final class StripeWebhookVerifierTest extends TestCase
         );
     }
 
-    /**
-     * 不正な署名なら、署名検証例外が発生する。
-     */
     public function test_invalid_signature_throws_exception(): void
     {
         $payload = $this->paymentIntentSucceededPayload();
@@ -79,9 +70,6 @@ final class StripeWebhookVerifierTest extends TestCase
         );
     }
 
-    /**
-     * テスト用のPaymentIntent成功イベントをJSONで作成する。
-     */
     private function paymentIntentSucceededPayload(): string
     {
         return json_encode([
@@ -100,9 +88,6 @@ final class StripeWebhookVerifierTest extends TestCase
         ], JSON_THROW_ON_ERROR);
     }
 
-    /**
-     * Stripeと同じ形式の署名ヘッダーを生成する。
-     */
     private function signatureHeader(
         string $payload,
         string $secret,

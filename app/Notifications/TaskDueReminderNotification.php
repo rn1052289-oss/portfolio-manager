@@ -25,8 +25,6 @@ class TaskDueReminderNotification extends Notification
     ) {}
 
     /**
-     * 通知に使用するチャンネルを返します。
-     *
      * @return array<int, string>
      */
     public function via(object $notifiable): array
@@ -34,9 +32,6 @@ class TaskDueReminderNotification extends Notification
         return ['mail'];
     }
 
-    /**
-     * メール通知を作成します。
-     */
     public function toMail(object $notifiable): MailMessage
     {
         $taskCount = $this->reminders->count();
@@ -54,10 +49,6 @@ class TaskDueReminderNotification extends Notification
     }
 
     /**
-     * 配列通知用のデータを返します。
-     *
-     * 今回はmailチャンネルだけを使用するため空配列です。
-     *
      * @return array<string, mixed>
      */
     public function toArray(object $notifiable): array
@@ -66,8 +57,6 @@ class TaskDueReminderNotification extends Notification
     }
 
     /**
-     * メール本文へ渡すタスク情報を作成します。
-     *
      * @return Collection<int, array{
      *     notification_type: string,
      *     notification_label: string,
@@ -122,9 +111,6 @@ class TaskDueReminderNotification extends Notification
             ->values();
     }
 
-    /**
-     * 通知種別を日本語へ変換します。
-     */
     private function notificationTypeLabel(string $notificationType): string
     {
         return match ($notificationType) {

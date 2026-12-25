@@ -1,6 +1,4 @@
-/* ========================================
-   Customer Show
-======================================== */
+/* Customer Show */
 
 .customer-show {
     display: grid;
@@ -173,9 +171,7 @@
     line-height: 1.4;
 }
 
-/* ========================================
-   Customer Information
-======================================== */
+/* Customer Information */
 
 .customer-information {
     display: grid;
@@ -301,9 +297,7 @@
     line-height: 1.6;
 }
 
-/* ========================================
-   Business Cards
-======================================== */
+/* Business Cards */
 
 .business-card-list {
     display: grid;
@@ -391,9 +385,7 @@
     background: #ffedd5;
 }
 
-/* ========================================
-   Danger Zone
-======================================== */
+/* Danger Zone */
 
 .customer-show-danger {
     padding: 24px;
@@ -473,9 +465,7 @@
     outline-offset: 3px;
 }
 
-/* ========================================
-   Responsive
-======================================== */
+/* Responsive */
 
 @media (max-width: 1100px) {
     .customer-show__layout {

@@ -16,9 +16,6 @@ class TaskDueNotificationServiceTest extends TestCase
 {
     use RefreshDatabase;
 
-    /**
-     * 通知対象だけを抽出し、対象外タスクを除外できることを確認します。
-     */
     public function test_it_sends_only_eligible_task_due_notifications(): void
     {
         Notification::fake();
@@ -175,9 +172,6 @@ class TaskDueNotificationServiceTest extends TestCase
         );
     }
 
-    /**
-     * 他ユーザーのタスクが同じメールへ混ざらないことを確認します。
-     */
     public function test_it_groups_notifications_by_project_owner(): void
     {
         Notification::fake();
@@ -265,9 +259,6 @@ class TaskDueNotificationServiceTest extends TestCase
         );
     }
 
-    /**
-     * 同じ期限・同じ通知種別を重複送信しないことを確認します。
-     */
     public function test_it_does_not_send_the_same_notification_twice(): void
     {
         Notification::fake();
@@ -389,9 +380,6 @@ class TaskDueNotificationServiceTest extends TestCase
         );
     }
 
-    /**
-     * failed履歴は再試行し、成功後にsentへ更新できることを確認します。
-     */
     public function test_it_retries_a_failed_notification_history(): void
     {
         Notification::fake();

@@ -52,10 +52,6 @@ class ProjectController extends Controller
             ])
         );
 
-        /*
-         * リレーション読み込みとタスク件数は、
-         * 一覧画面で必要な表示データなのでController側で追加する。
-         */
         $query
             ->with([
                 'category',
@@ -245,7 +241,7 @@ class ProjectController extends Controller
         $oldImagePath = $project->cover_image_path;
 
         /*
-         * 今回新しく保存した画像のパス。
+         * 新しく保存した画像のパス。
          *
          * DB更新に失敗した場合は、
          * この画像をcleanupする。

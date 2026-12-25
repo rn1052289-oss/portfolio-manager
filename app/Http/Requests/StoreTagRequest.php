@@ -8,17 +8,11 @@ use Illuminate\Validation\Rule;
 
 class StoreTagRequest extends FormRequest
 {
-    /**
-     * ログインユーザーだけがタグを登録できる
-     */
     public function authorize(): bool
     {
         return $this->user()->can('create', Tag::class);
     }
 
-    /**
-     * タグ登録のバリデーションルール
-     */
     public function rules(): array
     {
         return [
@@ -33,9 +27,6 @@ class StoreTagRequest extends FormRequest
         ];
     }
 
-    /**
-     * エラーメッセージ
-     */
     public function messages(): array
     {
         return [

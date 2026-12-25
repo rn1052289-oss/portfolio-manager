@@ -26,8 +26,6 @@ class TaskDueNotificationService
     private const PENDING_TIMEOUT_MINUTES = 30;
 
     /**
-     * 指定した基準日に通知すべきタスクを取得します。
-     *
      * @return Collection<int, array{
      *     task: Task,
      *     notification_type: string
@@ -64,8 +62,6 @@ class TaskDueNotificationService
     }
 
     /**
-     * 通知対象を案件所有者ごとにまとめます。
-     *
      * @param Collection<int, array{
      *     task: Task,
      *     notification_type: string
@@ -98,8 +94,6 @@ class TaskDueNotificationService
     }
 
     /**
-     * 通知対象を抽出し、案件所有者へメールを送信します。
-     *
      * @return array{
      *     reference_date: string,
      *     eligible_task_count: int,
@@ -231,9 +225,6 @@ class TaskDueNotificationService
         return $summary;
     }
 
-    /**
-     * 通知候補となるタスクの検索条件を作成します。
-     */
     private function candidateTaskQuery(
         CarbonImmutable $today
     ): Builder {
@@ -305,9 +296,6 @@ class TaskDueNotificationService
             ->orderBy('tasks.created_at');
     }
 
-    /**
-     * タスクの期限から通知種別を判定します。
-     */
     private function determineNotificationType(
         Task $task,
         CarbonImmutable $today
@@ -334,10 +322,6 @@ class TaskDueNotificationService
         };
     }
 
-    /**
-     * 同じ期限・同じ通知種別について、
-     * 送信を妨げる履歴があるか確認します。
-     */
     private function hasBlockingHistory(
         Task $task,
         string $notificationType
@@ -461,9 +445,6 @@ class TaskDueNotificationService
         );
     }
 
-    /**
-     * pending状態が一定時間以上残っているか判定します。
-     */
     private function isStalePending(
         TaskDueNotificationHistory $history
     ): bool {
@@ -479,8 +460,6 @@ class TaskDueNotificationService
     }
 
     /**
-     * 通知履歴を送信成功へ更新します。
-     *
      * @param  Collection<int, TaskDueNotificationHistory>  $histories
      */
     private function markHistoriesAsSent(
@@ -506,8 +485,6 @@ class TaskDueNotificationService
     }
 
     /**
-     * 通知履歴を送信失敗へ更新します。
-     *
      * @param  Collection<int, TaskDueNotificationHistory>  $histories
      */
     private function markHistoriesAsFailed(
@@ -533,9 +510,6 @@ class TaskDueNotificationService
             ]);
     }
 
-    /**
-     * 通知判定に使用する基準日を日本時間で作成します。
-     */
     private function resolveReferenceDate(
         CarbonInterface|string|null $referenceDate
     ): CarbonImmutable {

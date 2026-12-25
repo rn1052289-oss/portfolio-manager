@@ -12,8 +12,6 @@ class Customer extends Model
     use HasFactory;
 
     /**
-     * 一括代入を許可するカラムです。
-     *
      * @var array<int, string>
      */
     protected $fillable = [
@@ -29,25 +27,16 @@ class Customer extends Model
         'business_card_back_path',
     ];
 
-    /**
-     * 顧客を所有するユーザーです。
-     */
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
     }
 
-    /**
-     * 顧客に紐づく案件一覧です。
-     */
     public function projects(): HasMany
     {
         return $this->hasMany(Project::class);
     }
 
-    /**
-     * 顧客に紐づく請求書一覧です。
-     */
     public function invoices(): HasMany
     {
         return $this->hasMany(Invoice::class);

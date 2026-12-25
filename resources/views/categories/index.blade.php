@@ -95,10 +95,6 @@
                         </p>
                     </div>
                 @else
-                    {{-- =========================================
-                    Desktop Table
-                    901px以上で表示
-                    ========================================== --}}
                     <div class="category-table-wrap">
                         <table class="category-table">
                             <thead>
@@ -181,10 +177,6 @@
                         </table>
                     </div>
 
-                    {{-- =========================================
-                    Mobile Cards
-                    900px以下で表示
-                    ========================================== --}}
                     <div class="category-mobile-list">
                         @foreach ($categories as $category)
                             @php

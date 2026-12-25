@@ -14,8 +14,6 @@ final class FakeStripeService implements StripeServiceInterface
     private ?PaymentIntent $paymentIntentToReturn = null;
 
     /**
-     * PaymentIntent作成時に渡された引数です。
-     *
      * @var array<int, array{
      *     amount: int,
      *     currency: string,
@@ -27,8 +25,6 @@ final class FakeStripeService implements StripeServiceInterface
     private array $createPaymentIntentCalls = [];
 
     /**
-     * PaymentIntent取得時に指定されたStripe IDです。
-     *
      * @var array<int, string>
      */
     private array $retrievePaymentIntentIds = [];
@@ -38,9 +34,6 @@ final class FakeStripeService implements StripeServiceInterface
 
     private ?Closure $duringRequest = null;
 
-    /**
-     * Stripeとの通信中に起きた出来事を再現します。
-     */
     public function duringRequest(Closure $callback): self
     {
         $this->duringRequest = $callback;
@@ -48,9 +41,6 @@ final class FakeStripeService implements StripeServiceInterface
         return $this;
     }
 
-    /**
-     * Fakeが返すPaymentIntentを設定します。
-     */
     public function returnPaymentIntent(
         PaymentIntent $paymentIntent,
     ): self {
@@ -60,8 +50,6 @@ final class FakeStripeService implements StripeServiceInterface
     }
 
     /**
-     * PaymentIntent作成時の呼び出し履歴を返します。
-     *
      * @return array<int, array{
      *     amount: int,
      *     currency: string,
@@ -76,8 +64,6 @@ final class FakeStripeService implements StripeServiceInterface
     }
 
     /**
-     * PaymentIntent取得時に指定されたStripe IDを返します。
-     *
      * @return array<int, string>
      */
     public function retrievePaymentIntentIds(): array
@@ -86,8 +72,6 @@ final class FakeStripeService implements StripeServiceInterface
     }
 
     /**
-     * PaymentIntent作成時に、事前設定したFakeの結果を返します。
-     *
      * @param  array<string, string>  $metadata
      */
     public function createPaymentIntent(
@@ -108,9 +92,6 @@ final class FakeStripeService implements StripeServiceInterface
         return $this->paymentIntent();
     }
 
-    /**
-     * PaymentIntent取得時に、事前設定したFakeの結果を返します。
-     */
     public function retrievePaymentIntent(
         string $paymentIntentId,
     ): PaymentIntent {
@@ -118,10 +99,6 @@ final class FakeStripeService implements StripeServiceInterface
 
         $paymentIntent = $this->paymentIntent();
 
-        /*
-         * Laravel側に保存されたStripe IDと、
-         * Fakeへ設定したPaymentIntentのIDが一致するか確認します。
-         */
         if ($paymentIntent->id !== $paymentIntentId) {
             throw new LogicException(
                 '取得対象のPaymentIntent IDが一致しません。'
@@ -131,9 +108,6 @@ final class FakeStripeService implements StripeServiceInterface
         return $paymentIntent;
     }
 
-    /**
-     * 取り消しに成功した状態のPaymentIntentを返します。
-     */
     public function cancelPaymentIntent(
         string $paymentIntentId,
         string $idempotencyKey,
@@ -154,9 +128,6 @@ final class FakeStripeService implements StripeServiceInterface
         return $this->canceledPaymentIntentIds;
     }
 
-    /**
-     * 設定済みのPaymentIntentを取得します。
-     */
     private function paymentIntent(): PaymentIntent
     {
         if ($this->duringRequest !== null) {

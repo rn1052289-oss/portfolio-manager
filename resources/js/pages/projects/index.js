@@ -6,9 +6,6 @@ if (actionMenus.length > 0) {
     const VIEWPORT_MARGIN = 8;
     const MENU_GAP = 6;
 
-    /**
-     * メニューを閉じます。
-     */
     const closeMenu = (menu, focusTrigger = false) => {
         const trigger = menu.querySelector(
             '[data-project-action-trigger]'
@@ -35,9 +32,6 @@ if (actionMenus.length > 0) {
         }
     };
 
-    /**
-     * 指定したメニュー以外を閉じます。
-     */
     const closeOtherMenus = (currentMenu = null) => {
         actionMenus.forEach((menu) => {
             if (menu === currentMenu) {
@@ -48,9 +42,6 @@ if (actionMenus.length > 0) {
         });
     };
 
-    /**
-     * メニューが画面外へはみ出さない位置を計算します。
-     */
     const positionMenu = (menu) => {
         const trigger = menu.querySelector(
             '[data-project-action-trigger]'
@@ -70,9 +61,6 @@ if (actionMenus.length > 0) {
         let top = triggerRect.bottom + MENU_GAP;
         let left = triggerRect.right - contentRect.width;
 
-        /*
-         * 画面右端からはみ出す場合。
-         */
         if (
             left + contentRect.width
             > window.innerWidth - VIEWPORT_MARGIN
@@ -83,17 +71,10 @@ if (actionMenus.length > 0) {
                 - VIEWPORT_MARGIN;
         }
 
-        /*
-         * 画面左端からはみ出す場合。
-         */
         if (left < VIEWPORT_MARGIN) {
             left = VIEWPORT_MARGIN;
         }
 
-        /*
-         * 画面下部に収まらない場合は、
-         * 3点ボタンの上へ表示します。
-         */
         if (
             top + contentRect.height
             > window.innerHeight - VIEWPORT_MARGIN
@@ -104,9 +85,6 @@ if (actionMenus.length > 0) {
                 - MENU_GAP;
         }
 
-        /*
-         * 上へ出しても画面外になる場合。
-         */
         if (top < VIEWPORT_MARGIN) {
             top = VIEWPORT_MARGIN;
         }
@@ -122,9 +100,6 @@ if (actionMenus.length > 0) {
         );
     };
 
-    /**
-     * メニューを開きます。
-     */
     const openMenu = (menu) => {
         const trigger = menu.querySelector(
             '[data-project-action-trigger]'
@@ -155,9 +130,6 @@ if (actionMenus.length > 0) {
         positionMenu(menu);
     };
 
-    /**
-     * 各3点ボタンへイベントを設定します。
-     */
     actionMenus.forEach((menu) => {
         const trigger = menu.querySelector(
             '[data-project-action-trigger]'
@@ -183,9 +155,6 @@ if (actionMenus.length > 0) {
         });
     });
 
-    /**
-     * メニュー外をクリックしたら閉じます。
-     */
     document.addEventListener('click', (event) => {
         const clickedInsideMenu = event.target.closest(
             '[data-project-action-menu]'
@@ -198,9 +167,6 @@ if (actionMenus.length > 0) {
         closeOtherMenus();
     });
 
-    /**
-     * Escキーで現在開いているメニューを閉じます。
-     */
     document.addEventListener('keydown', (event) => {
         if (event.key !== 'Escape') {
             return;
@@ -222,9 +188,6 @@ if (actionMenus.length > 0) {
         });
     });
 
-    /**
-     * ウィンドウサイズ変更時は位置を再計算します。
-     */
     window.addEventListener('resize', () => {
         actionMenus.forEach((menu) => {
             const trigger = menu.querySelector(
@@ -242,10 +205,6 @@ if (actionMenus.length > 0) {
         });
     });
 
-    /**
-     * ページ・テーブルをスクロールした場合も
-     * 開いているメニューをボタン位置へ追従させます。
-     */
     document.addEventListener(
         'scroll',
         () => {

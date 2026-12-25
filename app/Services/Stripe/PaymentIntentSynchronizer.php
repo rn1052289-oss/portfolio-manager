@@ -10,9 +10,6 @@ use Stripe\PaymentIntent;
 
 final class PaymentIntentSynchronizer
 {
-    /**
-     * StripeのPaymentIntent状態をLaravelのPaymentへ反映する。
-     */
     public function sync(
         Payment $payment,
         PaymentIntent $paymentIntent,
@@ -54,9 +51,6 @@ final class PaymentIntentSynchronizer
             $attributes['paid_at'] = now();
         }
 
-        /*
-         * 初回キャンセル時だけキャンセル日時を保存する。
-         */
         if ($status === 'canceled' && $payment->canceled_at === null) {
             $attributes['canceled_at'] = now();
         }

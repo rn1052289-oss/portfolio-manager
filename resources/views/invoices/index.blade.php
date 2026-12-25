@@ -60,9 +60,6 @@
                 };
             @endphp
 
-            {{-- =====================================
-            PC・ノートPC用テーブル
-            ====================================== --}}
             <div class="invoice-table-panel">
                 <div class="invoice-table-panel__scroll">
                     <table class="invoice-table">
@@ -174,9 +171,6 @@
                 </div>
             </div>
 
-            {{-- =====================================
-            スマートフォン用カード
-            ====================================== --}}
             <div class="invoice-card-list">
                 @foreach ($invoices as $invoice)
                     <article class="invoice-card invoice-card--clickable" tabindex="0" role="link"
@@ -284,9 +278,6 @@
                 @endforeach
             </div>
 
-            {{-- =====================================
-            ページネーション
-            ====================================== --}}
             @if ($invoices->hasPages())
                 @php
                     $startPage = max(

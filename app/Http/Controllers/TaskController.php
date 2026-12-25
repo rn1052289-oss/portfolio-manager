@@ -9,9 +9,6 @@ use App\Models\Task;
 
 class TaskController extends Controller
 {
-    /**
-     * 指定案件に紐づくタスク一覧を表示する
-     */
     public function index(Project $project)
     {
         $this->authorize('view', $project);
@@ -43,9 +40,6 @@ class TaskController extends Controller
         ));
     }
 
-    /**
-     * 指定案件のタスク登録画面を表示する
-     */
     public function create(Project $project)
     {
         $this->authorize('update', $project);
@@ -53,9 +47,6 @@ class TaskController extends Controller
         return view('tasks.create', compact('project'));
     }
 
-    /**
-     * 指定案件に新しいタスクを登録する
-     */
     public function store(StoreTaskRequest $request, Project $project)
     {
         $this->authorize('update', $project);
@@ -84,9 +75,6 @@ class TaskController extends Controller
             ->with('success', 'タスクを登録しました。');
     }
 
-    /**
-     * タスク編集画面を表示する。
-     */
     public function edit(Project $project, Task $task)
     {
         $this->authorize('view', $project);
@@ -95,9 +83,6 @@ class TaskController extends Controller
         return view('tasks.edit', compact('project', 'task'));
     }
 
-    /**
-     * タスクを更新する。
-     */
     public function update(UpdateTaskRequest $request, Project $project, Task $task)
     {
         $this->authorize('view', $project);
@@ -126,9 +111,6 @@ class TaskController extends Controller
             ->with('success', 'タスクを更新しました。');
     }
 
-    /**
-     * タスクを削除する。
-     */
     public function destroy(Project $project, Task $task)
     {
         $this->authorize('view', $project);

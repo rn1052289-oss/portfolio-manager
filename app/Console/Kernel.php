@@ -7,9 +7,6 @@ use Illuminate\Foundation\Console\Kernel as ConsoleKernel;
 
 class Kernel extends ConsoleKernel
 {
-    /**
-     * アプリケーションの定期実行処理を定義します。
-     */
     protected function schedule(Schedule $schedule): void
     {
         $schedule
@@ -28,9 +25,6 @@ class Kernel extends ConsoleKernel
             ->withoutOverlapping(60);
     }
 
-    /**
-     * アプリケーションのArtisan Commandを登録します。
-     */
     protected function commands(): void
     {
         $this->load(__DIR__.'/Commands');

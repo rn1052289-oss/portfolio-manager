@@ -8,7 +8,6 @@
 
 @section('content')
     <section class="page-section task-create-page">
-        {{-- 関連案件 --}}
         <section class="task-project-card">
             <div class="task-project-card__content">
                 <span class="task-project-card__label">
@@ -33,7 +32,6 @@
             </div>
         </section>
 
-        {{-- タスク編集フォーム --}}
         <section class="task-create-card">
             <div class="task-create-card__header">
                 <div>
@@ -52,7 +50,6 @@
                 @csrf
                 @method('PATCH')
 
-                {{-- 全体エラー --}}
                 @if ($errors->any())
                     <div class="task-form-alert" role="alert">
                         <p class="task-form-alert__title">
@@ -70,7 +67,6 @@
                 @endif
 
                 <div class="task-form__body">
-                    {{-- タスク名 --}}
                     <div class="task-form-group task-form-group--full">
                         <label for="title" class="task-form-label">
                             タスク名
@@ -101,7 +97,6 @@
                         @enderror
                     </div>
 
-                    {{-- ステータス --}}
                     <div class="task-form-group">
                         <label for="status" class="task-form-label">
                             ステータス
@@ -136,7 +131,6 @@
                         @enderror
                     </div>
 
-                    {{-- 優先度 --}}
                     <div class="task-form-group">
                         <label for="priority" class="task-form-label">
                             優先度
@@ -171,7 +165,6 @@
                         @enderror
                     </div>
 
-                    {{-- 期限 --}}
                     <div class="task-form-group task-form-group--full">
                         <label for="due_date" class="task-form-label">
                             期限
@@ -196,7 +189,6 @@
                         @enderror
                     </div>
 
-                    {{-- メモ --}}
                     <div class="task-form-group task-form-group--full">
                         <label for="memo" class="task-form-label">
                             メモ
@@ -224,7 +216,6 @@
                     </div>
                 </div>
 
-                {{-- フォーム操作 --}}
                 <div class="task-form__actions">
                     <a href="{{ route('projects.tasks.index', $project) }}" class="task-form-cancel">
                         キャンセル

@@ -1,6 +1,4 @@
-/* ========================================
-   Customer Edit
-======================================== */
+/* Customer Edit */
 
 .customer-edit {
     width: min(100%, 960px);
@@ -37,9 +35,7 @@
     outline-offset: 3px;
 }
 
-/* ========================================
-   Notice
-======================================== */
+/* Notice */
 
 .customer-edit__notice {
     display: grid;
@@ -78,9 +74,7 @@
     line-height: 1.75;
 }
 
-/* ========================================
-   Business Card Replacement
-======================================== */
+/* Business Card Replacement */
 
 .customer-edit-business-card__grid {
     display: grid;
@@ -140,9 +134,7 @@
     border-radius: 10px;
 }
 
-/* ========================================
-   Responsive
-======================================== */
+/* Responsive */
 
 @media (max-width: 768px) {
     .customer-edit {

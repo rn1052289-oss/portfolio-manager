@@ -60,9 +60,6 @@
                 </a>
             </div>
         @else
-            {{-- =====================================
-            PC・ノートPC用テーブル
-            ====================================== --}}
             <div class="customer-table-panel">
                 <div class="customer-table-panel__scroll">
                     <table class="customer-table">
@@ -192,9 +189,6 @@
                 </div>
             </div>
 
-            {{-- =====================================
-            スマートフォン用カード
-            ====================================== --}}
             <div class="customer-card-list">
                 @foreach ($customers as $customer)
                     <article class="customer-card">
@@ -297,9 +291,6 @@
                 @endforeach
             </div>
 
-            {{-- =====================================
-            独自ページネーション
-            ====================================== --}}
             @if ($customers->hasPages())
                 @php
                     $startPage = max(

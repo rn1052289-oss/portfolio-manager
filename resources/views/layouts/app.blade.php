@@ -32,7 +32,6 @@
         $isInvoicesActive = request()->routeIs('invoices.*');
     @endphp
 
-    {{-- Mobile Topbar --}}
     <header class="mobile-topbar">
         <a
             href="{{ route('dashboard') }}"
@@ -238,7 +237,6 @@
     </header>
 
     <div class="admin-layout">
-        {{-- PC Sidebar --}}
         <aside class="admin-sidebar">
             <div class="admin-sidebar__brand">
                 <a
@@ -525,7 +523,6 @@
 </nav>
         </aside>
 
-        {{-- Main Area --}}
         <div class="admin-layout__body">
             <header class="admin-header">
                 <div class="admin-header__content">
@@ -583,7 +580,6 @@
         </div>
     </div>
 
-    {{-- Mobile Bottom Navigation --}}
     <nav
         class="mobile-bottom-nav"
         aria-label="スマートフォン用メインメニュー"

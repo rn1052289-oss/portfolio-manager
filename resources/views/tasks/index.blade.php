@@ -20,7 +20,6 @@
             </div>
         @endif
 
-        {{-- 関連案件 --}}
         <section class="task-project-card">
             <div class="task-project-card__content">
                 <span class="task-project-card__label">
@@ -57,7 +56,6 @@
             </div>
         </section>
 
-        {{-- タスク管理メインエリア --}}
         <div class="task-index-layout">
             <main class="task-index-main">
                 <section class="task-list-card">
@@ -205,7 +203,6 @@
                 </section>
             </main>
 
-            {{-- 進捗率 --}}
             <aside class="task-progress-card">
 
                 <h2 class="task-progress-card__title">

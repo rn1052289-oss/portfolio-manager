@@ -15,17 +15,8 @@ use Illuminate\Support\Facades\Hash;
 
 class DemoSeeder extends Seeder
 {
-    /**
-     * ポートフォリオ撮影用のデモデータを作成します。
-     */
     public function run(): void
     {
-        /*
-        |--------------------------------------------------------------------------
-        | Demo User
-        |--------------------------------------------------------------------------
-        */
-
         $user = User::query()->updateOrCreate(
             [
                 'email' => 'demo@clientwork.test',
@@ -36,15 +27,6 @@ class DemoSeeder extends Seeder
                 'email_verified_at' => now(),
             ]
         );
-
-        /*
-        |--------------------------------------------------------------------------
-        | 再実行時のクリーンアップ
-        |--------------------------------------------------------------------------
-        |
-        | Demo Userのデータだけを対象にします。
-        |
-        */
 
         Invoice::query()
             ->where('user_id', $user->id)
@@ -57,12 +39,6 @@ class DemoSeeder extends Seeder
         Project::query()
             ->where('user_id', $user->id)
             ->delete();
-
-        /*
-        |--------------------------------------------------------------------------
-        | Categories
-        |--------------------------------------------------------------------------
-        */
 
         $webCategory = Category::query()->updateOrCreate(
             [
@@ -97,12 +73,6 @@ class DemoSeeder extends Seeder
             ]
         );
 
-        /*
-        |--------------------------------------------------------------------------
-        | Tags
-        |--------------------------------------------------------------------------
-        */
-
         $wordpressTag = Tag::query()->updateOrCreate([
             'user_id' => $user->id,
             'name' => 'WordPress',
@@ -127,12 +97,6 @@ class DemoSeeder extends Seeder
             'user_id' => $user->id,
             'name' => 'SEO',
         ]);
-
-        /*
-        |--------------------------------------------------------------------------
-        | Customers
-        |--------------------------------------------------------------------------
-        */
 
         $corporateCustomer = Customer::query()->updateOrCreate(
             [
@@ -208,12 +172,6 @@ class DemoSeeder extends Seeder
                 'memo' => '予約サイト制作のデモ顧客',
             ]
         );
-
-        /*
-        |--------------------------------------------------------------------------
-        | Projects
-        |--------------------------------------------------------------------------
-        */
 
         $reservationProject = Project::factory()->create([
             'user_id' => $user->id,
@@ -320,12 +278,6 @@ class DemoSeeder extends Seeder
             $responsiveTag->id,
         ]);
 
-        /*
-        |--------------------------------------------------------------------------
-        | Tasks - Corporate
-        |--------------------------------------------------------------------------
-        */
-
         Task::factory()
             ->forProject($corporateProject)
             ->completed()
@@ -368,12 +320,6 @@ class DemoSeeder extends Seeder
                 'memo' => null,
                 'sort_order' => 4,
             ]);
-
-        /*
-        |--------------------------------------------------------------------------
-        | Tasks - LP
-        |--------------------------------------------------------------------------
-        */
 
         Task::factory()
             ->forProject($lpProject)
@@ -419,12 +365,6 @@ class DemoSeeder extends Seeder
                 'sort_order' => 4,
             ]);
 
-        /*
-        |--------------------------------------------------------------------------
-        | Tasks - WordPress
-        |--------------------------------------------------------------------------
-        */
-
         foreach (['要件整理', 'テーマ設計', '固定ページ作成'] as $index => $title) {
             Task::factory()
                 ->forProject($wordpressProject)
@@ -459,12 +399,6 @@ class DemoSeeder extends Seeder
                 'memo' => null,
                 'sort_order' => 5,
             ]);
-
-        /*
-        |--------------------------------------------------------------------------
-        | Dashboard Project Order
-        |--------------------------------------------------------------------------
-        */
 
         Project::query()
             ->whereKey($reservationProject->id)

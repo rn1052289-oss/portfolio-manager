@@ -22,16 +22,6 @@ Route::get('/', function () {
     return view('welcome');
 });
 
-/*
-|--------------------------------------------------------------------------
-| Public Invoice Payments
-|--------------------------------------------------------------------------
-|
-| 顧客がログインせずに請求書を確認・支払い準備する公開ルートです。
-| 数値IDではなく、推測困難なpublic_tokenを使用します。
-|
-*/
-
 Route::get(
     '/invoice-payments/{publicToken}',
     [InvoicePaymentController::class, 'show']
@@ -55,20 +45,8 @@ Route::post(
     ->name('invoice-payments.store');
 
 Route::middleware('auth')->group(function () {
-    /*
-    |--------------------------------------------------------------------------
-    | Dashboard
-    |--------------------------------------------------------------------------
-    */
-
     Route::get('/dashboard', [DashboardController::class, 'index'])
         ->name('dashboard');
-
-    /*
-|--------------------------------------------------------------------------
-| Profile
-|--------------------------------------------------------------------------
-*/
 
     Route::get('/profile', [ProfileController::class, 'show'])
         ->name('profile.show');
@@ -77,12 +55,6 @@ Route::middleware('auth')->group(function () {
         '/profile/business-profile',
         [ProfileController::class, 'updateBusinessProfile']
     )->name('profile.business-profile.update');
-
-    /*
-    |--------------------------------------------------------------------------
-    | Projects
-    |--------------------------------------------------------------------------
-    */
 
     /*
      * projects/{project}より先に定義する。
@@ -97,12 +69,6 @@ Route::middleware('auth')->group(function () {
     )->name('projects.export');
 
     Route::resource('projects', ProjectController::class);
-
-    /*
-    |--------------------------------------------------------------------------
-    | Project Tasks
-    |--------------------------------------------------------------------------
-    */
 
     /*
      * タスクCSVは、タスクのリソースルートより先に定義する。
@@ -137,13 +103,6 @@ Route::middleware('auth')->group(function () {
                 'destroy',
             ]);
     });
-
-    /*
-/*
-|--------------------------------------------------------------------------
-| Invoices
-|--------------------------------------------------------------------------
-*/
 
     Route::controller(InvoicePdfController::class)
         ->prefix('invoices/{invoice}/pdf')
@@ -190,12 +149,6 @@ Route::middleware('auth')->group(function () {
         ]);
 
     /*
-    |--------------------------------------------------------------------------
-    | Customers
-    |--------------------------------------------------------------------------
-    */
-
-    /*
      * customers/{customer}より先に定義する。
      *
      * 後ろに置くと「export」がCustomerの
@@ -218,12 +171,6 @@ Route::middleware('auth')->group(function () {
             'destroy',
         ]);
 
-    /*
-    |--------------------------------------------------------------------------
-    | Categories
-    |--------------------------------------------------------------------------
-    */
-
     Route::resource('categories', CategoryController::class)
         ->only([
             'index',
@@ -232,12 +179,6 @@ Route::middleware('auth')->group(function () {
             'update',
             'destroy',
         ]);
-
-    /*
-    |--------------------------------------------------------------------------
-       | Tags
-    |--------------------------------------------------------------------------
-    */
 
     Route::resource('tags', TagController::class)
         ->only([

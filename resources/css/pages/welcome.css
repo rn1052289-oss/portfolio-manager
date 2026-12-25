@@ -1,6 +1,4 @@
-/* =========================================================
-   ClientWork Manager - Landing Page
-========================================================= */
+/* ClientWork Manager - Landing Page */
 
 html {
     scroll-behavior: smooth;
@@ -56,9 +54,7 @@ body.landing-page {
     margin-inline: auto;
 }
 
-/* =========================================================
-   Accessibility
-========================================================= */
+/* Accessibility */
 
 .landing-page .landing-skip-link {
     position: fixed;
@@ -87,9 +83,7 @@ body.landing-page {
     outline-offset: 3px;
 }
 
-/* =========================================================
-   Header
-========================================================= */
+/* Header */
 
 .landing-header {
     position: sticky;
@@ -201,9 +195,7 @@ body.landing-page {
     gap: 9px;
 }
 
-/* =========================================================
-   Mobile Navigation
-========================================================= */
+/* Mobile Navigation */
 
 .landing-mobile-menu {
     position: relative;
@@ -284,9 +276,7 @@ body.landing-page {
     border-top: 1px solid #e2e8f0;
 }
 
-/* =========================================================
-   Buttons
-========================================================= */
+/* Buttons */
 
 .landing-button {
     display: inline-flex;
@@ -385,9 +375,7 @@ body.landing-page {
     box-shadow: 0 9px 22px rgba(15, 39, 71, 0.18);
 }
 
-/* =========================================================
-   Hero
-========================================================= */
+/* Hero */
 
 .landing-hero {
     padding: 72px 0 80px;
@@ -492,9 +480,7 @@ body.landing-page {
     text-align: right;
 }
 
-/* =========================================================
-   Workflow
-========================================================= */
+/* Workflow */
 
 .landing-workflow {
     padding: 88px 0;
@@ -552,9 +538,7 @@ body.landing-page {
     line-height: 1.7;
 }
 
-/* =========================================================
-   Screens
-========================================================= */
+/* Screens */
 
 .landing-screens {
     padding: 92px 0;
@@ -590,9 +574,7 @@ body.landing-page {
     line-height: 1.8;
 }
 
-/* =========================================================
-   Screen Switcher
-========================================================= */
+/* Screen Switcher */
 
 .landing-screen-tabs {
     display: flex;
@@ -655,9 +637,7 @@ body.landing-page {
     font-size: 15px;
 }
 
-/* =========================================================
-   Closing Message
-========================================================= */
+/* Closing Message */
 
 .landing-message {
     padding: 104px 0 108px;
@@ -700,9 +680,7 @@ body.landing-page {
     margin-top: 34px;
 }
 
-/* =========================================================
-   Footer
-========================================================= */
+/* Footer */
 
 .landing-footer {
     padding: 34px 0;
@@ -771,9 +749,7 @@ body.landing-page {
     font-size: 12px;
 }
 
-/* =========================================================
-   Responsive - Tablet
-========================================================= */
+/* Responsive - Tablet */
 
 @media (max-width: 1080px) {
     .landing-header__navigation {
@@ -797,9 +773,7 @@ body.landing-page {
     }
 }
 
-/* =========================================================
-   Responsive - Small Tablet
-========================================================= */
+/* Responsive - Small Tablet */
 
 @media (max-width: 900px) {
     .landing-header__actions {
@@ -842,9 +816,7 @@ body.landing-page {
     }
 }
 
-/* =========================================================
-   Responsive - Mobile
-========================================================= */
+/* Responsive - Mobile */
 
 @media (max-width: 640px) {
     .landing-container {
@@ -940,9 +912,7 @@ body.landing-page {
     }
 }
 
-/* =========================================================
-   Reduced Motion
-========================================================= */
+/* Reduced Motion */
 
 @media (prefers-reduced-motion: reduce) {
     html {

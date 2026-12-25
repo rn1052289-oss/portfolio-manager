@@ -10,9 +10,6 @@ use Illuminate\Support\ServiceProvider;
 
 final class AppServiceProvider extends ServiceProvider
 {
-    /**
-     * アプリケーションのサービスを登録する。
-     */
     public function register(): void
     {
         $this->app->bind(
@@ -21,9 +18,6 @@ final class AppServiceProvider extends ServiceProvider
         );
     }
 
-    /**
-     * アプリケーションのサービスを起動する。
-     */
     public function boot(): void
     {
         //

@@ -21,9 +21,6 @@ final class StripeWebhookTest extends TestCase
 
     private const WEBHOOK_SECRET = 'whsec_feature_test_secret';
 
-    /**
-     * 各テストで使用するWebhookシークレットを設定する。
-     */
     protected function setUp(): void
     {
         parent::setUp();
@@ -33,10 +30,6 @@ final class StripeWebhookTest extends TestCase
         ]);
     }
 
-    /**
-     * 正しい署名のpayment_intent.succeededを受信すると、
-     * LaravelのPaymentが成功状態へ同期される。
-     */
     public function test_succeeded_event_synchronizes_payment(): void
     {
         $payment = $this->createPayment(
@@ -63,10 +56,6 @@ final class StripeWebhookTest extends TestCase
 
         $payment->refresh();
 
-        /*
-         * 請求書に紐づかない既存の案件決済では、
-         * Invoice同期処理を行わないことを確認する。
-         */
         $this->assertNull($payment->invoice_id);
         $this->assertDatabaseCount('invoices', 0);
 
@@ -80,10 +69,6 @@ final class StripeWebhookTest extends TestCase
         $this->assertNull($payment->failure_message);
     }
 
-    /**
-     * 請求書に紐づくPaymentIntentが成功すると、
-     * PaymentとInvoiceが同じ支払い完了日時で同期される。
-     */
     public function test_succeeded_invoice_payment_marks_invoice_as_paid(): void
     {
         [$invoice, $payment] = $this->createInvoicePayment(
@@ -128,20 +113,12 @@ final class StripeWebhookTest extends TestCase
 
         $this->assertNotNull($invoice->paid_at);
 
-        /*
-         * Invoiceの入金日時には、Paymentの入金日時が
-         * そのまま使用されていることを確認する。
-         */
         $this->assertSame(
             $payment->paid_at?->toIso8601String(),
             $invoice->paid_at?->toIso8601String(),
         );
     }
 
-    /**
-     * 請求書決済の成功Webhookが重複しても、
-     * PaymentとInvoiceの支払い完了日時は上書きされない。
-     */
     public function test_duplicate_succeeded_invoice_payment_preserves_paid_at(): void
     {
         [$invoice, $payment] = $this->createInvoicePayment(
@@ -154,10 +131,6 @@ final class StripeWebhookTest extends TestCase
             status: Payment::STATUS_SUCCEEDED,
         );
 
-        /*
-         * 同一イベントとして扱えるよう、
-         * 同じ本文と署名を2回送信する。
-         */
         $payload = $this->stripeEventPayload(
             eventId: 'evt_duplicate_invoice_payment_test',
             eventType: 'payment_intent.succeeded',
@@ -220,10 +193,6 @@ final class StripeWebhookTest extends TestCase
             $invoice->status,
         );
 
-        /*
-         * 2回目のWebhookで支払い完了日時が
-         * 新しい時刻へ上書きされていないことを確認する。
-         */
         $this->assertSame(
             $firstPaymentPaidAt,
             $payment->paid_at?->toIso8601String(),
@@ -242,10 +211,6 @@ final class StripeWebhookTest extends TestCase
         $this->assertDatabaseCount('payments', 1);
     }
 
-    /**
-     * 請求書決済が処理中の場合、
-     * Paymentはprocessingへ同期されるがInvoiceはpaidにならない。
-     */
     public function test_processing_invoice_payment_does_not_mark_invoice_as_paid(): void
     {
         [$invoice, $payment] = $this->createInvoicePayment(
@@ -295,10 +260,6 @@ final class StripeWebhookTest extends TestCase
         $this->assertNull($invoice->paid_at);
     }
 
-    /**
-     * 請求書決済がキャンセルされた場合、
-     * Paymentはcanceledへ同期されるがInvoiceはpaidにならない。
-     */
     public function test_canceled_invoice_payment_does_not_mark_invoice_as_paid(): void
     {
         [$invoice, $payment] = $this->createInvoicePayment(
@@ -348,10 +309,6 @@ final class StripeWebhookTest extends TestCase
         $this->assertNull($invoice->paid_at);
     }
 
-    /**
-     * 不正なStripe署名は400で拒否され、
-     * Paymentの同期処理へ進まない。
-     */
     public function test_invalid_signature_returns_bad_request(): void
     {
         /*
@@ -392,10 +349,6 @@ final class StripeWebhookTest extends TestCase
         $this->assertDatabaseCount('payments', 0);
     }
 
-    /**
-     * payment_intent.payment_failedを受信すると、
-     * 最新の失敗状態と失敗理由が同期される。
-     */
     public function test_payment_failed_event_synchronizes_failure_details(): void
     {
         $payment = $this->createPayment(
@@ -439,10 +392,6 @@ final class StripeWebhookTest extends TestCase
         $this->assertNull($payment->canceled_at);
     }
 
-    /**
-     * Laravel側に存在しないPaymentIntentのイベントでも、
-     * エラーやStripe API通信を発生させず200を返す。
-     */
     public function test_unknown_payment_intent_is_safely_ignored(): void
     {
         /*
@@ -471,10 +420,6 @@ final class StripeWebhookTest extends TestCase
         $this->assertDatabaseCount('payments', 0);
     }
 
-    /**
-     * 同一のWebhookイベントを複数回受信しても、
-     * Paymentやpaid_atが壊れない。
-     */
     public function test_duplicate_event_is_processed_safely(): void
     {
         $payment = $this->createPayment(
@@ -486,9 +431,6 @@ final class StripeWebhookTest extends TestCase
             status: Payment::STATUS_SUCCEEDED,
         );
 
-        /*
-         * 同じイベント本文と同じ署名を2回送信する。
-         */
         $payload = $this->stripeEventPayload(
             eventId: 'evt_duplicate_webhook_test',
             eventType: 'payment_intent.succeeded',
@@ -550,10 +492,6 @@ final class StripeWebhookTest extends TestCase
         $this->assertDatabaseCount('payments', 1);
     }
 
-    /**
-     * payment_intent.processingを受信すると、
-     * Paymentが処理中状態へ同期される。
-     */
     public function test_processing_event_synchronizes_payment(): void
     {
         $payment = $this->createPayment(
@@ -590,10 +528,6 @@ final class StripeWebhookTest extends TestCase
         $this->assertNull($payment->canceled_at);
     }
 
-    /**
-     * payment_intent.canceledを受信すると、
-     * Paymentがキャンセル状態へ同期される。
-     */
     public function test_canceled_event_synchronizes_payment(): void
     {
         $payment = $this->createPayment(
@@ -630,10 +564,6 @@ final class StripeWebhookTest extends TestCase
         $this->assertNull($payment->failure_message);
     }
 
-    /**
-     * 正しい署名でも処理対象外イベントなら、
-     * Payment処理を実行せず200を返す。
-     */
     public function test_unsupported_event_is_safely_ignored(): void
     {
         /*
@@ -663,8 +593,6 @@ final class StripeWebhookTest extends TestCase
     }
 
     /**
-     * Webhookテスト用のInvoiceとPaymentを作成する。
-     *
      * @return array{0: Invoice, 1: Payment}
      */
     private function createInvoicePayment(
@@ -681,10 +609,6 @@ final class StripeWebhookTest extends TestCase
                 'canceled_at' => null,
             ]);
 
-        /*
-         * invoiceリレーションからPaymentインスタンスを作成する。
-         * この時点でinvoice_idは自動的に設定される。
-         */
         $payment = $invoice->payments()->make([
             'project_id' => $invoice->project_id,
             'stripe_payment_intent_id' => 'pi_invoice_webhook_'.Str::uuid(),
@@ -708,9 +632,6 @@ final class StripeWebhookTest extends TestCase
         return [$invoice, $payment];
     }
 
-    /**
-     * Webhookテスト用のPaymentを作成する。
-     */
     private function createPayment(string $status): Payment
     {
         $user = User::factory()->create();
@@ -729,9 +650,6 @@ final class StripeWebhookTest extends TestCase
         ]);
     }
 
-    /**
-     * Stripe APIから再取得されるPaymentIntentをFakeへ設定する。
-     */
     private function bindFakePaymentIntent(
         Payment $payment,
         string $status,
@@ -760,9 +678,6 @@ final class StripeWebhookTest extends TestCase
         );
     }
 
-    /**
-     * 正しい署名付きWebhookを送信する。
-     */
     private function postSignedWebhook(
         string $eventId,
         string $eventType,
@@ -787,9 +702,6 @@ final class StripeWebhookTest extends TestCase
         );
     }
 
-    /**
-     * 生のJSON本文と署名ヘッダーを使ってWebhookを送信する。
-     */
     private function postRawWebhook(
         string $payload,
         string $signature,
@@ -809,9 +721,6 @@ final class StripeWebhookTest extends TestCase
         );
     }
 
-    /**
-     * Stripe Webhookに近いイベントJSONを作成する。
-     */
     private function stripeEventPayload(
         string $eventId,
         string $eventType,
@@ -834,9 +743,6 @@ final class StripeWebhookTest extends TestCase
         ], JSON_THROW_ON_ERROR);
     }
 
-    /**
-     * Stripeと同じ形式の署名ヘッダーを作成する。
-     */
     private function signatureHeader(
         string $payload,
         string $secret,
@@ -867,10 +773,6 @@ final class StripeWebhookTest extends TestCase
             paymentStatus: Payment::STATUS_REQUIRES_PAYMENT_METHOD,
         );
 
-        /*
-         * Payment作成後にInvoiceの金額だけを変更し、
-         * データ不整合が発生した状態を再現する。
-         */
         $invoice->forceFill([
             'total_amount' => $payment->amount + 1000,
         ])->save();
@@ -880,10 +782,6 @@ final class StripeWebhookTest extends TestCase
             status: Payment::STATUS_SUCCEEDED,
         );
 
-        /*
-         * LogicExceptionをLaravelの例外ハンドラーで500へ変換せず、
-         * Serviceが異常を検出したことを直接確認する。
-         */
         $this->withoutExceptionHandling();
 
         try {
@@ -937,10 +835,6 @@ final class StripeWebhookTest extends TestCase
             paymentStatus: Payment::STATUS_REQUIRES_PAYMENT_METHOD,
         );
 
-        /*
-         * Paymentはjpyのまま、Invoiceだけusdへ変更し、
-         * 通貨の不整合が発生した状態を再現する。
-         */
         $invoice->forceFill([
             'currency' => 'usd',
         ])->save();
@@ -976,10 +870,6 @@ final class StripeWebhookTest extends TestCase
         $payment->refresh();
         $invoice->refresh();
 
-        /*
-         * Invoice同期時の例外によって、
-         * Paymentのsucceeded更新も取り消される。
-         */
         $this->assertSame(
             Payment::STATUS_REQUIRES_PAYMENT_METHOD,
             $payment->status,
@@ -1006,10 +896,6 @@ final class StripeWebhookTest extends TestCase
         $this->assertNull($invoice->paid_at);
     }
 
-    /**
-     * draftのInvoiceへ成功決済が紐づいた場合、
-     * 異常状態として検出し、入金反映を行わない。
-     */
     public function test_succeeded_payment_for_draft_invoice_is_rejected(): void
     {
         [$invoice, $payment] = $this->createInvoicePayment(
@@ -1074,10 +960,6 @@ final class StripeWebhookTest extends TestCase
         $this->assertNull($invoice->paid_at);
     }
 
-    /**
-     * canceledのInvoiceへ成功決済が紐づいた場合、
-     * 異常状態として検出し、入金反映を行わない。
-     */
     public function test_succeeded_payment_for_canceled_invoice_is_rejected(): void
     {
         [$invoice, $payment] = $this->createInvoicePayment(
@@ -1085,10 +967,6 @@ final class StripeWebhookTest extends TestCase
             paymentStatus: Payment::STATUS_REQUIRES_PAYMENT_METHOD,
         );
 
-        /*
-         * Payment作成後に事業者が請求書を取り消した状況や、
-         * データ不整合が発生した状態を再現する。
-         */
         $invoice->forceFill([
             'status' => Invoice::STATUS_CANCELED,
             'paid_at' => null,
@@ -1104,9 +982,6 @@ final class StripeWebhookTest extends TestCase
             status: Payment::STATUS_SUCCEEDED,
         );
 
-        /*
-         * Serviceが投げるLogicExceptionを直接確認する。
-         */
         $this->withoutExceptionHandling();
 
         try {
@@ -1141,9 +1016,6 @@ final class StripeWebhookTest extends TestCase
         $this->assertNull($payment->paid_at);
         $this->assertNull($payment->canceled_at);
 
-        /*
-         * 取り消し済みのInvoiceは変更せず維持する。
-         */
         $this->assertSame(
             Invoice::STATUS_CANCELED,
             $invoice->status,
