@@ -20,6 +20,8 @@ class ProjectController extends Controller
         Request $request,
         ProjectSearchService $projectSearchService
     ) {
+        $this->authorize('viewAny', Project::class);
+
         $user = $request->user();
         $userId = $user->id;
 
@@ -92,6 +94,8 @@ class ProjectController extends Controller
         StoreProjectRequest $request,
         ProjectImageService $projectImageService
     ) {
+        $this->authorize('create', Project::class);
+
         $validated = $this->withClientName($request->user(), $request->validated());
 
         $tagIds = $validated['tag_ids'] ?? [];

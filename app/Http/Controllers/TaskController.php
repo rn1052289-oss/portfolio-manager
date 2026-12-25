@@ -61,6 +61,8 @@ class TaskController extends Controller
      */
     public function store(StoreTaskRequest $request, Project $project)
     {
+        $this->authorize('update', $project);
+
         $validated = $request->validated();
 
         $nextSortOrder = (int) $project->tasks()
@@ -102,6 +104,7 @@ class TaskController extends Controller
     public function update(UpdateTaskRequest $request, Project $project, Task $task)
     {
         $this->authorize('view', $project);
+        $this->authorize('update', $task);
 
         $validated = $request->validated();
 

@@ -61,6 +61,8 @@ final class InvoiceController extends Controller
         StoreInvoiceRequest $request,
         InvoiceNumberGenerator $invoiceNumberGenerator
     ): RedirectResponse {
+        $this->authorize('create', Invoice::class);
+
         $validated = $request->validated();
         $userId = (int) $request->user()->id;
 
@@ -217,6 +219,8 @@ final class InvoiceController extends Controller
         Invoice $invoice,
         InvoiceNumberGenerator $invoiceNumberGenerator
     ): RedirectResponse {
+        $this->authorize('update', $invoice);
+
         $validated = $request->validated();
         $userId = (int) $request->user()->id;
 

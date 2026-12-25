@@ -12,6 +12,8 @@ class CategoryController extends Controller
 {
     public function index(): View
     {
+        $this->authorize('viewAny', Category::class);
+
         $categories = auth()->user()
             ->categories()
             ->withCount('projects')
@@ -26,6 +28,8 @@ class CategoryController extends Controller
 
     public function store(StoreCategoryRequest $request): RedirectResponse
     {
+        $this->authorize('create', Category::class);
+
         auth()->user()->categories()->create([
             'name' => $request->validated('name'),
             'description' => $request->validated('description'),
@@ -39,7 +43,7 @@ class CategoryController extends Controller
 
     public function edit(Category $category): View
     {
-        abort_if($category->user_id !== auth()->id(), 403);
+        $this->authorize('update', $category);
 
         $categories = auth()->user()
             ->categories()
@@ -55,6 +59,8 @@ class CategoryController extends Controller
 
     public function update(UpdateCategoryRequest $request, Category $category): RedirectResponse
     {
+        $this->authorize('update', $category);
+
         $category->update([
             'name' => $request->validated('name'),
             'description' => $request->validated('description'),
@@ -67,7 +73,7 @@ class CategoryController extends Controller
 
     public function destroy(Category $category): RedirectResponse
     {
-        abort_if($category->user_id !== auth()->id(), 403);
+        $this->authorize('delete', $category);
 
         $category->delete();
 

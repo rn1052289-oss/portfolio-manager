@@ -12,6 +12,8 @@ class TagController extends Controller
 {
     public function index(): View
     {
+        $this->authorize('viewAny', Tag::class);
+
         $tags = auth()->user()
             ->tags()
             ->withCount('projects')
@@ -25,6 +27,8 @@ class TagController extends Controller
 
     public function store(StoreTagRequest $request): RedirectResponse
     {
+        $this->authorize('create', Tag::class);
+
         auth()->user()
             ->tags()
             ->create($request->validated());
@@ -36,7 +40,7 @@ class TagController extends Controller
 
     public function edit(Tag $tag): View
     {
-        abort_if($tag->user_id !== auth()->id(), 403);
+        $this->authorize('update', $tag);
 
         $tags = auth()->user()
             ->tags()
@@ -51,7 +55,7 @@ class TagController extends Controller
 
     public function update(UpdateTagRequest $request, Tag $tag): RedirectResponse
     {
-        abort_if($tag->user_id !== auth()->id(), 403);
+        $this->authorize('update', $tag);
 
         $tag->update($request->validated());
 
@@ -62,7 +66,7 @@ class TagController extends Controller
 
     public function destroy(Tag $tag): RedirectResponse
     {
-        abort_if($tag->user_id !== auth()->id(), 403);
+        $this->authorize('delete', $tag);
 
         $tag->delete();
 
