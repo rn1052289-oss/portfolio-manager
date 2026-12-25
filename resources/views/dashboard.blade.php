@@ -310,7 +310,7 @@
             {{-- ========================================
                 今日やること
             ========================================= --}}
-            <section class="c-card c-card--padding dashboard-panel">
+            <section class="c-card c-card--padding dashboard-panel dashboard-panel--today">
                 <div class="dashboard-panel__head">
                     <div>
                         <p class="dashboard-panel__label">

@@ -51,14 +51,15 @@
             </span>
         </a>
 
-        <p class="mobile-topbar__title">
+        {{-- スマホでは下の admin-header__content（h1）を隠すため、ここをページの h1 にする --}}
+        <h1 class="mobile-topbar__title">
             @yield('page-title', 'ClientWork Manager')
-        </p>
+        </h1>
 
         <details class="mobile-user-menu">
             <summary
                 class="mobile-user-menu__trigger"
-                aria-label="ユーザーメニューを開く"
+                aria-label="メニューを開く"
             >
                 <svg
                     class="mobile-user-menu__icon"
@@ -90,6 +91,88 @@
                         {{ auth()->user()?->name ?? 'ユーザー' }}
                     </p>
                 </div>
+
+                <a
+                    href="{{ route('categories.index') }}"
+                    class="mobile-user-menu__profile-link"
+                    @if (request()->routeIs('categories.*'))
+                        aria-current="page"
+                    @endif
+                >
+                    <svg
+            class="mobile-user-menu__profile-link-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+        >
+            <rect
+                x="3.5"
+                y="3.5"
+                width="7"
+                height="7"
+                rx="2"
+            ></rect>
+            <rect
+                x="13.5"
+                y="3.5"
+                width="7"
+                height="7"
+                rx="2"
+            ></rect>
+            <rect
+                x="3.5"
+                y="13.5"
+                width="7"
+                height="7"
+                rx="2"
+            ></rect>
+            <rect
+                x="13.5"
+                y="13.5"
+                width="7"
+                height="7"
+                rx="2"
+            ></rect>
+        </svg>
+
+                    <span>
+                        カテゴリ
+                    </span>
+                </a>
+
+                <a
+                    href="{{ route('tags.index') }}"
+                    class="mobile-user-menu__profile-link"
+                    @if (request()->routeIs('tags.*'))
+                        aria-current="page"
+                    @endif
+                >
+                    <svg
+            class="mobile-user-menu__profile-link-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+        >
+            <path d="M20 10.5 11 19.5a2.12 2.12 0 0 1-3 0l-3.5-3.5a2.12 2.12 0 0 1 0-3l9-9H19a1 1 0 0 1 1 1v5.5Z"></path>
+            <circle
+                cx="16.5"
+                cy="7.5"
+                r="1"
+            ></circle>
+        </svg>
+
+                    <span>
+                        タグ
+                    </span>
+                </a>
 
                 <a
                     href="{{ route('profile.show') }}"
@@ -199,7 +282,7 @@
         </svg>
 
         <span class="admin-sidebar__link-label">
-            Dashboard
+            ダッシュボード
         </span>
     </a>
 
@@ -226,7 +309,7 @@
             </svg>
 
             <span class="admin-sidebar__link-label">
-                Projects
+                案件
             </span>
         </a>
 
@@ -293,7 +376,7 @@
         </svg>
 
         <span class="admin-sidebar__link-label">
-            Customers
+            顧客
         </span>
     </a>
 
@@ -322,7 +405,7 @@
         </svg>
 
         <span class="admin-sidebar__link-label">
-            Invoices
+            請求書
         </span>
     </a>
 
@@ -374,7 +457,7 @@
         </svg>
 
         <span class="admin-sidebar__link-label">
-            Categories
+            カテゴリ
         </span>
     </a>
 
@@ -404,7 +487,7 @@
         </svg>
 
         <span class="admin-sidebar__link-label">
-            Tags
+            タグ
         </span>
     </a>
 
@@ -435,7 +518,7 @@
             </svg>
 
             <span class="admin-sidebar__link-label">
-                Profile
+                プロフィール
             </span>
         </a>
     </div>
@@ -563,90 +646,34 @@
         </a>
 
         <a
-            href="{{ route('categories.index') }}"
-            class="mobile-bottom-nav__link {{ request()->routeIs('categories.*') ? 'is-active' : '' }}"
-            @if (request()->routeIs('categories.*'))
+            href="{{ route('invoices.index') }}"
+            class="mobile-bottom-nav__link {{ $isInvoicesActive ? 'is-active' : '' }}"
+            @if ($isInvoicesActive)
                 aria-current="page"
             @endif
         >
             <svg
-                class="mobile-bottom-nav__icon"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.8"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-            >
-                <rect
-                    x="3"
-                    y="3"
-                    width="7"
-                    height="7"
-                    rx="2"
-                ></rect>
-
-                <rect
-                    x="14"
-                    y="3"
-                    width="7"
-                    height="7"
-                    rx="2"
-                ></rect>
-
-                <rect
-                    x="3"
-                    y="14"
-                    width="7"
-                    height="7"
-                    rx="2"
-                ></rect>
-
-                <rect
-                    x="14"
-                    y="14"
-                    width="7"
-                    height="7"
-                    rx="2"
-                ></rect>
-            </svg>
-
-            <span class="mobile-bottom-nav__label">
-                カテゴリ
-            </span>
-        </a>
-
-        <a
-            href="{{ route('tags.index') }}"
-            class="mobile-bottom-nav__link {{ request()->routeIs('tags.*') ? 'is-active' : '' }}"
-            @if (request()->routeIs('tags.*'))
-                aria-current="page"
-            @endif
+            class="mobile-bottom-nav__icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
         >
-            <svg
-                class="mobile-bottom-nav__icon"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.8"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-            >
-                <path d="M20.5 13.5 13.5 20.5a2.1 2.1 0 0 1-3 0l-7-7A2 2 0 0 1 3 12V5a2 2 0 0 1 2-2h7a2 2 0 0 1 1.5.5l7 7a2.1 2.1 0 0 1 0 3z"></path>
-
-                <circle
-                    cx="8.5"
-                    cy="8.5"
-                    r="1.2"
-                ></circle>
-            </svg>
+            <path d="M7 3.5h7l4 4V20a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 6 20V5A1.5 1.5 0 0 1 7.5 3.5Z"></path>
+            <path d="M14 3.5V8h4"></path>
+            <path d="M9 12h6"></path>
+            <path d="M9 16h6"></path>
+            <path d="M9 8.5h2"></path>
+        </svg>
 
             <span class="mobile-bottom-nav__label">
-                タグ
+                請求書
             </span>
         </a>
+
 
         <a
             href="{{ route('customers.index') }}"
