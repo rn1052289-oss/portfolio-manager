@@ -2,6 +2,20 @@
 
 @section('title', '案件一覧 | ClientWork Manager')
 
+@section('page-title', '案件一覧')
+@section('page-description', '案件の進行状況、クライアント、納期を確認できます。')
+
+@section('page-actions')
+    <a href="{{ route('projects.export', request()->only(['keyword', 'category_id', 'tag_id', 'status', 'sort'])) }}"
+        class="button button--secondary">
+        CSVダウンロード
+    </a>
+
+    <a href="{{ route('projects.create') }}" class="button button--primary">
+        ＋ 新規案件作成
+    </a>
+@endsection
+
 @section('content')
     <section class="page-section project-index-page">
         @if (session('success'))
@@ -9,34 +23,6 @@
                 {{ session('success') }}
             </div>
         @endif
-
-        <div class="page-section__header">
-            <div class="project-page-heading">
-                <h1 class="section-title">
-                    案件一覧
-                </h1>
-
-                <p class="section-description">
-                    案件の進行状況、クライアント、納期、関連情報を一覧で確認できます。
-                </p>
-            </div>
-
-            <div class="project-header-actions">
-                <a href="{{ route('projects.export', request()->only([
-        'keyword',
-        'category_id',
-        'tag_id',
-        'status',
-        'sort',
-    ])) }}" class="button button--secondary">
-                    CSVダウンロード
-                </a>
-
-                <a href="{{ route('projects.create') }}" class="button button--primary">
-                    ＋ 新規案件作成
-                </a>
-            </div>
-        </div>
 
         @php
             $selectedCategoryId = request('category_id');
@@ -176,10 +162,6 @@
             <p class="project-count">
                 全 {{ $projects->total() }} 件
             </p>
-
-            <p class="project-note">
-                PCではテーブル、スマホではカード表示に切り替わります。
-            </p>
         </div>
 
         @if ($projects->isEmpty())
@@ -212,18 +194,8 @@
             </div>
         @else
             @php
-                $statusLabels = [
-                    'not_started' => '未着手',
-                    'in_progress' => '進行中',
-                    'completed' => '完了',
-                    'paused' => '保留',
-                ];
-
-                $priorityLabels = [
-                    'high' => '高',
-                    'medium' => '中',
-                    'low' => '低',
-                ];
+                $statusLabels = \App\Models\Project::STATUS_LABELS;
+                $priorityLabels = \App\Models\Project::PRIORITY_LABELS;
             @endphp
 
             <div class="project-table-wrap">

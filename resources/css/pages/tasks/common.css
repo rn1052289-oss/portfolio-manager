@@ -1,9 +1,4 @@
 /* ==============================
-   Task Shared Components
-============================== */
-
-
-/* ==============================
    Related Project Card
 ============================== */
 
@@ -15,9 +10,8 @@
     min-width: 0;
     padding: 18px 20px;
     border: 1px solid #dbe3ef;
-    border-radius: 16px;
+    border-radius: 12px;
     background: #ffffff;
-    box-shadow: 0 14px 34px rgba(15, 23, 42, 0.05);
 }
 
 .task-project-card__content {
@@ -67,7 +61,6 @@
     overflow-wrap: anywhere;
 }
 
-
 /* ==============================
    Project Card Actions
 ============================== */
@@ -84,7 +77,6 @@
     flex-shrink: 0;
     white-space: nowrap;
 }
-
 
 /* ==============================
    Add Task Button
@@ -127,7 +119,6 @@
     outline-offset: 3px;
 }
 
-
 /* ==============================
    Shared Responsive
 ============================== */
@@ -141,7 +132,6 @@
         align-items: flex-start;
     }
 }
-
 
 @media (max-width: 760px) {
     .task-project-card {
@@ -164,7 +154,6 @@
         flex: 1 1 0;
     }
 }
-
 
 @media (max-width: 520px) {
     .task-project-card__title {

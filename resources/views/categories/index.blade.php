@@ -2,6 +2,9 @@
 
 @section('title', 'カテゴリ管理 | ClientWork Manager')
 
+@section('page-title', 'カテゴリ管理')
+@section('page-description', '案件を大きく分類する名前を管理します。案件には1つだけ設定できます。')
+
 @section('content')
     <div class="category-page">
         @if (session('success'))
@@ -9,16 +12,6 @@
                 {{ session('success') }}
             </div>
         @endif
-
-        <div class="category-page__header">
-            <div>
-                <h1 class="category-page__title">
-                    カテゴリ管理
-                </h1>
-            </div>
-        </div>
-
-        <div class="category-page__divider"></div>
 
         <div class="category-layout">
             <section class="category-panel category-panel--form">
@@ -272,27 +265,5 @@
                 @endif
             </section>
         </div>
-
-        <section class="category-guide">
-            <div class="category-guide__content">
-                <div class="category-guide__icon">
-                    !
-                </div>
-
-                <p class="category-guide__text">
-                    <span class="category-guide__strong">
-                        カテゴリは1案件につき1つの分類を表します。
-                    </span>
-
-                    <br>
-
-                    例：Webサイト制作、LP制作、WordPress、Laravel開発、保守対応 など
-                </p>
-            </div>
-
-            <div class="category-guide__badge">
-                カテゴリは1案件につき1つ
-            </div>
-        </section>
     </div>
 @endsection

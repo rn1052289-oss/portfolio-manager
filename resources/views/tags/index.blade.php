@@ -2,28 +2,12 @@
 
 @section('title', 'タグ管理 | ClientWork Manager')
 
+@section('page-title', 'タグ管理')
+@section('page-description', '案件の特徴を表す短い言葉を管理します。1つの案件に複数付けられます。')
+
 @section('content')
     <section class="tag-page">
         <div class="tag-page__inner">
-            <div class="tag-page__header">
-                <div>
-                    <h1 class="tag-page__title">
-                        タグ管理
-                    </h1>
-
-                    <p class="tag-page__lead">
-                        タグは複数付与でき、1つの案件に何度でも使用できます。案件の絞り込みや検索に利用されます。
-                    </p>
-                </div>
-            </div>
-
-            <div class="tag-page__notice">
-                <p>
-                    タグは案件の特徴を細かく分類するための機能です。
-                    例：HTML、CSS、WordPress、Laravel、JavaScript、レスポンシブ、SEO
-                </p>
-            </div>
-
             @if (session('success'))
                 <div class="tag-page__success">
                     {{ session('success') }}
@@ -236,24 +220,6 @@
                             @endforeach
                         </div>
 
-                        <div class="tag-list-card__chips">
-                            <p class="tag-list-card__chips-title">
-                                タグ（チップ表示のサンプル）
-                            </p>
-
-                            <div class="tag-chip-list">
-                                @foreach ($tags->take(6) as $tag)
-                                    <span class="tag-chip">
-                                        {{ $tag->name }}
-
-                                        <span class="tag-chip__remove">
-                                            ×
-                                        </span>
-                                    </span>
-                                @endforeach
-                            </div>
-                        </div>
-
                         <div class="tag-page__pagination">
                             {{ $tags->links() }}
                         </div>
@@ -269,16 +235,6 @@
                         </div>
                     @endif
                 </div>
-            </div>
-
-            <div class="tag-page__memo">
-                <span class="tag-page__memo-icon">
-                    💡
-                </span>
-
-                <p>
-                    メモ：タグは自由に追加・編集・削除できます。不要なタグを削除すると、既存案件からも自動的に解除されます。
-                </p>
             </div>
         </div>
     </section>

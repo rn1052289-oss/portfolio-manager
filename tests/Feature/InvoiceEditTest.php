@@ -67,7 +67,7 @@ final class InvoiceEditTest extends TestCase
                 'projects',
                 'customers',
             ])
-            ->assertSeeText('請求書を編集')
+            ->assertSeeText('請求書編集')
             ->assertSeeText('INV-202607-0001')
             ->assertSee('value="編集前タイトル"', false);
     }

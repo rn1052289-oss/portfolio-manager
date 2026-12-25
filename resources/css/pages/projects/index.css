@@ -12,7 +12,6 @@
     --project-color-surface: #ffffff;
     --project-color-surface-muted: #f8fafc;
     --project-color-primary: #2563eb;
-    --project-shadow-soft: 0 14px 32px rgba(15, 23, 42, 0.05);
     --project-shadow-menu:
         0 18px 42px rgba(15, 23, 42, 0.14),
         0 4px 12px rgba(15, 23, 42, 0.06);
@@ -22,40 +21,6 @@
     min-width: 0;
     margin-inline: auto;
 }
-
-
-/* ==============================
-   Page Header
-============================== */
-
-.project-index-page .page-section__header {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 32px;
-
-    width: 100%;
-}
-
-.project-page-heading {
-    min-width: 0;
-}
-
-.project-header-actions {
-    display: flex;
-    flex-shrink: 0;
-    align-items: center;
-    justify-content: flex-end;
-    gap: 12px;
-}
-
-.project-header-actions .button {
-    min-height: 44px;
-    padding-inline: 18px;
-
-    white-space: nowrap;
-}
-
 
 /* ==============================
    Filter
@@ -83,7 +48,6 @@
 
     background: var(--project-color-surface);
 
-    box-shadow: var(--project-shadow-soft);
 }
 
 .project-filter > * {
@@ -190,7 +154,6 @@
     white-space: nowrap;
 }
 
-
 /* ==============================
    List Heading
 ============================== */
@@ -204,8 +167,7 @@
     margin-bottom: 12px;
 }
 
-.project-count,
-.project-note {
+.project-count {
     margin: 0;
 }
 
@@ -215,14 +177,6 @@
     font-size: 14px;
     font-weight: 700;
 }
-
-.project-note {
-    color: var(--project-color-muted);
-
-    font-size: 12px;
-    line-height: 1.5;
-}
-
 
 /* ==============================
    Table
@@ -238,7 +192,6 @@
 
     background: var(--project-color-surface);
 
-    box-shadow: var(--project-shadow-soft);
 }
 
 .project-table {
@@ -299,7 +252,6 @@
     border-bottom: 0;
 }
 
-
 /* ==============================
    Project Name
 ============================== */
@@ -357,7 +309,6 @@
     letter-spacing: 0.02em;
 }
 
-
 /* ==============================
    General Table Values
 ============================== */
@@ -403,7 +354,6 @@
     outline: 3px solid rgba(37, 99, 235, 0.18);
     outline-offset: 3px;
 }
-
 
 /* ==============================
    Project Cover
@@ -489,7 +439,6 @@
     border: 0;
 }
 
-
 /* ==============================
    Status
 ============================== */
@@ -540,7 +489,6 @@
     color: var(--project-color-text-soft);
 }
 
-
 /* ==============================
    Priority
 ============================== */
@@ -590,7 +538,6 @@
     background: #cbd5e1;
 }
 
-
 /* ==============================
    Tags
 ============================== */
@@ -631,7 +578,6 @@
 
     font-weight: 500 !important;
 }
-
 
 /* ==============================
    Action Menu
@@ -811,7 +757,6 @@
     background: #fef2f2;
 }
 
-
 /* ==============================
    Pagination
 ============================== */
@@ -891,7 +836,6 @@
     font-weight: 600;
 }
 
-
 /* ==============================
    Mobile Cards
 ============================== */
@@ -912,7 +856,6 @@
 
     background: var(--project-color-surface);
 
-    box-shadow: var(--project-shadow-soft);
 }
 
 .project-card__summary {
@@ -1055,7 +998,6 @@
     gap: 8px;
 }
 
-
 /* ==============================
    Empty State
 ============================== */
@@ -1070,7 +1012,6 @@
 
     text-align: center;
 
-    box-shadow: var(--project-shadow-soft);
 }
 
 .empty-card__title {
@@ -1091,7 +1032,6 @@
     font-size: 14px;
     line-height: 1.8;
 }
-
 
 /* ==============================
    Responsive
@@ -1118,22 +1058,9 @@
         grid-template-columns: minmax(0, 1fr);
         gap: 16px;
     }
-
-    .project-note {
-        display: none;
-    }
 }
 
 @media (max-width: 760px) {
-    .project-index-page .page-section__header {
-        flex-direction: column;
-        gap: 20px;
-    }
-
-    .project-header-actions {
-        width: 100%;
-        justify-content: flex-start;
-    }
 
     .project-filter {
         grid-template-columns: minmax(0, 1fr);
@@ -1161,17 +1088,6 @@
 }
 
 @media (max-width: 640px) {
-    .project-header-actions {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr);
-        gap: 10px;
-
-        width: 100%;
-    }
-
-    .project-header-actions .button {
-        width: 100%;
-    }
 
     .project-filter {
         padding: 18px;
@@ -1219,7 +1135,6 @@
         font-size: 14px;
     }
 }
-
 
 /* ==============================
    Reduced Motion

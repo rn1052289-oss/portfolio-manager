@@ -6,8 +6,7 @@
     overflow: hidden;
     background: #ffffff;
     border: 1px solid #e2e8f0;
-    border-radius: 20px;
-    box-shadow: 0 12px 36px rgb(15 23 42 / 6%);
+    border-radius: 12px;
 }
 
 .customer-form__intro {
@@ -16,22 +15,8 @@
     justify-content: space-between;
     gap: 24px;
     padding: 28px 32px;
-    background:
-        linear-gradient(
-            135deg,
-            #f8fafc 0%,
-            #eff6ff 100%
-        );
+    background: #ffffff;
     border-bottom: 1px solid #e2e8f0;
-}
-
-.customer-form__eyebrow {
-    margin: 0 0 6px;
-    color: #2563eb;
-    font-size: 12px;
-    font-weight: 800;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
 }
 
 .customer-form__heading {
@@ -368,7 +353,7 @@
 
 @media (max-width: 768px) {
     .customer-form {
-        border-radius: 16px;
+        border-radius: 12px;
     }
 
     .customer-form__intro {

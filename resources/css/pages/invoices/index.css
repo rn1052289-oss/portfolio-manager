@@ -9,7 +9,6 @@
     min-width: 0;
 }
 
-
 /* ========================================
    Flash Message
 ======================================== */
@@ -29,7 +28,6 @@
     border-radius: 12px;
 }
 
-
 /* ========================================
    Summary
 ======================================== */
@@ -45,9 +43,7 @@
     background: #ffffff;
 
     border: 1px solid #e2e8f0;
-    border-radius: 18px;
-
-    box-shadow: 0 10px 30px rgb(15 23 42 / 5%);
+    border-radius: 12px;
 }
 
 .invoice-index__summary-body {
@@ -123,7 +119,6 @@
     font-weight: 700;
 }
 
-
 /* ========================================
    Empty State
 ======================================== */
@@ -139,9 +134,7 @@
     background: #ffffff;
 
     border: 1px solid #e2e8f0;
-    border-radius: 18px;
-
-    box-shadow: 0 10px 30px rgb(15 23 42 / 5%);
+    border-radius: 12px;
 }
 
 .invoice-empty__icon {
@@ -156,7 +149,7 @@
 
     background: #eff6ff;
 
-    border-radius: 18px;
+    border-radius: 12px;
 }
 
 .invoice-empty__icon svg {
@@ -183,7 +176,6 @@
     line-height: 1.8;
 }
 
-
 /* ========================================
    Desktop Table
 ======================================== */
@@ -194,9 +186,7 @@
     background: #ffffff;
 
     border: 1px solid #e2e8f0;
-    border-radius: 18px;
-
-    box-shadow: 0 10px 30px rgb(15 23 42 / 5%);
+    border-radius: 12px;
 }
 
 .invoice-table-panel__scroll {
@@ -222,7 +212,7 @@
 
 .invoice-table {
     width: 100%;
-    min-width: 1080px;
+    min-width: 860px;
 
     border-collapse: collapse;
 }
@@ -268,7 +258,6 @@
     border-bottom: 0;
 }
 
-
 /* ========================================
    Invoice Primary Information
 ======================================== */
@@ -278,7 +267,7 @@
     align-items: center;
     gap: 12px;
 
-    min-width: 220px;
+    min-width: 180px;
 }
 
 .invoice-table__document-icon,
@@ -391,7 +380,6 @@
     white-space: nowrap;
 }
 
-
 /* ========================================
    Invoice Status
 ======================================== */
@@ -438,13 +426,11 @@
     background: #94a3b8;
 }
 
-
 /* Draft */
 
 .invoice-status__badge--draft::before {
     background: #94a3b8;
 }
-
 
 /* Sent */
 
@@ -452,13 +438,11 @@
     background: #2563eb;
 }
 
-
 /* Paid */
 
 .invoice-status__badge--paid::before {
     background: #16a34a;
 }
-
 
 /* Overdue */
 
@@ -469,7 +453,6 @@
 .invoice-status__badge--overdue::before {
     background: #dc2626;
 }
-
 
 /* Canceled */
 
@@ -493,7 +476,6 @@
     white-space: nowrap;
 }
 
-
 /* ========================================
    Mobile Cards
 ======================================== */
@@ -508,7 +490,7 @@
     background: #ffffff;
 
     border: 1px solid #e2e8f0;
-    border-radius: 16px;
+    border-radius: 12px;
 
     box-shadow: 0 8px 24px rgb(15 23 42 / 5%);
 }
@@ -678,7 +660,6 @@
     white-space: nowrap;
 }
 
-
 /* ========================================
    Pagination
 ======================================== */
@@ -817,7 +798,6 @@
     font-weight: 800;
 }
 
-
 /* ========================================
    Responsive
 ======================================== */
@@ -860,7 +840,7 @@
 
         padding: 20px;
 
-        border-radius: 16px;
+        border-radius: 12px;
     }
 
     .invoice-index__count {
@@ -871,7 +851,7 @@
     .invoice-empty {
         padding: 48px 20px;
 
-        border-radius: 16px;
+        border-radius: 12px;
     }
 
     .invoice-card__header {
@@ -961,7 +941,6 @@
         min-height: 34px;
     }
 }
-
 
 /* ========================================
    Reduced Motion

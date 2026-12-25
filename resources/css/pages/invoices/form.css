@@ -17,8 +17,7 @@
     padding: 28px;
     background: #ffffff;
     border: 1px solid #e2e8f0;
-    border-radius: 18px;
-    box-shadow: 0 10px 30px rgb(15 23 42 / 5%);
+    border-radius: 12px;
 }
 
 .invoice-form__section-heading {
@@ -307,7 +306,7 @@ select.invoice-form__control:disabled {
     padding: 22px 24px;
     background: #ffffff;
     border: 1px solid #e2e8f0;
-    border-radius: 16px;
+    border-radius: 12px;
     box-shadow: 0 8px 24px rgb(15 23 42 / 4%);
 }
 
@@ -346,7 +345,7 @@ select.invoice-form__control:disabled {
 
     .invoice-form__section {
         padding: 22px;
-        border-radius: 16px;
+        border-radius: 12px;
     }
 
     .invoice-form__grid--two-columns,

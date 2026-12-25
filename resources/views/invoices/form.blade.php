@@ -43,8 +43,8 @@
         : '請求書作成';
 
     $pageDescription = $isEdit
-        ? '下書き請求書の案件、請求先、金額、日付を編集します。'
-        : '案件と顧客を選択し、請求金額や支払期限を登録します。';
+        ? $invoice->invoice_number.' の内容を変更します。変更できるのは下書きの間だけです。'
+        : '請求先、金額、支払期限を入力します。保存すると下書きになり、送信するまで顧客には届きません。';
 @endphp
 
 @section('title', $documentTitle)
@@ -65,40 +65,6 @@
 
 @section('content')
     <section class="invoice-form-page">
-        <div class="invoice-form-page__header">
-            <div>
-                <h2 class="invoice-form-page__title">
-                    {{ $isEdit
-        ? '請求書を編集'
-        : '新しい請求書を作成' }}
-                </h2>
-
-                <p class="invoice-form-page__description">
-                    @if ($isEdit)
-                        請求書番号
-                        {{ $invoice->invoice_number }}
-                        の内容を編集します。
-                    @else
-                        案件情報、請求先、請求金額、支払期限を入力してください。
-                    @endif
-                </p>
-            </div>
-
-            <div class="invoice-form-page__status">
-                <span class="invoice-status__badge invoice-status__badge--draft">
-                    下書き
-                </span>
-
-                <span class="invoice-form-page__status-text">
-                    @if ($isEdit)
-                        下書き状態の請求書だけ編集できます
-                    @else
-                        作成直後は下書きとして保存されます
-                    @endif
-                </span>
-            </div>
-        </div>
-
         @if ($errors->any())
             <div class="invoice-form-errors" role="alert" aria-labelledby="invoice-form-errors-title">
                 <h3 id="invoice-form-errors-title" class="invoice-form-errors__title">
@@ -563,49 +529,11 @@
                     </div>
                 </div>
 
-                <aside class="invoice-form__notice">
-                    <h3 class="invoice-form__notice-title">
-                        {{ $isEdit
-                ? '更新時に自動処理される情報'
-                : '保存時に自動設定される情報' }}
-                    </h3>
-
-                    <ul class="invoice-form__notice-list">
-                        @if ($isEdit)
-                            <li>
-                                同じ発行月内の日付変更では、現在の請求書番号を維持します。
-                            </li>
-
-                            <li>
-                                発行月を変更した場合は、新しい年月の請求書番号を自動採番します。
-                            </li>
-
-                            <li>
-                                請求先情報は、選択した顧客の現在情報から再取得します。
-                            </li>
-
-                            <li>
-                                ステータス、公開用トークン、送信回数などの管理情報は変更されません。
-                            </li>
-                        @else
-                            <li>
-                                請求書番号と公開用トークンは、システムが自動生成します。
-                            </li>
-
-                            <li>
-                                請求先の会社名、担当者、メール、住所は、選択した顧客情報からコピーします。
-                            </li>
-
-                            <li>
-                                作成直後のステータスは「下書き」になります。
-                            </li>
-
-                            <li>
-                                通貨は日本円（JPY）で保存されます。
-                            </li>
-                        @endif
-                    </ul>
-                </aside>
+                @if ($isEdit)
+                    <p class="invoice-form__help">
+                        発行日の月を変えると、請求書番号は新しい月の番号に変わります。請求先は、顧客の最新の登録内容に更新されます。
+                    </p>
+                @endif
 
                 <div class="invoice-form__actions">
                     <a href="{{ $isEdit
@@ -815,7 +743,7 @@
                     customerSelect.value = '';
                 }
 
-                if (customerHelp) {
+                if (customerHelp && projectSelect.value !== '') {
                     customerHelp.textContent =
                         'この案件には顧客が設定されていないため、請求先を選択してください。';
                 }

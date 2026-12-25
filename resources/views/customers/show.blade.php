@@ -46,16 +46,12 @@
 
             <div class="customer-show__hero-body">
                 <p class="customer-show__number">
-                    Customer #{{ $customer->id }}
+                    {{ sprintf('CUS-%04d', $customer->id) }}
                 </p>
 
                 <h2 class="customer-show__name">
                     {{ $customer->name }}
                 </h2>
-
-                <p class="customer-show__hero-description">
-                    連絡先、住所、メモ、名刺画像、更新履歴をまとめて確認できます。
-                </p>
             </div>
         </div>
 
@@ -178,9 +174,7 @@
                     </header>
 
                     @if ($customer->memo)
-                        <p class="customer-show__memo">
-                            {{ $customer->memo }}
-                        </p>
+                        <p class="customer-show__memo">{{ $customer->memo }}</p>
                     @else
                         <p class="customer-show__empty-text">
                             顧客メモはまだ登録されていません。

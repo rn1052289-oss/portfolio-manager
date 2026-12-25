@@ -71,130 +71,19 @@
             </div>
         </section>
 
-        <section
-            class="profile-summary"
-            aria-label="利用実績"
-        >
-            <article class="profile-summary-card">
-                <div class="profile-summary-card__icon">
-                    <svg
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="1.8"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        aria-hidden="true"
-                    >
-                        <path d="M3 7.5h6l2 2h10v10.5H3V7.5Z"></path>
-                        <path d="M3 7.5V5h6l2 2"></path>
-                    </svg>
-                </div>
-
+        <dl class="profile-summary" aria-label="利用実績">
+            @foreach ([
+                '案件' => $totalProjectsCount,
+                '進行中の案件' => $inProgressProjectsCount,
+                '完了した案件' => $completedProjectsCount,
+                '未完了のタスク' => $incompleteTasksCount,
+            ] as $label => $count)
                 <div>
-                    <p class="profile-summary-card__label">
-                        自分の案件数
-                    </p>
-
-                    <p class="profile-summary-card__value">
-                        {{ number_format($totalProjectsCount) }}
-                        <span>件</span>
-                    </p>
+                    <dt>{{ $label }}</dt>
+                    <dd>{{ number_format($count) }}件</dd>
                 </div>
-            </article>
-
-            <article class="profile-summary-card">
-                <div class="profile-summary-card__icon profile-summary-card__icon--green">
-                    <svg
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="1.8"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        aria-hidden="true"
-                    >
-                        <circle
-                            cx="12"
-                            cy="12"
-                            r="9"
-                        ></circle>
-                        <path d="m8 12 2.5 2.5L16 9"></path>
-                    </svg>
-                </div>
-
-                <div>
-                    <p class="profile-summary-card__label">
-                        完了案件数
-                    </p>
-
-                    <p class="profile-summary-card__value">
-                        {{ number_format($completedProjectsCount) }}
-                        <span>件</span>
-                    </p>
-                </div>
-            </article>
-
-            <article class="profile-summary-card">
-                <div class="profile-summary-card__icon profile-summary-card__icon--blue">
-                    <svg
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="1.8"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        aria-hidden="true"
-                    >
-                        <path d="M12 3a9 9 0 1 1-6.36 2.64"></path>
-                        <path d="M3 4v5h5"></path>
-                    </svg>
-                </div>
-
-                <div>
-                    <p class="profile-summary-card__label">
-                        進行中案件数
-                    </p>
-
-                    <p class="profile-summary-card__value">
-                        {{ number_format($inProgressProjectsCount) }}
-                        <span>件</span>
-                    </p>
-                </div>
-            </article>
-
-            <article class="profile-summary-card">
-                <div class="profile-summary-card__icon profile-summary-card__icon--yellow">
-                    <svg
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="1.8"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        aria-hidden="true"
-                    >
-                        <path d="m4 6 1.5 1.5L8.5 4.5"></path>
-                        <path d="M11 6h9"></path>
-                        <path d="m4 12 1.5 1.5 3-3"></path>
-                        <path d="M11 12h9"></path>
-                        <path d="m4 18 1.5 1.5 3-3"></path>
-                        <path d="M11 18h9"></path>
-                    </svg>
-                </div>
-
-                <div>
-                    <p class="profile-summary-card__label">
-                        未完了タスク数
-                    </p>
-
-                    <p class="profile-summary-card__value">
-                        {{ number_format($incompleteTasksCount) }}
-                        <span>件</span>
-                    </p>
-                </div>
-            </article>
-        </section>
+            @endforeach
+        </dl>
 
         <div class="profile-content-grid">
             <div class="profile-settings-stack">
