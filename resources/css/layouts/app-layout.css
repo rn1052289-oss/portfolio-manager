@@ -39,7 +39,7 @@ body {
 
     width: 288px;
     height: 100vh;
-    padding: 0 18px 24px;
+    padding: 0 18px;
 
     overflow-y: auto;
 
@@ -240,6 +240,91 @@ body {
     border-top: 1px solid #dbe3ef;
 }
 
+/* 低い画面でメニューがスクロールしても、ログアウトは常に見えるようにする */
+.admin-sidebar__user {
+    position: sticky;
+    bottom: 0;
+
+    display: flex;
+    align-items: flex-start;
+    flex-shrink: 0;
+    gap: 12px;
+
+    margin-top: auto;
+    padding: 16px 14px 12px;
+
+    border-top: 1px solid #dbe3ef;
+
+    background: #ffffff;
+}
+
+.admin-sidebar__user-avatar {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+
+    width: 34px;
+    height: 34px;
+
+    border-radius: 999px;
+
+    background: #e2e8f0;
+    color: #334155;
+
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.admin-sidebar__user-body {
+    flex: 1;
+    min-width: 0;
+}
+
+.admin-sidebar__user-name {
+    margin: 0;
+
+    overflow: hidden;
+
+    color: #0f172a;
+
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.4;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.admin-sidebar__logout {
+    min-height: 32px;
+    padding: 0;
+
+    border: 0;
+
+    background: transparent;
+    color: #475569;
+
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: color 0.18s ease;
+}
+
+.admin-sidebar__logout:hover {
+    color: #1d4ed8;
+
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.admin-sidebar__logout:focus-visible {
+    border-radius: 4px;
+    outline: 3px solid rgba(37, 99, 235, 0.24);
+    outline-offset: 2px;
+}
+
 /* Header */
 
 .admin-header {
@@ -286,112 +371,12 @@ body {
     line-height: 1.7;
 }
 
-.admin-header__actions {
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    flex-shrink: 0;
-    gap: 12px;
-}
-
 .admin-header__page-actions {
     display: flex;
     align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
     gap: 12px;
-}
-
-/* Header User */
-
-.admin-user {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-
-    min-height: 52px;
-    box-sizing: border-box;
-    padding: 8px 14px;
-
-    border: 1px solid #e2e8f0;
-    border-radius: 999px;
-
-    background: #ffffff;
-
-    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.06);
-}
-
-.admin-user__avatar {
-    display: grid;
-    place-items: center;
-    flex-shrink: 0;
-
-    width: 34px;
-    height: 34px;
-
-    border-radius: 999px;
-
-    background: #2563eb;
-    color: #ffffff;
-
-    font-size: 14px;
-    font-weight: 800;
-}
-
-.admin-user__body {
-    min-width: 0;
-}
-
-.admin-user__name {
-    margin: 0;
-
-    color: #0f172a;
-
-    font-size: 13px;
-    font-weight: 800;
-    line-height: 1.2;
-}
-
-/* Desktop Logout */
-
-.admin-logout {
-    margin: 0;
-}
-
-.admin-logout__button {
-    min-height: 52px;
-    box-sizing: border-box;
-    padding: 0 18px;
-
-    border: 1px solid #cbd5e1;
-    border-radius: 999px;
-
-    background: #ffffff;
-    color: #334155;
-
-    font: inherit;
-    font-size: 13px;
-    font-weight: 800;
-
-    cursor: pointer;
-
-    transition:
-        border-color 0.2s ease,
-        background-color 0.2s ease,
-        color 0.2s ease,
-        transform 0.2s ease;
-}
-
-.admin-logout__button:hover {
-    border-color: #2563eb;
-
-    background: #eff6ff;
-    color: #2563eb;
-
-    transform: translateY(-1px);
-}
-
-.admin-logout__button:focus-visible {
-    outline: 3px solid rgba(37, 99, 235, 0.3);
-    outline-offset: 2px;
 }
 
 /* Mobile Topbar */
@@ -643,18 +628,6 @@ body {
     }
 }
 
-@media (max-width: 1024px) {
-    .admin-header {
-        align-items: flex-start;
-        flex-direction: column;
-    }
-
-    .admin-header__actions {
-        width: 100%;
-        justify-content: space-between;
-    }
-}
-
 @media (max-width: 768px) {
     .admin-layout {
         display: block;
@@ -771,25 +744,10 @@ body {
         display: none;
     }
 
-    .admin-header__actions {
-        display: block;
-
-        width: 100%;
-    }
-
     .admin-header__page-actions {
-        display: flex;
-        align-items: center;
-        justify-content: flex-end;
-        flex-wrap: wrap;
         gap: 8px;
 
         padding: 12px 14px 0;
-    }
-
-    .admin-user,
-    .admin-logout {
-        display: none;
     }
 
     .admin-main {
@@ -918,7 +876,7 @@ body {
 @media (prefers-reduced-motion: reduce) {
     .admin-sidebar__link,
     .admin-sidebar__sublink,
-    .admin-logout__button,
+    .admin-sidebar__logout,
     .mobile-user-menu__trigger,
     .mobile-user-menu__profile-link,
     .mobile-user-menu__logout-button,
