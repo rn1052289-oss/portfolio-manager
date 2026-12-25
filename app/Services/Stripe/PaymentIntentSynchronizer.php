@@ -28,6 +28,12 @@ final class PaymentIntentSynchronizer
 
         $status = (string) $paymentIntent->status;
 
+        // Webhookの処理順が前後すると、古い状態が後から届くことがある。
+        // 入金済みの記録は、成功以外の状態では上書きしない。
+        if ($payment->isSucceeded() && $status !== Payment::STATUS_SUCCEEDED) {
+            return $payment;
+        }
+
         $failureMessage = data_get(
             $paymentIntent,
             'last_payment_error.message'
