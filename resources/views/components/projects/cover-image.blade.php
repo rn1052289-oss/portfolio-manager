@@ -14,16 +14,8 @@
         ? $variant
         : 'table';
 
-    $disk = \Illuminate\Support\Facades\Storage::disk('public');
-
-    $coverImagePath = $project->cover_image_path;
-
-    $hasCoverImage = filled($coverImagePath)
-        && $disk->exists($coverImagePath);
-
-    $coverImageUrl = $hasCoverImage
-        ? $disk->url($coverImagePath)
-        : null;
+    $hasCoverImage = app(\App\Services\ProjectImageService::class)
+        ->exists($project->cover_image_path);
 @endphp
 
 <div
@@ -35,7 +27,7 @@
 >
     @if ($hasCoverImage)
         <img
-            src="{{ $coverImageUrl }}"
+            src="{{ route('projects.cover-image', $project) }}"
             alt="{{ $project->title }}の案件画像"
             class="project-cover__image"
             @if ($resolvedVariant !== 'detail')
