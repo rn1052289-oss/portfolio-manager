@@ -6,7 +6,6 @@ namespace App\Services\Stripe;
 
 use App\Contracts\Stripe\StripeServiceInterface;
 use RuntimeException;
-use Stripe\Balance;
 use Stripe\PaymentIntent;
 use Stripe\StripeClient;
 
@@ -25,14 +24,6 @@ final class StripeService implements StripeServiceInterface
         }
 
         $this->client = new StripeClient($secret);
-    }
-
-    /**
-     * Stripeアカウントの残高情報を取得する。
-     */
-    public function retrieveBalance(): Balance
-    {
-        return $this->client->balance->retrieve([]);
     }
 
     /**
@@ -78,25 +69,6 @@ final class StripeService implements StripeServiceInterface
         return $this->client->paymentIntents->retrieve(
             $paymentIntentId,
             [],
-        );
-    }
-
-    /**
-     * StripeのPaymentIntentへ支払い方法を設定し、決済を確定する。
-     */
-    public function confirmPaymentIntent(
-        string $paymentIntentId,
-        string $paymentMethod,
-        string $idempotencyKey,
-    ): PaymentIntent {
-        return $this->client->paymentIntents->confirm(
-            $paymentIntentId,
-            [
-                'payment_method' => $paymentMethod,
-            ],
-            [
-                'idempotency_key' => $idempotencyKey,
-            ],
         );
     }
 }

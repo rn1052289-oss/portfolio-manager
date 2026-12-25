@@ -25,16 +25,6 @@ final class Payment extends Model
     public const STATUS_CANCELED = 'canceled';
 
     /**
-     * 決済確定APIを実行できるStripeステータス。
-     *
-     * @var array<int, string>
-     */
-    private const CONFIRMABLE_STATUSES = [
-        self::STATUS_REQUIRES_PAYMENT_METHOD,
-        self::STATUS_REQUIRES_CONFIRMATION,
-    ];
-
-    /**
      * 一括代入を許可するカラムです。
      *
      * user_idはリクエストから直接受け取らず、
@@ -83,18 +73,6 @@ final class Payment extends Model
     public function isCanceled(): bool
     {
         return $this->status === self::STATUS_CANCELED;
-    }
-
-    /**
-     * 現在の状態で決済確定APIを実行できるか判定する。
-     */
-    public function canBeConfirmed(): bool
-    {
-        return in_array(
-            $this->status,
-            self::CONFIRMABLE_STATUSES,
-            true
-        );
     }
 
     /**

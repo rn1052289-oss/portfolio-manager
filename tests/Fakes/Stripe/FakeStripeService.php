@@ -6,7 +6,6 @@ namespace Tests\Fakes\Stripe;
 
 use App\Contracts\Stripe\StripeServiceInterface;
 use LogicException;
-use Stripe\Balance;
 use Stripe\PaymentIntent;
 
 final class FakeStripeService implements StripeServiceInterface
@@ -32,17 +31,6 @@ final class FakeStripeService implements StripeServiceInterface
      * @var array<int, string>
      */
     private array $retrievePaymentIntentIds = [];
-
-    /**
-     * PaymentIntent確定時に渡された引数です。
-     *
-     * @var array<int, array{
-     *     payment_intent_id: string,
-     *     payment_method: string,
-     *     idempotency_key: string
-     * }>
-     */
-    private array $confirmPaymentIntentCalls = [];
 
     /**
      * Fakeが返すPaymentIntentを設定します。
@@ -79,30 +67,6 @@ final class FakeStripeService implements StripeServiceInterface
     public function retrievePaymentIntentIds(): array
     {
         return $this->retrievePaymentIntentIds;
-    }
-
-    /**
-     * PaymentIntent確定時の呼び出し履歴を返します。
-     *
-     * @return array<int, array{
-     *     payment_intent_id: string,
-     *     payment_method: string,
-     *     idempotency_key: string
-     * }>
-     */
-    public function confirmPaymentIntentCalls(): array
-    {
-        return $this->confirmPaymentIntentCalls;
-    }
-
-    /**
-     * Stripe残高取得は、現在のFeatureテストでは使用しません。
-     */
-    public function retrieveBalance(): Balance
-    {
-        throw new LogicException(
-            'FakeStripeService::retrieveBalance()は設定されていません。'
-        );
     }
 
     /**
@@ -149,23 +113,6 @@ final class FakeStripeService implements StripeServiceInterface
         }
 
         return $paymentIntent;
-    }
-
-    /**
-     * PaymentIntent確定時に、事前設定したFakeの結果を返します。
-     */
-    public function confirmPaymentIntent(
-        string $paymentIntentId,
-        string $paymentMethod,
-        string $idempotencyKey,
-    ): PaymentIntent {
-        $this->confirmPaymentIntentCalls[] = [
-            'payment_intent_id' => $paymentIntentId,
-            'payment_method' => $paymentMethod,
-            'idempotency_key' => $idempotencyKey,
-        ];
-
-        return $this->paymentIntent();
     }
 
     /**
