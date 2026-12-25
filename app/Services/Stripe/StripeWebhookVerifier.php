@@ -8,8 +8,8 @@ use InvalidArgumentException;
 use RuntimeException;
 use Stripe\Event;
 use Stripe\Exception\SignatureVerificationException;
-use Stripe\Webhook;
 use Stripe\Exception\UnexpectedValueException;
+use Stripe\Webhook;
 
 final class StripeWebhookVerifier
 {
@@ -35,7 +35,7 @@ final class StripeWebhookVerifier
          * 署名検証を実行しない。
          */
         if (
-            !is_string($webhookSecret)
+            ! is_string($webhookSecret)
             || trim($webhookSecret) === ''
         ) {
             throw new RuntimeException(
@@ -57,7 +57,7 @@ final class StripeWebhookVerifier
          * 正規のStripe Webhookとして検証できない。
          */
         if (
-            !is_string($signature)
+            ! is_string($signature)
             || trim($signature) === ''
         ) {
             throw new InvalidArgumentException(

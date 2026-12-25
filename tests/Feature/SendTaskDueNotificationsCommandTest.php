@@ -172,11 +172,9 @@ class SendTaskDueNotificationsCommandTest extends TestCase
                 'task_id' => $task->id,
                 'user_id' => $owner->id,
                 'due_date' => '2030-07-10',
-                'notification_type' =>
-                    TaskDueNotificationHistory::TYPE_DUE_TODAY,
+                'notification_type' => TaskDueNotificationHistory::TYPE_DUE_TODAY,
                 'recipient_email' => $owner->email,
-                'status' =>
-                    TaskDueNotificationHistory::STATUS_SENT,
+                'status' => TaskDueNotificationHistory::STATUS_SENT,
             ]
         );
 

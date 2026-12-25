@@ -125,23 +125,17 @@ class StoreCustomerRequest extends FormRequest
             'email.email' => 'メールアドレスの形式が正しくありません。',
             'memo.max' => 'メモは2000文字以内で入力してください。',
 
-            'business_card_front.image'
-            => '名刺表面には有効な画像ファイルを指定してください。',
+            'business_card_front.image' => '名刺表面には有効な画像ファイルを指定してください。',
 
-            'business_card_front.mimes'
-            => '名刺表面はJPG、JPEG、PNG、WebP形式で指定してください。',
+            'business_card_front.mimes' => '名刺表面はJPG、JPEG、PNG、WebP形式で指定してください。',
 
-            'business_card_front.max'
-            => '名刺表面は5MB以下で指定してください。',
+            'business_card_front.max' => '名刺表面は5MB以下で指定してください。',
 
-            'business_card_back.image'
-            => '名刺裏面には有効な画像ファイルを指定してください。',
+            'business_card_back.image' => '名刺裏面には有効な画像ファイルを指定してください。',
 
-            'business_card_back.mimes'
-            => '名刺裏面はJPG、JPEG、PNG、WebP形式で指定してください。',
+            'business_card_back.mimes' => '名刺裏面はJPG、JPEG、PNG、WebP形式で指定してください。',
 
-            'business_card_back.max'
-            => '名刺裏面は5MB以下で指定してください。',
+            'business_card_back.max' => '名刺裏面は5MB以下で指定してください。',
         ];
     }
 }

@@ -47,7 +47,7 @@ class CustomerBusinessCardService
             return true;
         }
 
-        if (!$this->isManagedPath($path)) {
+        if (! $this->isManagedPath($path)) {
             Log::warning(
                 '管理対象外の名刺画像パスの削除を拒否しました。',
                 [
@@ -65,13 +65,13 @@ class CustomerBusinessCardService
          * DBにパスが残っていても実ファイルが存在しない場合は、
          * すでに削除済みとみなします。
          */
-        if (!$disk->exists($path)) {
+        if (! $disk->exists($path)) {
             return true;
         }
 
         $deleted = $disk->delete($path);
 
-        if (!$deleted) {
+        if (! $deleted) {
             Log::warning(
                 '名刺画像の削除に失敗しました。',
                 [
@@ -89,14 +89,14 @@ class CustomerBusinessCardService
      *
      * DB登録失敗時のcleanupなどで使用します。
      *
-     * @param array<int, string|null> $paths
+     * @param  array<int, string|null>  $paths
      */
     public function deleteMany(array $paths): void
     {
         $uniquePaths = array_unique(
             array_filter(
                 $paths,
-                fn($path) => is_string($path) && $path !== ''
+                fn ($path) => is_string($path) && $path !== ''
             )
         );
 

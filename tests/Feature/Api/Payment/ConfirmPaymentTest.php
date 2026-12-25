@@ -25,7 +25,7 @@ class ConfirmPaymentTest extends TestCase
 
         $payment = $user->payments()->create([
             'project_id' => null,
-            'stripe_payment_intent_id' => 'pi_test_' . Str::uuid(),
+            'stripe_payment_intent_id' => 'pi_test_'.Str::uuid(),
             'idempotency_key' => (string) Str::uuid(),
             'amount' => 5000,
             'currency' => 'jpy',
@@ -72,7 +72,7 @@ class ConfirmPaymentTest extends TestCase
 
         $payment = $paymentOwner->payments()->create([
             'project_id' => null,
-            'stripe_payment_intent_id' => 'pi_policy_test_' . Str::uuid(),
+            'stripe_payment_intent_id' => 'pi_policy_test_'.Str::uuid(),
             'idempotency_key' => (string) Str::uuid(),
             'amount' => 5000,
             'currency' => 'jpy',
@@ -121,7 +121,7 @@ class ConfirmPaymentTest extends TestCase
 
         $payment = $user->payments()->create([
             'project_id' => null,
-            'stripe_payment_intent_id' => 'pi_ability_test_' . Str::uuid(),
+            'stripe_payment_intent_id' => 'pi_ability_test_'.Str::uuid(),
             'idempotency_key' => (string) Str::uuid(),
             'amount' => 5000,
             'currency' => 'jpy',
@@ -173,7 +173,7 @@ class ConfirmPaymentTest extends TestCase
 
         $payment = $user->payments()->create([
             'project_id' => null,
-            'stripe_payment_intent_id' => 'pi_validation_test_' . Str::uuid(),
+            'stripe_payment_intent_id' => 'pi_validation_test_'.Str::uuid(),
             'idempotency_key' => (string) Str::uuid(),
             'amount' => 5000,
             'currency' => 'jpy',
@@ -227,7 +227,7 @@ class ConfirmPaymentTest extends TestCase
 
         $payment = $user->payments()->create([
             'project_id' => null,
-            'stripe_payment_intent_id' => 'pi_idempotency_validation_test_' . Str::uuid(),
+            'stripe_payment_intent_id' => 'pi_idempotency_validation_test_'.Str::uuid(),
             'idempotency_key' => (string) Str::uuid(),
             'amount' => 5000,
             'currency' => 'jpy',
@@ -280,7 +280,7 @@ class ConfirmPaymentTest extends TestCase
 
         $payment = $user->payments()->create([
             'project_id' => null,
-            'stripe_payment_intent_id' => 'pi_processing_test_' . Str::uuid(),
+            'stripe_payment_intent_id' => 'pi_processing_test_'.Str::uuid(),
             'idempotency_key' => (string) Str::uuid(),
             'amount' => 5000,
             'currency' => 'jpy',
@@ -356,7 +356,7 @@ class ConfirmPaymentTest extends TestCase
 
         $payment = $user->payments()->create([
             'project_id' => null,
-            'stripe_payment_intent_id' => 'pi_succeeded_test_' . Str::uuid(),
+            'stripe_payment_intent_id' => 'pi_succeeded_test_'.Str::uuid(),
             'idempotency_key' => (string) Str::uuid(),
             'amount' => 5000,
             'currency' => 'jpy',
@@ -458,7 +458,7 @@ class ConfirmPaymentTest extends TestCase
 
         $payment = $user->payments()->create([
             'project_id' => null,
-            'stripe_payment_intent_id' => 'pi_requires_action_test_' . Str::uuid(),
+            'stripe_payment_intent_id' => 'pi_requires_action_test_'.Str::uuid(),
             'idempotency_key' => (string) Str::uuid(),
             'amount' => 5000,
             'currency' => 'jpy',
@@ -536,7 +536,7 @@ class ConfirmPaymentTest extends TestCase
 
         $payment = $user->payments()->create([
             'project_id' => null,
-            'stripe_payment_intent_id' => 'pi_canceled_test_' . Str::uuid(),
+            'stripe_payment_intent_id' => 'pi_canceled_test_'.Str::uuid(),
             'idempotency_key' => (string) Str::uuid(),
             'amount' => 5000,
             'currency' => 'jpy',
@@ -617,7 +617,7 @@ class ConfirmPaymentTest extends TestCase
 
         $payment = $user->payments()->create([
             'project_id' => null,
-            'stripe_payment_intent_id' => 'pi_confirm_success_' . Str::uuid(),
+            'stripe_payment_intent_id' => 'pi_confirm_success_'.Str::uuid(),
             'idempotency_key' => (string) Str::uuid(),
             'amount' => 5000,
             'currency' => 'jpy',

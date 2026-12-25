@@ -51,9 +51,9 @@ class ProjectImageService
         }
 
         if (
-            !str_starts_with(
+            ! str_starts_with(
                 $path,
-                self::DIRECTORY . '/'
+                self::DIRECTORY.'/'
             )
         ) {
             Log::warning(
@@ -69,7 +69,7 @@ class ProjectImageService
         $deleted = Storage::disk(self::DISK)
             ->delete($path);
 
-        if (!$deleted) {
+        if (! $deleted) {
             Log::warning(
                 '案件画像の削除に失敗しました。',
                 [

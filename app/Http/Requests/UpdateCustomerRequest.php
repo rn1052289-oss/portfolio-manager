@@ -15,7 +15,7 @@ class UpdateCustomerRequest extends FormRequest
     {
         $customer = $this->route('customer');
 
-        if (!$customer instanceof Customer) {
+        if (! $customer instanceof Customer) {
             return false;
         }
 

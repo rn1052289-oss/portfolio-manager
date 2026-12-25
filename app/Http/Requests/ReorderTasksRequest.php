@@ -14,7 +14,7 @@ class ReorderTasksRequest extends FormRequest
     {
         $project = $this->route('project');
 
-        if (!$project instanceof Project) {
+        if (! $project instanceof Project) {
             return false;
         }
 

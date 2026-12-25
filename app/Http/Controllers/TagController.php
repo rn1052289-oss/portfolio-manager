@@ -22,6 +22,7 @@ class TagController extends Controller
 
         return view('tags.index', compact('tags', 'editingTag'));
     }
+
     public function store(StoreTagRequest $request): RedirectResponse
     {
         auth()->user()
@@ -32,6 +33,7 @@ class TagController extends Controller
             ->route('tags.index')
             ->with('success', 'タグを登録しました。');
     }
+
     public function edit(Tag $tag): View
     {
         abort_if($tag->user_id !== auth()->id(), 403);
@@ -46,6 +48,7 @@ class TagController extends Controller
 
         return view('tags.index', compact('tags', 'editingTag'));
     }
+
     public function update(UpdateTagRequest $request, Tag $tag): RedirectResponse
     {
         abort_if($tag->user_id !== auth()->id(), 403);
@@ -56,6 +59,7 @@ class TagController extends Controller
             ->route('tags.index')
             ->with('success', 'タグを更新しました。');
     }
+
     public function destroy(Tag $tag): RedirectResponse
     {
         abort_if($tag->user_id !== auth()->id(), 403);

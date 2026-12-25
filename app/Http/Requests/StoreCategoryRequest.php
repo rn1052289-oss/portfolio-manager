@@ -20,7 +20,7 @@ class StoreCategoryRequest extends FormRequest
                 'string',
                 'max:50',
                 Rule::unique('categories', 'name')
-                    ->where(fn($query) => $query->where('user_id', auth()->id())),
+                    ->where(fn ($query) => $query->where('user_id', auth()->id())),
             ],
             'description' => [
                 'nullable',

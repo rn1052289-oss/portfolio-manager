@@ -36,8 +36,7 @@ class ProfileTest extends TestCase
             ->assertViewIs('profile.show')
             ->assertViewHas(
                 'user',
-                fn(User $viewUser): bool =>
-                $viewUser->is($user)
+                fn (User $viewUser): bool => $viewUser->is($user)
             )
             ->assertSee('テストユーザー')
             ->assertSee('profile@example.com');
@@ -101,8 +100,7 @@ class ProfileTest extends TestCase
             ->assertViewHas('incompleteTasksCount', 1)
             ->assertViewHas(
                 'recentProjects',
-                fn($projects): bool =>
-                $projects->count() === 3
+                fn ($projects): bool => $projects->count() === 3
                 && $projects->contains(
                     'title',
                     '本人の完了案件'
@@ -115,7 +113,7 @@ class ProfileTest extends TestCase
                     'title',
                     '本人の未着手案件'
                 )
-                && !$projects->contains(
+                && ! $projects->contains(
                     'title',
                     '他ユーザーの案件'
                 )

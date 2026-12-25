@@ -79,7 +79,7 @@ class TaskFactory extends Factory
      */
     public function forProject(Project $project): static
     {
-        return $this->state(fn(): array => [
+        return $this->state(fn (): array => [
             'project_id' => $project->id,
             'user_id' => $project->user_id,
         ]);
@@ -90,7 +90,7 @@ class TaskFactory extends Factory
      */
     public function notStarted(): static
     {
-        return $this->state(fn(): array => [
+        return $this->state(fn (): array => [
             'status' => Task::STATUS_NOT_STARTED,
             'completed_at' => null,
         ]);
@@ -101,7 +101,7 @@ class TaskFactory extends Factory
      */
     public function inProgress(): static
     {
-        return $this->state(fn(): array => [
+        return $this->state(fn (): array => [
             'status' => Task::STATUS_IN_PROGRESS,
             'completed_at' => null,
         ]);
@@ -112,7 +112,7 @@ class TaskFactory extends Factory
      */
     public function completed(): static
     {
-        return $this->state(fn(): array => [
+        return $this->state(fn (): array => [
             'status' => Task::STATUS_COMPLETED,
             'completed_at' => now(),
         ]);
@@ -123,7 +123,7 @@ class TaskFactory extends Factory
      */
     public function lowPriority(): static
     {
-        return $this->state(fn(): array => [
+        return $this->state(fn (): array => [
             'priority' => Task::PRIORITY_LOW,
         ]);
     }
@@ -133,7 +133,7 @@ class TaskFactory extends Factory
      */
     public function mediumPriority(): static
     {
-        return $this->state(fn(): array => [
+        return $this->state(fn (): array => [
             'priority' => Task::PRIORITY_MEDIUM,
         ]);
     }
@@ -143,7 +143,7 @@ class TaskFactory extends Factory
      */
     public function highPriority(): static
     {
-        return $this->state(fn(): array => [
+        return $this->state(fn (): array => [
             'priority' => Task::PRIORITY_HIGH,
         ]);
     }
@@ -161,7 +161,7 @@ class TaskFactory extends Factory
                 config('app.timezone', 'Asia/Tokyo')
             )->toDateString();
 
-        return $this->state(fn(): array => [
+        return $this->state(fn (): array => [
             'due_date' => $resolvedDueDate,
         ]);
     }
@@ -171,7 +171,7 @@ class TaskFactory extends Factory
      */
     public function withoutDueDate(): static
     {
-        return $this->state(fn(): array => [
+        return $this->state(fn (): array => [
             'due_date' => null,
         ]);
     }
