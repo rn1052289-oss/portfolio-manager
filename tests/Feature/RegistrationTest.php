@@ -5,7 +5,12 @@ declare(strict_types=1);
 namespace Tests\Feature;
 
 use App\Models\User;
+use Illuminate\Contracts\Validation\UncompromisedVerifier;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\Client\Factory;
+use Illuminate\Http\Client\Request;
+use Illuminate\Support\Facades\Http;
+use Illuminate\Validation\NotPwnedVerifier;
 use Tests\TestCase;
 
 final class RegistrationTest extends TestCase
@@ -36,6 +41,35 @@ final class RegistrationTest extends TestCase
             ->post(route('login.store'), $credentials)
             ->assertRedirect(route('login'))
             ->assertSessionHasErrors(['email' => '回数の上限に達しました。1分ほど待ってから、もう一度お試しください。']);
+    }
+
+    public function test_leaked_password_is_rejected_without_sending_it_outside(): void
+    {
+        $hash = strtoupper(sha1('NewPassword123!'));
+        Http::fake(['api.pwnedpasswords.com/*' => Http::response(substr($hash, 5).':42')]);
+        $this->useRealVerifier();
+
+        $this->register('user@example.com')
+            ->assertSessionHasErrors(['password' => 'このパスワードは過去に流出したものと一致しました。別のものにしてください。']);
+
+        $this->assertSame(0, User::query()->count());
+        Http::assertSent(fn (Request $request): bool => str_ends_with($request->url(), '/range/'.substr($hash, 0, 5))
+            && $request->body() === '');
+    }
+
+    public function test_registration_works_while_the_leak_check_is_unavailable(): void
+    {
+        Http::fake(['api.pwnedpasswords.com/*' => Http::failedConnection()]);
+        $this->useRealVerifier();
+
+        $this->register('user@example.com')->assertSessionHasNoErrors();
+
+        $this->assertSame(1, User::query()->count());
+    }
+
+    private function useRealVerifier(): void
+    {
+        $this->app->instance(UncompromisedVerifier::class, new NotPwnedVerifier($this->app->make(Factory::class)));
     }
 
     private function register(string $email)
