@@ -18,10 +18,7 @@ class TaskController extends Controller
 
         $tasks = $project->tasks()
             ->where('user_id', auth()->id())
-            ->orderBy('sort_order')
-            ->orderByRaw('due_date IS NULL')
-            ->orderBy('due_date')
-            ->orderByDesc('created_at')
+            ->displayOrder()
             ->get();
 
         $totalTasks = $tasks->count();
@@ -61,6 +58,8 @@ class TaskController extends Controller
      */
     public function store(StoreTaskRequest $request, Project $project)
     {
+        $this->authorize('update', $project);
+
         $validated = $request->validated();
 
         $nextSortOrder = (int) $project->tasks()
@@ -102,6 +101,7 @@ class TaskController extends Controller
     public function update(UpdateTaskRequest $request, Project $project, Task $task)
     {
         $this->authorize('view', $project);
+        $this->authorize('update', $task);
 
         $validated = $request->validated();
 

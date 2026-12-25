@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use App\Models\Category;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -9,7 +10,7 @@ class StoreCategoryRequest extends FormRequest
 {
     public function authorize(): bool
     {
-        return auth()->check();
+        return $this->user()->can('create', Category::class);
     }
 
     public function rules(): array
@@ -20,7 +21,8 @@ class StoreCategoryRequest extends FormRequest
                 'string',
                 'max:50',
                 Rule::unique('categories', 'name')
-                    ->where(fn ($query) => $query->where('user_id', auth()->id())),
+                    ->where('user_id', $this->user()->id)
+                    ->ignore($this->route('category')),
             ],
             'description' => [
                 'nullable',

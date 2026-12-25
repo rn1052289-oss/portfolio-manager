@@ -48,6 +48,8 @@ class CustomerController extends Controller
         StoreCustomerRequest $request,
         CustomerBusinessCardService $businessCardService
     ) {
+        $this->authorize('create', Customer::class);
+
         $validated = $request->validated();
 
         /*
@@ -146,6 +148,8 @@ class CustomerController extends Controller
         Customer $customer,
         CustomerBusinessCardService $businessCardService
     ) {
+        $this->authorize('update', $customer);
+
         $validated = $request->validated();
 
         /*

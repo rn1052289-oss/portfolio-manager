@@ -4,13 +4,28 @@ declare(strict_types=1);
 
 namespace App\Http\Requests;
 
+use App\Models\Invoice;
 use App\Models\Project;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Validator;
 
-final class StoreInvoiceRequest extends FormRequest
+class StoreInvoiceRequest extends FormRequest
 {
+    private const MAX_SUBTOTAL = 9_999_999_999;
+
+    private const SERVER_MANAGED_FIELDS = [
+        'user_id', 'invoice_number', 'public_token', 'currency', 'status',
+        'billing_name', 'billing_contact_name', 'billing_email',
+        'billing_phone', 'billing_postal_code', 'billing_address',
+        'issuer_business_name', 'issuer_representative_name', 'issuer_email',
+        'issuer_phone', 'issuer_postal_code', 'issuer_address',
+        'issuer_registration_number', 'issuer_bank_name', 'issuer_bank_branch_name',
+        'issuer_bank_account_type', 'issuer_bank_account_number', 'issuer_bank_account_holder',
+        'transaction_date', 'tax_rate', 'tax_rounding_method',
+        'sent_at', 'paid_at', 'canceled_at', 'pdf_path', 'last_sent_to', 'send_count',
+    ];
+
     /**
      * このリクエストを実行できるユーザーか判定します。
      *
@@ -19,7 +34,7 @@ final class StoreInvoiceRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return $this->user() !== null;
+        return $this->user()->can('create', Invoice::class);
     }
 
     /**
@@ -66,6 +81,7 @@ final class StoreInvoiceRequest extends FormRequest
                 'required',
                 'integer',
                 'min:1',
+                'max:'.self::MAX_SUBTOTAL,
             ],
 
             'tax_amount' => [
@@ -91,64 +107,8 @@ final class StoreInvoiceRequest extends FormRequest
                 'after_or_equal:issued_at',
             ],
 
-            /*
-             * 以下の値は、ユーザー入力を禁止します。
-             *
-             * ControllerまたはService側で安全に生成・設定します。
-             */
-            'user_id' => ['prohibited'],
-            'invoice_number' => ['prohibited'],
-            'public_token' => ['prohibited'],
-            'currency' => ['prohibited'],
-            'status' => ['prohibited'],
-
-            /*
-             * 請求先情報はCustomerからコピーするため、
-             * フォームから直接受け取りません。
-             */
-            'billing_name' => ['prohibited'],
-            'billing_contact_name' => ['prohibited'],
-            'billing_email' => ['prohibited'],
-            'billing_phone' => ['prohibited'],
-            'billing_postal_code' => ['prohibited'],
-            'billing_address' => ['prohibited'],
-
-            /*
-             * 発行者情報と振込先はBusinessProfileから取得し、
-             * 請求書作成時点のスナップショットとして保存します。
-             *
-             * ブラウザから直接送信された値は使用しません。
-             */
-            'issuer_business_name' => ['prohibited'],
-            'issuer_representative_name' => ['prohibited'],
-            'issuer_email' => ['prohibited'],
-            'issuer_phone' => ['prohibited'],
-            'issuer_postal_code' => ['prohibited'],
-            'issuer_address' => ['prohibited'],
-            'issuer_registration_number' => ['prohibited'],
-            'issuer_bank_name' => ['prohibited'],
-            'issuer_bank_branch_name' => ['prohibited'],
-            'issuer_bank_account_type' => ['prohibited'],
-            'issuer_bank_account_number' => ['prohibited'],
-            'issuer_bank_account_holder' => ['prohibited'],
-
-            /*
-             * 取引日・税率・端数処理方法は、
-             * Controller側で現在の請求書仕様に基づいて設定します。
-             */
-            'transaction_date' => ['prohibited'],
-            'tax_rate' => ['prohibited'],
-            'tax_rounding_method' => ['prohibited'],
-
-            /*
-             * システムが管理する値です。
-             */
-            'sent_at' => ['prohibited'],
-            'paid_at' => ['prohibited'],
-            'canceled_at' => ['prohibited'],
-            'pdf_path' => ['prohibited'],
-            'last_sent_to' => ['prohibited'],
-            'send_count' => ['prohibited'],
+            // 採番・状態・請求先・発行者情報は、必ずサーバー側で決める。
+            ...array_fill_keys(self::SERVER_MANAGED_FIELDS, ['prohibited']),
         ];
     }
 
@@ -267,6 +227,8 @@ final class StoreInvoiceRequest extends FormRequest
 
             'subtotal.integer' => '小計は1円単位の整数で入力してください。',
             'subtotal.min' => '小計は1円以上で入力してください。',
+
+            'subtotal.max' => '小計の金額が大きすぎます。',
 
             'tax_amount.integer' => '消費税は1円単位の整数で入力してください。',
             'tax_amount.min' => '消費税は0円以上で入力してください。',

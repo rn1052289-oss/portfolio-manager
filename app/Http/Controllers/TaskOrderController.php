@@ -17,6 +17,8 @@ class TaskOrderController extends Controller
         Project $project,
         TaskOrderService $taskOrderService
     ): JsonResponse {
+        $this->authorize('update', $project);
+
         $taskIds = $request->validated('task_ids');
 
         $taskOrderService->reorder(

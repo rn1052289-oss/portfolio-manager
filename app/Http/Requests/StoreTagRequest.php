@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use App\Models\Tag;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -12,7 +13,7 @@ class StoreTagRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return auth()->check();
+        return $this->user()->can('create', Tag::class);
     }
 
     /**
@@ -25,9 +26,9 @@ class StoreTagRequest extends FormRequest
                 'required',
                 'string',
                 'max:50',
-                Rule::unique('tags', 'name')->where(function ($query) {
-                    return $query->where('user_id', auth()->id());
-                }),
+                Rule::unique('tags', 'name')
+                    ->where('user_id', $this->user()->id)
+                    ->ignore($this->route('tag')),
             ],
         ];
     }

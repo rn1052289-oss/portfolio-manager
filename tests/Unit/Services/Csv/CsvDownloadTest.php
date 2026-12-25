@@ -1,15 +1,15 @@
 <?php
 
-namespace Tests\Unit\Services;
+namespace Tests\Unit\Services\Csv;
 
-use App\Services\Concerns\SanitizesCsvValues;
+use App\Services\Csv\CsvDownload;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
-class SanitizesCsvValuesTest extends TestCase
+final class CsvDownloadTest extends TestCase
 {
     /**
-     * @return array<string, array{0: mixed, 1: string}>
+     * @return array<string, array{0: string|int|null, 1: string}>
      */
     public static function valueProvider(): array
     {
@@ -28,18 +28,8 @@ class SanitizesCsvValuesTest extends TestCase
     }
 
     #[DataProvider('valueProvider')]
-    public function test_sanitize_csv_value(mixed $value, string $expected): void
+    public function test_sanitize_csv_value(string|int|null $value, string $expected): void
     {
-        $sanitizer = new class
-        {
-            use SanitizesCsvValues;
-
-            public function sanitize(mixed $value): string
-            {
-                return $this->sanitizeCsvValue($value);
-            }
-        };
-
-        $this->assertSame($expected, $sanitizer->sanitize($value));
+        $this->assertSame($expected, CsvDownload::sanitize($value));
     }
 }

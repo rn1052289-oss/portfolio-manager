@@ -3,8 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Project;
-use App\Services\ProjectTaskCsvExportService;
-use Illuminate\Http\Request;
+use App\Services\Csv\TaskCsvExport;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class ProjectTaskCsvExportController extends Controller
@@ -14,9 +13,8 @@ class ProjectTaskCsvExportController extends Controller
      * CSV形式でダウンロードします。
      */
     public function __invoke(
-        Request $request,
         Project $project,
-        ProjectTaskCsvExportService $projectTaskCsvExportService
+        TaskCsvExport $csvExport
     ): StreamedResponse {
         /*
          * 親案件を閲覧できるユーザーだけ、
@@ -36,9 +34,6 @@ class ProjectTaskCsvExportController extends Controller
          * ログインユーザーと対象案件をServiceへ渡し、
          * StreamedResponseをそのまま返します。
          */
-        return $projectTaskCsvExportService->download(
-            $request->user(),
-            $project
-        );
+        return $csvExport->download($project);
     }
 }
