@@ -6,10 +6,12 @@ use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 use RuntimeException;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class CustomerBusinessCardService
 {
-    private const DISK = 'public';
+    // 名刺は個人情報なので、URLだけで開ける公開フォルダには置かない。
+    private const DISK = 'local';
 
     private const DIRECTORY = 'customers/business-cards';
 
@@ -27,6 +29,20 @@ class CustomerBusinessCardService
         }
 
         return $path;
+    }
+
+    public function exists(?string $path): bool
+    {
+        return $path !== null
+            && $this->isManagedPath($path)
+            && Storage::disk(self::DISK)->exists($path);
+    }
+
+    public function response(string $path): StreamedResponse
+    {
+        return Storage::disk(self::DISK)->response($path, headers: [
+            'Cache-Control' => 'private, no-store',
+        ]);
     }
 
     public function delete(?string $path): bool

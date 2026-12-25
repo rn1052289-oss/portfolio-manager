@@ -1,19 +1,12 @@
 @props([
     'path' => null,
+    'url' => '',
     'side' => '名刺',
     'alt' => '名刺画像',
 ])
 
 @php
-    $directory = 'customers/business-cards/';
-
-    $isManagedPath = is_string($path)
-        && $path !== ''
-        && str_starts_with($path, $directory);
-
-    $imageExists = $isManagedPath
-        && \Illuminate\Support\Facades\Storage::disk('public')
-            ->exists($path);
+    $imageExists = app(\App\Services\CustomerBusinessCardService::class)->exists($path);
 
     $fallbackText = $path
         ? '画像ファイルが見つかりません'
@@ -24,7 +17,7 @@
     <div class="business-card-preview__media">
         @if ($imageExists)
             <img
-                src="{{ asset('storage/' . $path) }}"
+                src="{{ $url }}"
                 alt="{{ $alt }}"
                 class="business-card-preview__image"
                 loading="lazy"

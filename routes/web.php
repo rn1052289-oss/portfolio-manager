@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\CustomerBusinessCardController;
 use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\CustomerCsvExportController;
 use App\Http\Controllers\DashboardController;
@@ -161,6 +162,11 @@ Route::middleware('auth')->group(function () {
         '/customers/export',
         CustomerCsvExportController::class
     )->name('customers.export');
+
+    Route::get(
+        '/customers/{customer}/business-card/{side}',
+        CustomerBusinessCardController::class
+    )->whereIn('side', ['front', 'back'])->name('customers.business-card');
 
     Route::resource('customers', CustomerController::class)
         ->only([
