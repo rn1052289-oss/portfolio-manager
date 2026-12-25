@@ -114,12 +114,6 @@ final class InvoiceMailController extends Controller
     ): RedirectResponse {
         return redirect()
             ->route('invoices.show', $invoice)
-            ->with(
-                'error',
-                sprintf(
-                    'メール添付用PDFの生成に必要な情報が不足しています：%s',
-                    implode('、', $missingFields)
-                )
-            );
+            ->with('error', (new MissingInvoicePdfFieldsException($missingFields))->getMessage());
     }
 }
