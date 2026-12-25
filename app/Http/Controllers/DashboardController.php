@@ -21,20 +21,6 @@ class DashboardController extends Controller
             ->where('status', 'in_progress')
             ->count();
 
-        $inProgressProjectsRate = $totalProjectsCount > 0
-            ? (int) round(
-                ($inProgressProjectsCount / $totalProjectsCount) * 100
-            )
-            : 0;
-
-        $currentMonthProjectsCount = $user
-            ->projects()
-            ->whereBetween('created_at', [
-                $today->copy()->startOfMonth()->startOfDay(),
-                $today->copy()->endOfMonth()->endOfDay(),
-            ])
-            ->count();
-
         $currentMonthStart = $today
             ->copy()
             ->startOfMonth()
@@ -156,8 +142,6 @@ class DashboardController extends Controller
         return view('dashboard', compact(
             'totalProjectsCount',
             'inProgressProjectsCount',
-            'inProgressProjectsRate',
-            'currentMonthProjectsCount',
             'currentMonthExpectedRevenue',
             'revenueComparisonRate',
             'incompleteTasksCount',
