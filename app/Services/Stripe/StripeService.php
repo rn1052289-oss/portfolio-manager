@@ -5,26 +5,13 @@ declare(strict_types=1);
 namespace App\Services\Stripe;
 
 use App\Contracts\Stripe\StripeServiceInterface;
-use RuntimeException;
+use App\Exceptions\StripeNotConfiguredException;
 use Stripe\PaymentIntent;
 use Stripe\StripeClient;
 
 final class StripeService implements StripeServiceInterface
 {
-    private StripeClient $client;
-
-    public function __construct()
-    {
-        $secret = config('services.stripe.secret');
-
-        if (! is_string($secret) || $secret === '') {
-            throw new RuntimeException(
-                'Stripeのシークレットキーが設定されていません。'
-            );
-        }
-
-        $this->client = new StripeClient($secret);
-    }
+    private ?StripeClient $client = null;
 
     /**
      * StripeにPaymentIntentを作成する。
@@ -52,7 +39,7 @@ final class StripeService implements StripeServiceInterface
             $parameters['description'] = $description;
         }
 
-        return $this->client->paymentIntents->create(
+        return $this->client()->paymentIntents->create(
             $parameters,
             [
                 'idempotency_key' => $idempotencyKey,
@@ -66,9 +53,29 @@ final class StripeService implements StripeServiceInterface
     public function retrievePaymentIntent(
         string $paymentIntentId,
     ): PaymentIntent {
-        return $this->client->paymentIntents->retrieve(
+        return $this->client()->paymentIntents->retrieve(
             $paymentIntentId,
             [],
         );
+    }
+
+    /**
+     * 請求書の表示だけならStripeの設定は不要なため、通信する時点で初めて生成する。
+     *
+     * @throws StripeNotConfiguredException
+     */
+    private function client(): StripeClient
+    {
+        if ($this->client instanceof StripeClient) {
+            return $this->client;
+        }
+
+        $secret = config('services.stripe.secret');
+
+        if (! is_string($secret) || $secret === '') {
+            throw new StripeNotConfiguredException;
+        }
+
+        return $this->client = new StripeClient($secret);
     }
 }

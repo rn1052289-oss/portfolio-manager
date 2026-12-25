@@ -7,6 +7,7 @@ namespace Tests\Feature;
 use App\Contracts\Stripe\StripeServiceInterface;
 use App\Models\Invoice;
 use App\Models\Payment;
+use App\Services\Stripe\StripeService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Str;
 use Stripe\PaymentIntent;
@@ -400,5 +401,36 @@ final class InvoicePaymentTest extends TestCase
             $this->fakeStripeService
                 ->retrievePaymentIntentIds()
         );
+    }
+
+    public function test_public_invoice_is_viewable_without_stripe_settings(): void
+    {
+        $this->useRealStripeServiceWithoutSecret();
+
+        foreach (['sent', 'overdue', 'paid', 'canceled'] as $state) {
+            $invoice = Invoice::factory()->{$state}()->create();
+
+            $this->get(route('invoice-payments.show', $invoice->public_token))
+                ->assertOk()
+                ->assertSee($invoice->invoice_number);
+        }
+    }
+
+    public function test_starting_payment_without_stripe_settings_shows_message(): void
+    {
+        $this->useRealStripeServiceWithoutSecret();
+        $invoice = Invoice::factory()->sent()->create();
+
+        $this->post(route('invoice-payments.store', $invoice->public_token))
+            ->assertRedirect(route('invoice-payments.show', $invoice->public_token))
+            ->assertSessionHas('error');
+
+        $this->assertDatabaseCount('payments', 0);
+    }
+
+    private function useRealStripeServiceWithoutSecret(): void
+    {
+        config(['services.stripe.secret' => null]);
+        $this->app->bind(StripeServiceInterface::class, StripeService::class);
     }
 }
