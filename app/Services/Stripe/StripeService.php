@@ -5,35 +5,13 @@ declare(strict_types=1);
 namespace App\Services\Stripe;
 
 use App\Contracts\Stripe\StripeServiceInterface;
-use RuntimeException;
-use Stripe\Balance;
+use App\Exceptions\StripeNotConfiguredException;
 use Stripe\PaymentIntent;
 use Stripe\StripeClient;
 
 final class StripeService implements StripeServiceInterface
 {
-    private StripeClient $client;
-
-    public function __construct()
-    {
-        $secret = config('services.stripe.secret');
-
-        if (! is_string($secret) || $secret === '') {
-            throw new RuntimeException(
-                'Stripeのシークレットキーが設定されていません。'
-            );
-        }
-
-        $this->client = new StripeClient($secret);
-    }
-
-    /**
-     * Stripeアカウントの残高情報を取得する。
-     */
-    public function retrieveBalance(): Balance
-    {
-        return $this->client->balance->retrieve([]);
-    }
+    private ?StripeClient $client = null;
 
     /**
      * StripeにPaymentIntentを作成する。
@@ -61,7 +39,7 @@ final class StripeService implements StripeServiceInterface
             $parameters['description'] = $description;
         }
 
-        return $this->client->paymentIntents->create(
+        return $this->client()->paymentIntents->create(
             $parameters,
             [
                 'idempotency_key' => $idempotencyKey,
@@ -75,28 +53,29 @@ final class StripeService implements StripeServiceInterface
     public function retrievePaymentIntent(
         string $paymentIntentId,
     ): PaymentIntent {
-        return $this->client->paymentIntents->retrieve(
+        return $this->client()->paymentIntents->retrieve(
             $paymentIntentId,
             [],
         );
     }
 
     /**
-     * StripeのPaymentIntentへ支払い方法を設定し、決済を確定する。
+     * 請求書の表示だけならStripeの設定は不要なため、通信する時点で初めて生成する。
+     *
+     * @throws StripeNotConfiguredException
      */
-    public function confirmPaymentIntent(
-        string $paymentIntentId,
-        string $paymentMethod,
-        string $idempotencyKey,
-    ): PaymentIntent {
-        return $this->client->paymentIntents->confirm(
-            $paymentIntentId,
-            [
-                'payment_method' => $paymentMethod,
-            ],
-            [
-                'idempotency_key' => $idempotencyKey,
-            ],
-        );
+    private function client(): StripeClient
+    {
+        if ($this->client instanceof StripeClient) {
+            return $this->client;
+        }
+
+        $secret = config('services.stripe.secret');
+
+        if (! is_string($secret) || $secret === '') {
+            throw new StripeNotConfiguredException;
+        }
+
+        return $this->client = new StripeClient($secret);
     }
 }

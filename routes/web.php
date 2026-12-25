@@ -8,7 +8,6 @@ use App\Http\Controllers\InvoiceController;
 use App\Http\Controllers\InvoiceMailController;
 use App\Http\Controllers\InvoicePaymentController;
 use App\Http\Controllers\InvoicePdfController;
-use App\Http\Controllers\PaymentCheckoutController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\ProjectCsvExportController;
@@ -95,43 +94,6 @@ Route::middleware('auth')->group(function () {
         '/projects/export',
         ProjectCsvExportController::class
     )->name('projects.export');
-
-    /*
-     * 案件に紐づくブラウザ決済ルート。
-     *
-     * GETでは決済内容を表示し、
-     * POSTではStripe PaymentIntentを作成する。
-     */
-    Route::get(
-        '/projects/{project}/payments/create',
-        [PaymentCheckoutController::class, 'create']
-    )->name('projects.payments.create');
-
-    Route::post(
-        '/projects/{project}/payments',
-        [PaymentCheckoutController::class, 'store']
-    )->name('projects.payments.store');
-
-    /*
-     * 作成済みPaymentIntentを使った決済入力画面。
-     *
-     * PaymentPolicyにより、決済所有者本人だけが閲覧できる。
-     */
-    Route::get(
-        '/payments/{payment}/checkout',
-        [PaymentCheckoutController::class, 'checkout']
-    )->name('payments.checkout');
-
-    /*
-     * Stripeで決済を確定したあとに戻るURL。
-     *
-     * 現段階では所有者確認後、最新のStripe状態を取得する
-     * 決済入力画面へ安全に戻す。
-     */
-    Route::get(
-        '/payments/{payment}/result',
-        [PaymentCheckoutController::class, 'result']
-    )->name('payments.result');
 
     Route::resource('projects', ProjectController::class);
 

@@ -6,6 +6,7 @@ namespace App\Http\Controllers;
 
 use App\Actions\Payment\CreateInvoicePaymentIntentAction;
 use App\Contracts\Stripe\StripeServiceInterface;
+use App\Exceptions\StripeNotConfiguredException;
 use App\Models\Invoice;
 use App\Models\Payment;
 use Illuminate\Http\RedirectResponse;
@@ -256,6 +257,11 @@ final class InvoicePaymentController extends Controller
                                 }
                             }
                         }
+                    } catch (StripeNotConfiguredException $exception) {
+                        report($exception);
+
+                        $paymentSetupError =
+                            '現在、オンライン決済を利用できません。請求元へお問い合わせください。';
                     } catch (ApiErrorException $exception) {
                         Log::error(
                             '公開請求書画面でPaymentIntentを取得できませんでした。',

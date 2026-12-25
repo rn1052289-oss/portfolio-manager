@@ -129,8 +129,26 @@
 
 .auth-form__row {
     display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
     align-items: center;
     justify-content: space-between;
+}
+
+.auth-form__link {
+    color: var(--color-primary);
+    font-size: 14px;
+}
+
+.auth-status {
+    margin: 0 0 20px;
+    padding: 14px 16px;
+    border: 1px solid #bbf7d0;
+    border-radius: 12px;
+    color: #166534;
+    font-size: 14px;
+    line-height: 1.7;
+    background: #f0fdf4;
 }
 
 .form-check {
