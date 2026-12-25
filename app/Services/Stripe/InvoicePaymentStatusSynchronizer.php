@@ -8,18 +8,6 @@ use LogicException;
 
 class InvoicePaymentStatusSynchronizer
 {
-    private const PAYMENT_STATUS_SUCCEEDED = 'succeeded';
-
-    private const INVOICE_STATUS_DRAFT = 'draft';
-
-    private const INVOICE_STATUS_SENT = 'sent';
-
-    private const INVOICE_STATUS_PAID = 'paid';
-
-    private const INVOICE_STATUS_OVERDUE = 'overdue';
-
-    private const INVOICE_STATUS_CANCELED = 'canceled';
-
     /**
      * Paymentの決済状態を、紐づくInvoiceへ反映する。
      *
@@ -42,46 +30,20 @@ class InvoicePaymentStatusSynchronizer
             invoice: $invoice,
         );
 
-        if ($payment->status !== self::PAYMENT_STATUS_SUCCEEDED) {
+        if (! $payment->isSucceeded()) {
             return $invoice;
         }
 
-        if ($invoice->status === self::INVOICE_STATUS_PAID) {
+        if ($invoice->isPaid()) {
             return $invoice;
         }
 
-        if (
-            in_array(
-                $invoice->status,
-                [
-                    self::INVOICE_STATUS_DRAFT,
-                    self::INVOICE_STATUS_CANCELED,
-                ],
-                true
-            )
-        ) {
-            throw new LogicException(
-                '支払い成功を反映できない請求書ステータスです。'
-            );
-        }
-
-        if (
-            ! in_array(
-                $invoice->status,
-                [
-                    self::INVOICE_STATUS_SENT,
-                    self::INVOICE_STATUS_OVERDUE,
-                ],
-                true
-            )
-        ) {
-            throw new LogicException(
-                '未対応の請求書ステータスが指定されています。'
-            );
+        if (! $invoice->isPayable()) {
+            throw new LogicException('支払い成功を反映できない請求書ステータスです。');
         }
 
         $invoice->forceFill([
-            'status' => self::INVOICE_STATUS_PAID,
+            'status' => Invoice::STATUS_PAID,
             'paid_at' => $payment->paid_at ?? now(),
         ])->save();
 

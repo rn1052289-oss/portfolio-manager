@@ -148,7 +148,7 @@
                     </p>
                 </div>
 
-                @if ($pageState === 'payable')
+                @if ($invoice->isPayable())
                     <section class="invoice-payment-message" aria-labelledby="invoice-payment-action-title">
                         @if ($invoice->isOverdue())
                             <h2 id="invoice-payment-action-title" class="invoice-payment-message__title">
@@ -170,11 +170,11 @@
                             </p>
                         @endif
 
-                        @if ($paymentSetupError !== null)
+                        @if ($checkout->error !== null)
                             <div class="invoice-payment-inline-error" role="alert">
-                                {{ $paymentSetupError }}
+                                {{ $checkout->error }}
                             </div>
-                        @elseif ($payment === null)
+                        @elseif ($checkout->payment === null)
                                         <form method="POST" action="{{ route('invoice-payments.store', [
                                 'publicToken' => $invoice->public_token,
                             ]) }}" class="invoice-payment-start-form">
@@ -184,7 +184,7 @@
                                                 オンライン決済を開始する
                                             </button>
                                         </form>
-                        @elseif ($canContinuePayment)
+                        @elseif ($checkout->canPay())
                             <div class="invoice-payment-checkout">
                                 <div class="invoice-payment-checkout__header">
                                     <div>
@@ -197,9 +197,9 @@
                                         </h3>
                                     </div>
 
-                                    @if ($stripeStatusLabel !== null)
+                                    @if ($checkout->statusLabel() !== null)
                                         <span class="invoice-payment-checkout__status">
-                                            {{ $stripeStatusLabel }}
+                                            {{ $checkout->statusLabel() }}
                                         </span>
                                     @endif
                                 </div>
@@ -210,8 +210,8 @@
                                 </p>
 
                                 <form id="payment-form" class="invoice-payment-checkout__form" data-payment-checkout
-                                    data-stripe-publishable-key="{{ $stripePublicKey }}"
-                                    data-client-secret="{{ $clientSecret }}" data-return-url="{{ $returnUrl }}" novalidate>
+                                    data-stripe-publishable-key="{{ $checkout->publicKey }}"
+                                    data-client-secret="{{ $checkout->clientSecret }}" data-return-url="{{ $returnUrl }}" novalidate>
                                     <div id="payment-element" class="invoice-payment-checkout__element"
                                         aria-label="Stripe決済情報入力欄"></div>
 
@@ -242,7 +242,7 @@
 
                                 <p class="invoice-payment-processing__text">
                                     現在の状況：
-                                    {{ $stripeStatusLabel ?? '確認中' }}
+                                    {{ $checkout->statusLabel() ?? '確認中' }}
                                 </p>
 
                                 <p class="invoice-payment-processing__note">
@@ -269,7 +269,7 @@
                             </p>
                         </div>
                     </section>
-                @elseif ($pageState === 'paid')
+                @elseif ($invoice->isPaid())
                     <section class="invoice-payment-result is-success" role="status">
                         <h2 class="invoice-payment-result__title">
                             お支払い済みです
@@ -287,7 +287,7 @@
                             </p>
                         @endif
                     </section>
-                @elseif ($pageState === 'canceled')
+                @elseif ($invoice->isCanceled())
                     <section class="invoice-payment-result is-canceled" role="status">
                         <h2 class="invoice-payment-result__title">
                             この請求書はキャンセルされています

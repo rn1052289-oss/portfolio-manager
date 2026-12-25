@@ -7,9 +7,11 @@ namespace Tests\Feature;
 use App\Contracts\Stripe\StripeServiceInterface;
 use App\Models\Invoice;
 use App\Models\Payment;
+use App\Services\Stripe\InvoiceCheckout;
 use App\Services\Stripe\StripeService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Str;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Stripe\PaymentIntent;
 use Tests\Fakes\Stripe\FakeStripeService;
 use Tests\TestCase;
@@ -66,7 +68,6 @@ final class InvoicePaymentTest extends TestCase
             ->assertViewHas('invoice', function (Invoice $viewInvoice) use ($invoice): bool {
                 return $viewInvoice->is($invoice);
             })
-            ->assertViewHas('pageState', 'payable')
             ->assertSee('オンライン請求書')
             ->assertSee('ClientWork Studio')
             ->assertSee('INV-202607-0001')
@@ -95,7 +96,6 @@ final class InvoicePaymentTest extends TestCase
 
         $response
             ->assertOk()
-            ->assertViewHas('pageState', 'payable')
             ->assertSee('支払期限超過')
             ->assertSee('支払期限を過ぎています')
             ->assertSee('この請求書はオンラインでお支払いいただけます。')
@@ -119,7 +119,6 @@ final class InvoicePaymentTest extends TestCase
 
         $response
             ->assertOk()
-            ->assertViewHas('pageState', 'paid')
             ->assertSee('お支払い済みです')
             ->assertSee('再度お支払いいただく必要はありません。')
             ->assertDontSee('オンライン決済を開始する')
@@ -143,7 +142,6 @@ final class InvoicePaymentTest extends TestCase
 
         $response
             ->assertOk()
-            ->assertViewHas('pageState', 'canceled')
             ->assertSee('この請求書はキャンセルされています')
             ->assertSee('このページからお支払いいただくことはできません。')
             ->assertDontSee('オンライン決済を開始する')
@@ -295,7 +293,7 @@ final class InvoicePaymentTest extends TestCase
             )
             ->assertSessionHas(
                 'success',
-                '安全な決済フォームを準備しました。'
+                '決済フォームを準備しました。'
             );
 
         $payment = Payment::query()
@@ -344,16 +342,10 @@ final class InvoicePaymentTest extends TestCase
 
         $showResponse
             ->assertOk()
-            ->assertViewHas('payment', function (mixed $viewPayment) use ($payment): bool {
-                return $viewPayment instanceof Payment
-                    && $viewPayment->is($payment);
-            })
-            ->assertViewHas('canContinuePayment', true)
-            ->assertViewHas('clientSecret', $clientSecret)
-            ->assertViewHas(
-                'stripePublicKey',
-                'pk_test_public_invoice_payment'
-            )
+            ->assertViewHas('checkout', fn (InvoiceCheckout $checkout): bool => $checkout->canPay()
+                && $payment->is($checkout->payment)
+                && $checkout->clientSecret === $clientSecret
+                && $checkout->publicKey === 'pk_test_public_invoice_payment')
             ->assertViewHas(
                 'returnUrl',
                 route('invoice-payments.result', [
@@ -432,5 +424,52 @@ final class InvoicePaymentTest extends TestCase
     {
         config(['services.stripe.secret' => null]);
         $this->app->bind(StripeServiceInterface::class, StripeService::class);
+    }
+
+    /**
+     * @param  array<string, mixed>  $intent
+     */
+    #[DataProvider('unusableCheckouts')]
+    public function test_payment_form_is_hidden_when_it_cannot_be_used(array $intent, string $message): void
+    {
+        config(['services.stripe' => ['key' => 'pk_test_dummy']]);
+        $invoice = Invoice::factory()->sent()->create(['total_amount' => 11_000]);
+
+        $payment = new Payment([
+            'project_id' => $invoice->project_id,
+            'stripe_payment_intent_id' => 'pi_dummy',
+            'idempotency_key' => (string) Str::uuid(),
+            'amount' => 11_000,
+            'currency' => 'jpy',
+            'status' => Payment::STATUS_REQUIRES_PAYMENT_METHOD,
+        ]);
+        $payment->user_id = $invoice->user_id;
+        $invoice->payments()->save($payment);
+
+        $this->app->instance(StripeServiceInterface::class, (new FakeStripeService)->returnPaymentIntent(
+            PaymentIntent::constructFrom([
+                'id' => 'pi_dummy',
+                'object' => 'payment_intent',
+                'amount' => 11_000,
+                'currency' => 'jpy',
+                'status' => Payment::STATUS_REQUIRES_PAYMENT_METHOD,
+                'client_secret' => 'dummy',
+                ...$intent,
+            ]),
+        ));
+
+        $this->get(route('invoice-payments.show', $invoice->public_token))
+            ->assertOk()
+            ->assertSee($message)
+            ->assertDontSee('支払いを確定する');
+    }
+
+    public static function unusableCheckouts(): array
+    {
+        return [
+            '金額が違う' => [['amount' => 9_000], '決済情報の整合性を確認できませんでした'],
+            '処理中' => [['status' => Payment::STATUS_PROCESSING], '決済処理中'],
+            'フォームの情報がない' => [['client_secret' => null], '決済フォームを準備できませんでした'],
+        ];
     }
 }
