@@ -19,16 +19,12 @@ class Kernel extends ConsoleKernel
             ->command('tasks:send-due-notifications')
             ->name('tasks:send-due-notifications-daily')
             ->dailyAt('09:00')
-            ->timezone(
-                config('app.timezone', 'Asia/Tokyo')
-            )
+            ->timezone(config('app.timezone'))
             ->withoutOverlapping(60);
     }
 
     protected function commands(): void
     {
         $this->load(__DIR__.'/Commands');
-
-        require base_path('routes/console.php');
     }
 }
