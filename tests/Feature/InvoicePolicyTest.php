@@ -13,8 +13,7 @@ final class InvoicePolicyTest extends TestCase
 {
     use RefreshDatabase;
 
-    /** @test */
-    public function owner_can_view_invoice(): void
+    public function test_owner_can_view_invoice(): void
     {
         $user = User::factory()->create();
 
@@ -27,8 +26,7 @@ final class InvoicePolicyTest extends TestCase
         );
     }
 
-    /** @test */
-    public function another_user_cannot_view_invoice(): void
+    public function test_another_user_cannot_view_invoice(): void
     {
         $owner = User::factory()->create();
         $other = User::factory()->create();
@@ -42,8 +40,7 @@ final class InvoicePolicyTest extends TestCase
         );
     }
 
-    /** @test */
-    public function owner_can_update_and_delete_draft_invoice(): void
+    public function test_owner_can_update_and_delete_draft_invoice(): void
     {
         $user = User::factory()->create();
 
@@ -62,8 +59,7 @@ final class InvoicePolicyTest extends TestCase
         );
     }
 
-    /** @test */
-    public function owner_cannot_update_or_delete_sent_invoice(): void
+    public function test_owner_cannot_update_or_delete_sent_invoice(): void
     {
         $user = User::factory()->create();
 
@@ -81,8 +77,7 @@ final class InvoicePolicyTest extends TestCase
         );
     }
 
-    /** @test */
-    public function owner_can_pay_sent_invoice(): void
+    public function test_owner_can_pay_sent_invoice(): void
     {
         $user = User::factory()->create();
 
@@ -96,8 +91,7 @@ final class InvoicePolicyTest extends TestCase
         );
     }
 
-    /** @test */
-    public function owner_cannot_cancel_paid_invoice(): void
+    public function test_owner_cannot_cancel_paid_invoice(): void
     {
         $user = User::factory()->create();
 
@@ -111,8 +105,7 @@ final class InvoicePolicyTest extends TestCase
         );
     }
 
-    /** @test */
-    public function another_user_cannot_operate_invoice(): void
+    public function test_another_user_cannot_operate_invoice(): void
     {
         $owner = User::factory()->create();
         $other = User::factory()->create();
