@@ -174,6 +174,13 @@
                                 次回ログイン時から新しいメールアドレスを使用します。
                             </p>
 
+                            @unless ($user->hasVerifiedEmail())
+                                <p class="profile-form__help">
+                                    このアドレスは未確認のため、請求書と期限のお知らせを送れません。
+                                    <a href="{{ route('verification.notice') }}">確認する</a>
+                                </p>
+                            @endunless
+
                             @error('email', 'updateProfileInformation')
                                 <p class="profile-form__error">
                                     {{ $message }}

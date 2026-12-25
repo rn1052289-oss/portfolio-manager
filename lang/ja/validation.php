@@ -29,6 +29,9 @@ return [
         'string' => ':attributeは:min文字以上で入力してください。',
     ],
     'numeric' => ':attributeには数値を入力してください。',
+    'password' => [
+        'uncompromised' => 'このパスワードは過去に流出したものと一致しました。別のものにしてください。',
+    ],
     'prohibited' => ':attributeは入力できません。',
     'regex' => ':attributeの形式が正しくありません。',
     'required' => ':attributeを入力してください。',

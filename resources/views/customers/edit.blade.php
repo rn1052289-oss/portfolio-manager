@@ -125,6 +125,7 @@
                             <div class="customer-edit-business-card__preview">
                                 <x-customers.business-card-image
                                     :path="$customer->business_card_front_path"
+                                    :url="route('customers.business-card', [$customer, 'front'])"
                                     side="名刺表面"
                                     :alt="$customer->name . 'の名刺表面'"
                                 />
@@ -174,6 +175,7 @@
                             <div class="customer-edit-business-card__preview">
                                 <x-customers.business-card-image
                                     :path="$customer->business_card_back_path"
+                                    :url="route('customers.business-card', [$customer, 'back'])"
                                     side="名刺裏面"
                                     :alt="$customer->name . 'の名刺裏面'"
                                 />

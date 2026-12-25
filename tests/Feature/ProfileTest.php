@@ -233,4 +233,29 @@ class ProfileTest extends TestCase
             )
         );
     }
+
+    public function test_changing_password_signs_out_other_devices_only(): void
+    {
+        $user = User::factory()->create();
+        $credentials = ['email' => $user->email, 'password' => 'password'];
+
+        $this->post(route('login.store'), $credentials);
+        $this->get(route('dashboard'))->assertOk();
+        $otherDevice = session()->all();
+
+        $this->put(route('user-password.update'), [
+            'current_password' => 'password',
+            'password' => 'NewPassword123!',
+            'password_confirmation' => 'NewPassword123!',
+        ])->assertSessionHasNoErrors();
+
+        $this->app['auth']->forgetGuards();
+        $this->get(route('dashboard'))->assertOk();
+
+        $this->app['auth']->forgetGuards();
+        session()->flush();
+        $this->withSession($otherDevice)
+            ->get(route('dashboard'))
+            ->assertRedirect(route('login'));
+    }
 }

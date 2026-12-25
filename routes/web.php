@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\CustomerBusinessCardController;
 use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\CustomerCsvExportController;
 use App\Http\Controllers\DashboardController;
@@ -116,6 +117,7 @@ Route::middleware('auth')->group(function () {
         });
 
     Route::controller(InvoiceMailController::class)
+        ->middleware('verified')
         ->prefix('invoices/{invoice}/mail')
         ->name('invoices.mail.')
         ->group(function (): void {
@@ -123,6 +125,7 @@ Route::middleware('auth')->group(function () {
                 ->name('create');
 
             Route::post('/', 'store')
+                ->middleware('throttle:invoice-mail')
                 ->name('store');
         });
 
@@ -159,6 +162,11 @@ Route::middleware('auth')->group(function () {
         '/customers/export',
         CustomerCsvExportController::class
     )->name('customers.export');
+
+    Route::get(
+        '/customers/{customer}/business-card/{side}',
+        CustomerBusinessCardController::class
+    )->whereIn('side', ['front', 'back'])->name('customers.business-card');
 
     Route::resource('customers', CustomerController::class)
         ->only([

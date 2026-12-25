@@ -521,6 +521,32 @@
         </a>
     </div>
 </nav>
+
+            <div class="admin-sidebar__user">
+                <div class="admin-sidebar__user-avatar" aria-hidden="true">
+                    {{ mb_substr(auth()->user()?->name ?? 'U', 0, 1) }}
+                </div>
+
+                <div class="admin-sidebar__user-body">
+                    <p class="admin-sidebar__user-name">
+                        {{ auth()->user()?->name ?? 'ユーザー' }}
+                    </p>
+
+                    <form
+                        action="{{ route('logout') }}"
+                        method="POST"
+                    >
+                        @csrf
+
+                        <button
+                            type="submit"
+                            class="admin-sidebar__logout"
+                        >
+                            ログアウト
+                        </button>
+                    </form>
+                </div>
+            </div>
         </aside>
 
         <div class="admin-layout__body">
@@ -538,40 +564,11 @@
                     </p>
                 </div>
 
-                <div class="admin-header__actions">
-                    @hasSection('page-actions')
-                        <div class="admin-header__page-actions">
-                            @yield('page-actions')
-                        </div>
-                    @endif
-
-                    <div class="admin-user">
-                        <div class="admin-user__avatar">
-                            {{ mb_substr(auth()->user()?->name ?? 'U', 0, 1) }}
-                        </div>
-
-                        <div class="admin-user__body">
-                            <p class="admin-user__name">
-                                {{ auth()->user()?->name ?? 'ユーザー' }}
-                            </p>
-                        </div>
+                @hasSection('page-actions')
+                    <div class="admin-header__page-actions">
+                        @yield('page-actions')
                     </div>
-
-                    <form
-                        action="{{ route('logout') }}"
-                        method="POST"
-                        class="admin-logout"
-                    >
-                        @csrf
-
-                        <button
-                            type="submit"
-                            class="admin-logout__button"
-                        >
-                            ログアウト
-                        </button>
-                    </form>
-                </div>
+                @endif
             </header>
 
             <main class="admin-main">
