@@ -1,7 +1,6 @@
 @extends('layouts.app')
 
 @section('title', '請求書メール送信 | ClientWork Manager')
-@section('page-label', 'Send Invoice')
 @section('page-title', '請求書メール送信')
 @section('page-description', '送信先、件名、本文を確認して請求書PDFを送信します。')
 
@@ -82,10 +81,6 @@
 
         <header class="invoice-send-hero">
             <div class="invoice-send-hero__content">
-                <p class="invoice-send-hero__eyebrow">
-                    Send Invoice
-                </p>
-
                 <h2 id="invoice-send-title" class="invoice-send-hero__title">
                     請求書をメールで送信
                 </h2>
@@ -116,10 +111,6 @@
                     <section class="invoice-send-card">
                         <header class="invoice-send-card__header">
                             <div>
-                                <p class="invoice-send-card__eyebrow">
-                                    Recipient
-                                </p>
-
                                 <h3 class="invoice-send-card__title">
                                     送信先
                                 </h3>
@@ -168,10 +159,6 @@
                     <section class="invoice-send-card">
                         <header class="invoice-send-card__header">
                             <div>
-                                <p class="invoice-send-card__eyebrow">
-                                    Message
-                                </p>
-
                                 <h3 class="invoice-send-card__title">
                                     メール内容
                                 </h3>
@@ -263,10 +250,6 @@
                 <section class="invoice-send-summary" aria-labelledby="invoice-send-summary-title">
                     <header class="invoice-send-summary__header">
                         <div>
-                            <p class="invoice-send-summary__eyebrow">
-                                Invoice Summary
-                            </p>
-
                             <h3 id="invoice-send-summary-title" class="invoice-send-summary__title">
                                 送信する請求書
                             </h3>

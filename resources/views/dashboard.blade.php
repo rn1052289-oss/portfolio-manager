@@ -2,8 +2,6 @@
 
 @section('title', 'ダッシュボード | ClientWork Manager')
 
-@section('page-label', 'Dashboard')
-
 @section('page-title', 'ダッシュボード')
 
 @section('page-description', '案件の進行状況・売上見込み・未完了タスクをまとめて確認できます。')
@@ -19,7 +17,6 @@
 
 @section('content')
     <div class="dashboard">
-
         {{-- ========================================
             サマリーカード
         ========================================= --}}
@@ -153,17 +150,12 @@
             メインコンテンツ
         ========================================= --}}
         <div class="dashboard-grid">
-
             {{-- ========================================
                 案件の進行状況
             ========================================= --}}
             <section class="c-card c-card--padding dashboard-panel">
                 <div class="dashboard-panel__head">
                     <div>
-                        <p class="dashboard-panel__label">
-                            Project Progress
-                        </p>
-
                         <h2 class="dashboard-panel__title">
                             案件の進行状況
                         </h2>
@@ -313,10 +305,6 @@
             <section class="c-card c-card--padding dashboard-panel dashboard-panel--today">
                 <div class="dashboard-panel__head">
                     <div>
-                        <p class="dashboard-panel__label">
-                            Today Tasks
-                        </p>
-
                         <h2 class="dashboard-panel__title">
                             今日やること
                         </h2>

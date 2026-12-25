@@ -1,7 +1,6 @@
 @extends('layouts.app')
 
 @section('title', '請求書一覧 | ClientWork Manager')
-@section('page-label', 'Invoice Management')
 @section('page-title', '請求書管理')
 @section('page-description', '案件ごとの請求金額、発行日、支払期限、入金状況を確認できます。')
 
@@ -15,10 +14,6 @@
 
         <div class="invoice-index__summary">
             <div class="invoice-index__summary-body">
-                <p class="invoice-index__eyebrow">
-                    Invoice List
-                </p>
-
                 <h2 class="invoice-index__heading">
                     請求書一覧
                 </h2>

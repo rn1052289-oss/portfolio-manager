@@ -1,7 +1,6 @@
 @extends('layouts.app')
 
 @section('title', '顧客一覧 | ClientWork Manager')
-@section('page-label', 'Customer Management')
 @section('page-title', '顧客管理')
 @section('page-description', '顧客の基本情報や連絡先を一覧で確認できます。')
 
@@ -29,10 +28,6 @@
 
         <div class="customer-index__summary">
             <div class="customer-index__summary-body">
-                <p class="customer-index__eyebrow">
-                    Customer List
-                </p>
-
                 <h2 class="customer-index__heading">
                     顧客一覧
                 </h2>

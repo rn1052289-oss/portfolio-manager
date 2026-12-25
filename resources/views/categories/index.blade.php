@@ -12,10 +12,6 @@
 
         <div class="category-page__header">
             <div>
-                <p class="category-page__label">
-                    Category
-                </p>
-
                 <h1 class="category-page__title">
                     カテゴリ管理
                 </h1>
@@ -212,10 +208,6 @@
                                         <span class="category-card__color" style="background-color: {{ $category->color }}"></span>
 
                                         <div class="category-card__name-wrap">
-                                            <p class="category-card__eyebrow">
-                                                Category
-                                            </p>
-
                                             @if ($hasProjects)
                                                 <a href="{{ $filteredProjectsUrl }}" class="category-card__name-link"
                                                     aria-label="{{ $category->name }}カテゴリの案件一覧を表示">

@@ -38,10 +38,6 @@
         ? '請求書編集 | ClientWork Manager'
         : '請求書作成 | ClientWork Manager';
 
-    $pageLabel = $isEdit
-        ? 'Edit Invoice'
-        : 'Create Invoice';
-
     $pageTitle = $isEdit
         ? '請求書編集'
         : '請求書作成';
@@ -52,7 +48,6 @@
 @endphp
 
 @section('title', $documentTitle)
-@section('page-label', $pageLabel)
 @section('page-title', $pageTitle)
 @section('page-description', $pageDescription)
 
@@ -72,10 +67,6 @@
     <section class="invoice-form-page">
         <div class="invoice-form-page__header">
             <div>
-                <p class="invoice-form-page__eyebrow">
-                    {{ $isEdit ? 'Edit Invoice' : 'New Invoice' }}
-                </p>
-
                 <h2 class="invoice-form-page__title">
                     {{ $isEdit
         ? '請求書を編集'
@@ -355,10 +346,6 @@
                         <div class="invoice-form__amount-input-panel">
                             <div class="invoice-form__amount-input-header">
                                 <div>
-                                    <p class="invoice-form__amount-input-eyebrow">
-                                        Amount Input
-                                    </p>
-
                                     <h4 class="invoice-form__amount-input-title">
                                         税抜金額を入力
                                     </h4>
@@ -423,10 +410,6 @@
                         <aside class="invoice-form__calculation" aria-labelledby="invoice-calculation-title">
                             <div class="invoice-form__calculation-header">
                                 <div>
-                                    <p class="invoice-form__calculation-eyebrow">
-                                        Payment Summary
-                                    </p>
-
                                     <h4 id="invoice-calculation-title" class="invoice-form__calculation-title">
                                         お支払い金額
                                     </h4>

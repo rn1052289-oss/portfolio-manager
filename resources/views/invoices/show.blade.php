@@ -1,7 +1,6 @@
 @extends('layouts.app')
 
 @section('title', '請求書詳細 | ClientWork Manager')
-@section('page-label', '請求書')
 @section('page-title', '請求書詳細')
 @section('page-description', '請求内容、請求先、発行日、支払期限、入金状況を確認できます。')
 

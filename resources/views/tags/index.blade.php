@@ -187,10 +187,6 @@
                                 <article class="tag-card {{ $editingTag?->id === $tag->id ? 'is-editing' : '' }}">
                                     <div class="tag-card__header">
                                         <div class="tag-card__name-wrap">
-                                            <p class="tag-card__eyebrow">
-                                                Tag
-                                            </p>
-
                                             @if ($hasProjects)
                                                 <a href="{{ $filteredProjectsUrl }}" class="tag-card__name-link"
                                                     aria-label="{{ $tag->name }}タグが付いた案件一覧を表示">

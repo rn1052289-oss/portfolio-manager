@@ -14,7 +14,6 @@
 
         <div class="page-section__header page-section__header--compact">
             <div>
-                <p class="section-label">Project Form</p>
                 <h1 class="section-title">案件作成</h1>
                 <p class="section-description">
                     案件の基本情報、進行状況、優先度、予算、スケジュール、カテゴリ・タグを登録します。
@@ -46,7 +45,6 @@
 
             <aside class="project-editor-guide">
                 <div class="guide-panel">
-                    <p class="guide-panel__label">Form Guide</p>
                     <h2>なぜフィールドを分けるのか</h2>
                     <p>
                         関連する情報をグループ化することで、入力のしやすさ・見やすさ・管理のしやすさが上がります。

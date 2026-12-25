@@ -10,7 +10,6 @@
                 <span class="auth-logo__text">ClientWork Manager</span>
             </div>
 
-            <p class="auth-card__label">Create account</p>
             <h1 class="auth-card__title">新規登録</h1>
             <p class="auth-card__lead">
                 案件・顧客・タスクを一元管理するためのアカウントを作成します。

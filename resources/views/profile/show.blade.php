@@ -2,8 +2,6 @@
 
 @section('title', 'プロフィール | ClientWork Manager')
 
-@section('page-label', 'Profile')
-
 @section('page-title', 'プロフィール')
 
 @section('page-description', '登録情報の確認・変更と、案件・タスクの実績確認ができます。')
@@ -45,10 +43,6 @@
             </div>
 
             <div class="profile-hero__body">
-                <p class="profile-hero__eyebrow">
-                    Account Profile
-                </p>
-
                 <h2 class="profile-hero__name">
                     {{ $user->name }}
                 </h2>
@@ -207,10 +201,6 @@
                 <section class="profile-panel">
                     <div class="profile-panel__head">
                         <div>
-                            <p class="profile-panel__eyebrow">
-                                Account Information
-                            </p>
-
                             <h2 class="profile-panel__title">
                                 基本情報を編集
                             </h2>
@@ -316,10 +306,6 @@
                 <section class="profile-panel profile-panel--password">
                     <div class="profile-panel__head">
                         <div>
-                            <p class="profile-panel__eyebrow">
-                                Security
-                            </p>
-
                             <h2 class="profile-panel__title">
                                 パスワード設定
                             </h2>
@@ -473,10 +459,6 @@
             <section class="profile-panel profile-panel--recent">
                 <div class="profile-panel__head">
                     <div>
-                        <p class="profile-panel__eyebrow">
-                            Recent Projects
-                        </p>
-
                         <h2 class="profile-panel__title">
                             最近の案件
                         </h2>
@@ -585,10 +567,6 @@
         <section class="profile-panel profile-panel--business">
             <div class="profile-panel__head">
                 <div>
-                    <p class="profile-panel__eyebrow">
-                        Billing Settings
-                    </p>
-
                     <h2 class="profile-panel__title">
                         請求書・事業者設定
                     </h2>
@@ -686,10 +664,6 @@
                             aria-labelledby="business-basic-information-title"
                         >
                             <div class="profile-business-section__head">
-                                <p class="profile-business-section__eyebrow">
-                                    Issuer Information
-                                </p>
-
                                 <h3
                                     id="business-basic-information-title"
                                     class="profile-business-section__title"
@@ -915,10 +889,6 @@
                             aria-labelledby="business-bank-information-title"
                         >
                             <div class="profile-business-section__head">
-                                <p class="profile-business-section__eyebrow">
-                                    Bank Account
-                                </p>
-
                                 <h3
                                     id="business-bank-information-title"
                                     class="profile-business-section__title"

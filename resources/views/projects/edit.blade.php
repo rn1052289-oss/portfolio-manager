@@ -16,7 +16,6 @@
 
         <div class="page-section__header page-section__header--compact">
             <div>
-                <p class="section-label">Project Edit</p>
                 <h1 class="section-title">案件編集</h1>
                 <p class="section-description">
                     案件の基本情報、進行状況、優先度、予算、スケジュール、カテゴリ・タグを更新します。
@@ -49,7 +48,6 @@
 
             <aside class="project-editor-guide">
                 <div class="guide-panel">
-                    <p class="guide-panel__label">Edit Guide</p>
                     <h2>編集時の注意</h2>
                     <p>
                         ステータス・金額・納期・タグは、案件管理で特に重要です。変更後は詳細画面で内容を確認しましょう。

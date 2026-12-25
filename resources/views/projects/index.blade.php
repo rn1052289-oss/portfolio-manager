@@ -12,10 +12,6 @@
 
         <div class="page-section__header">
             <div class="project-page-heading">
-                <p class="section-label">
-                    Projects
-                </p>
-
                 <h1 class="section-title">
                     案件一覧
                 </h1>
