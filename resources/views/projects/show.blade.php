@@ -447,7 +447,11 @@
                             <dt>クライアント</dt>
 
                             <dd>
-                                {{ $project->client_name }}
+                                @if ($project->customer)
+                                    <a href="{{ route('customers.show', $project->customer) }}">{{ $project->customer->name }}</a>
+                                @else
+                                    {{ $project->client_name }}
+                                @endif
                             </dd>
                         </div>
                     </dl>

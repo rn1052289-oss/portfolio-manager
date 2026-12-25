@@ -6,6 +6,7 @@ use App\Http\Requests\StoreProjectRequest;
 use App\Http\Requests\UpdateProjectRequest;
 use App\Models\Project;
 use App\Models\Task;
+use App\Models\User;
 use App\Services\ProjectImageService;
 use App\Services\ProjectSearchService;
 use Illuminate\Http\Request;
@@ -74,29 +75,24 @@ class ProjectController extends Controller
         ));
     }
 
-    public function create()
+    public function create(Request $request)
     {
-        $categories = auth()->user()
-            ->categories()
-            ->orderBy('name')
-            ->get();
+        $this->authorize('create', Project::class);
 
-        $tags = auth()->user()
-            ->tags()
-            ->orderBy('name')
-            ->get();
-
-        return view('projects.create', compact(
-            'categories',
-            'tags',
-        ));
+        return view('projects.create', [
+            'project' => new Project([
+                'status' => 'in_progress',
+                'priority' => Project::PRIORITY_MEDIUM,
+            ]),
+            ...$this->formOptions($request->user()),
+        ]);
     }
 
     public function store(
         StoreProjectRequest $request,
         ProjectImageService $projectImageService
     ) {
-        $validated = $request->validated();
+        $validated = $this->withClientName($request->user(), $request->validated());
 
         $tagIds = $validated['tag_ids'] ?? [];
 
@@ -156,6 +152,7 @@ class ProjectController extends Controller
 
         $project->load([
             'category',
+            'customer:id,name',
             'tags' => fn ($query) => $query->orderBy('name'),
         ]);
 
@@ -205,27 +202,16 @@ class ProjectController extends Controller
         ));
     }
 
-    public function edit(Project $project)
+    public function edit(Request $request, Project $project)
     {
         $this->authorize('update', $project);
 
-        $categories = auth()->user()
-            ->categories()
-            ->orderBy('name')
-            ->get();
-
-        $tags = auth()->user()
-            ->tags()
-            ->orderBy('name')
-            ->get();
-
         $project->load('tags');
 
-        return view('projects.edit', compact(
-            'project',
-            'categories',
-            'tags',
-        ));
+        return view('projects.edit', [
+            'project' => $project,
+            ...$this->formOptions($request->user()),
+        ]);
     }
 
     public function update(
@@ -235,7 +221,7 @@ class ProjectController extends Controller
     ) {
         $this->authorize('update', $project);
 
-        $validated = $request->validated();
+        $validated = $this->withClientName($request->user(), $request->validated());
 
         $tagIds = $validated['tag_ids'] ?? [];
 
@@ -354,5 +340,34 @@ class ProjectController extends Controller
         return redirect()
             ->route('projects.index')
             ->with('success', '案件を削除しました。');
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    private function formOptions(User $user): array
+    {
+        return [
+            'customers' => $user->customers()->orderBy('name')->get(['id', 'name']),
+            'categories' => $user->categories()->orderBy('name')->get(),
+            'tags' => $user->tags()->orderBy('name')->get(),
+        ];
+    }
+
+    /**
+     * 顧客を選んだ案件では、表示や検索に使うクライアント名を顧客名にそろえる。
+     *
+     * @param  array<string, mixed>  $validated
+     * @return array<string, mixed>
+     */
+    private function withClientName(User $user, array $validated): array
+    {
+        if (! empty($validated['customer_id'])) {
+            $validated['client_name'] = $user->customers()
+                ->findOrFail($validated['customer_id'])
+                ->name;
+        }
+
+        return $validated;
     }
 }

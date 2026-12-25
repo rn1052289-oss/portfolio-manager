@@ -7,6 +7,16 @@ use App\Models\User;
 
 class ProjectPolicy
 {
+    public function viewAny(User $user): bool
+    {
+        return true;
+    }
+
+    public function create(User $user): bool
+    {
+        return true;
+    }
+
     /**
      * 案件詳細を閲覧できるか判定します。
      */
