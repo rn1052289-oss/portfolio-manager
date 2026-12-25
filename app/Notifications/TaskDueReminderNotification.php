@@ -106,13 +106,9 @@ class TaskDueReminderNotification extends Notification
                     'due_date' => $task->due_date?->format('Y年m月d日')
                         ?? '未設定',
                     'priority' => $task->priority,
-                    'priority_label' => $this->priorityLabel(
-                        $task->priority
-                    ),
+                    'priority_label' => Task::PRIORITY_LABELS[$task->priority] ?? '未設定',
                     'status' => $task->status,
-                    'status_label' => $this->statusLabel(
-                        $task->status
-                    ),
+                    'status_label' => Task::STATUS_LABELS[$task->status] ?? '不明',
                     'edit_url' => route(
                         'projects.tasks.edit',
                         [$project, $task]
@@ -137,32 +133,6 @@ class TaskDueReminderNotification extends Notification
             TaskDueNotificationHistory::TYPE_DUE_TODAY => '期限当日',
             TaskDueNotificationHistory::TYPE_OVERDUE => '期限超過',
             default => '期限確認',
-        };
-    }
-
-    /**
-     * 優先度を日本語へ変換します。
-     */
-    private function priorityLabel(string $priority): string
-    {
-        return match ($priority) {
-            Task::PRIORITY_HIGH => '高',
-            Task::PRIORITY_MEDIUM => '中',
-            Task::PRIORITY_LOW => '低',
-            default => '未設定',
-        };
-    }
-
-    /**
-     * ステータスを日本語へ変換します。
-     */
-    private function statusLabel(string $status): string
-    {
-        return match ($status) {
-            Task::STATUS_NOT_STARTED => '未着手',
-            Task::STATUS_IN_PROGRESS => '進行中',
-            Task::STATUS_COMPLETED => '完了',
-            default => '不明',
         };
     }
 }

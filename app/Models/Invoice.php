@@ -32,6 +32,14 @@ final class Invoice extends Model
 
     public const STATUS_CANCELED = 'canceled';
 
+    public const STATUS_LABELS = [
+        self::STATUS_DRAFT => '下書き',
+        self::STATUS_SENT => '送信済み',
+        self::STATUS_PAID => '入金済み',
+        self::STATUS_OVERDUE => '期限超過',
+        self::STATUS_CANCELED => 'キャンセル',
+    ];
+
     /**
      * 現在の標準税率です。
      */
