@@ -30,7 +30,7 @@ final class PasswordResetTest extends TestCase
         $user = User::factory()->create();
 
         $this->post(route('password.email'), ['email' => $user->email])
-            ->assertSessionHas('status', 'パスワード再設定用のメールを送信しました。');
+            ->assertSessionHas('status', '入力したメールアドレスが登録されている場合は、再設定用のメールを送りました。');
 
         $url = null;
 
@@ -66,6 +66,55 @@ final class PasswordResetTest extends TestCase
         ])->assertSessionHasErrors('email');
 
         $this->assertSame($before, $user->refresh()->password);
+    }
+
+    public function test_reset_request_does_not_reveal_whether_the_account_exists(): void
+    {
+        Notification::fake();
+        $user = User::factory()->create();
+
+        $responses = collect([
+            $user->email,
+            // 同じアドレスへ続けて送れない場合も、登録済みだと分かる手がかりになる。
+            $user->email,
+            'nobody@example.com',
+        ])->map(fn (string $email) => $this
+            ->from(route('password.request'))
+            ->post(route('password.email'), ['email' => $email])
+            ->assertRedirect(route('password.request'))
+            ->assertSessionHasNoErrors()
+            ->getSession()
+            ->get('status'));
+
+        $this->assertCount(1, $responses->unique());
+        Notification::assertSentToTimes($user, ResetPassword::class, 1);
+    }
+
+    public function test_reset_form_does_not_reveal_whether_the_account_exists(): void
+    {
+        $messages = collect([User::factory()->create()->email, 'nobody@example.com'])
+            ->map(fn (string $email) => $this->post(route('password.update'), [
+                'token' => 'invalid',
+                'email' => $email,
+                'password' => 'new-password-123',
+                'password_confirmation' => 'new-password-123',
+            ])->getSession()->get('errors')->first('email'));
+
+        $this->assertCount(1, $messages->unique());
+    }
+
+    public function test_repeated_reset_requests_are_limited(): void
+    {
+        foreach (range(1, 5) as $attempt) {
+            $this->post(route('password.email'), ['email' => "nobody{$attempt}@example.com"])
+                ->assertSessionHasNoErrors();
+        }
+
+        $this->post(route('password.email'), ['email' => 'nobody6@example.com'])
+            ->assertSessionHasErrors('email');
+
+        // 画面を開くだけなら制限しない。
+        $this->get(route('password.request'))->assertOk();
     }
 
     public function test_confirm_password_page_is_available(): void

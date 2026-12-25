@@ -6,18 +6,26 @@ use App\Actions\Fortify\CreateNewUser;
 use App\Actions\Fortify\ResetUserPassword;
 use App\Actions\Fortify\UpdateUserPassword;
 use App\Actions\Fortify\UpdateUserProfileInformation;
+use App\Http\Responses\PasswordResetLinkResponse;
 use App\Models\User;
 use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Str;
+use Laravel\Fortify\Contracts\FailedPasswordResetLinkRequestResponse;
 use Laravel\Fortify\Fortify;
 
 class FortifyServiceProvider extends ServiceProvider
 {
+    public function register(): void
+    {
+        $this->app->bind(FailedPasswordResetLinkRequestResponse::class, PasswordResetLinkResponse::class);
+    }
+
     public function boot(): void
     {
         Fortify::loginView(fn () => view('auth.login'));
@@ -43,7 +51,30 @@ class FortifyServiceProvider extends ServiceProvider
         RateLimiter::for('login', function (Request $request) {
             $throttleKey = Str::transliterate(Str::lower($request->input(Fortify::username())).'|'.$request->ip());
 
-            return Limit::perMinute(5)->by($throttleKey);
+            return Limit::perMinute(5)->by($throttleKey)->response($this->tooManyAttempts(...));
         });
+
+        // 登録と再設定はログイン前に使えるため、同じ接続元からの繰り返しを止める。
+        RateLimiter::for('auth-forms', fn (Request $request): Limit => match (true) {
+            $request->routeIs('register.store') => Limit::perHour(10)
+                ->by('register|'.$request->ip())
+                ->response($this->tooManyAttempts(...)),
+            $request->routeIs('password.email', 'password.update') => Limit::perMinute(5)
+                ->by('password-reset|'.$request->ip())
+                ->response($this->tooManyAttempts(...)),
+            default => Limit::none(),
+        });
+    }
+
+    /**
+     * @param  array<string, int|string>  $headers
+     */
+    private function tooManyAttempts(Request $request, array $headers): RedirectResponse
+    {
+        return back()
+            ->withInput($request->only('name', 'email'))
+            ->withErrors(['email' => trans('auth.throttle', [
+                'minutes' => (int) ceil($headers['Retry-After'] / 60),
+            ])]);
     }
 }
