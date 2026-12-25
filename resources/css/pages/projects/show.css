@@ -21,9 +21,6 @@
     --project-show-success: #15803d;
     --project-show-danger: #dc2626;
 
-    --project-show-shadow:
-        0 18px 40px rgba(15, 23, 42, 0.06);
-
     width: 100%;
     min-width: 0;
 }
@@ -49,11 +46,10 @@
 .project-panel,
 .project-side-card {
     border: 1px solid var(--project-show-border);
-    border-radius: 22px;
+    border-radius: 12px;
 
     background: var(--project-show-surface);
 
-    box-shadow: var(--project-show-shadow);
 }
 
 /* ==============================
@@ -183,24 +179,6 @@
     line-height: 1.5;
 }
 
-.project-panel__badge {
-    display: inline-flex;
-    align-items: center;
-
-    min-height: 26px;
-    padding: 4px 10px;
-
-    border-radius: 999px;
-
-    background: var(--project-show-primary-soft);
-    color: var(--project-show-primary);
-
-    font-size: 12px;
-    font-weight: 900;
-
-    white-space: nowrap;
-}
-
 .project-description {
     margin: 0;
 
@@ -238,7 +216,7 @@
     padding: 14px 16px;
 
     border: 1px solid var(--project-show-border);
-    border-radius: 16px;
+    border-radius: 12px;
 
     background: var(--project-show-surface-muted);
 }
@@ -401,7 +379,7 @@
     overflow-x: auto;
 
     border: 1px solid var(--project-show-border);
-    border-radius: 16px;
+    border-radius: 12px;
 
     background: var(--project-show-surface);
 
@@ -689,7 +667,7 @@
     padding: 28px 20px;
 
     border: 1px dashed #cbd5e1;
-    border-radius: 16px;
+    border-radius: 12px;
 
     background: var(--project-show-surface-muted);
 
@@ -794,7 +772,7 @@
     margin-top: 12px;
 
     border: 1px solid var(--project-show-border);
-    border-radius: 16px;
+    border-radius: 12px;
 
     background: var(--project-show-surface-muted);
 }
@@ -997,7 +975,7 @@
     .project-hero-card,
     .project-panel,
     .project-side-card {
-        border-radius: 18px;
+        border-radius: 12px;
     }
 
     .project-hero-card {
@@ -1131,7 +1109,7 @@
         padding: 14px;
 
         border: 1px solid var(--project-show-border);
-        border-radius: 16px;
+        border-radius: 12px;
 
         background: var(--project-show-surface);
 

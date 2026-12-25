@@ -2,8 +2,6 @@
 
 @section('title', 'タスク登録 | ClientWork Manager')
 
-@section('page-label', 'Create Task')
-
 @section('page-title', 'タスク登録')
 
 @section('page-description', '案件に紐づく新しいタスクを登録します。')
@@ -39,10 +37,6 @@
         <section class="task-create-card">
             <div class="task-create-card__header">
                 <div>
-                    <p class="section-label">
-                        New Task
-                    </p>
-
                     <h2 class="section-title">
                         新しいタスクを登録
                     </h2>

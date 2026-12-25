@@ -60,7 +60,7 @@ final class InvoiceCreateTest extends TestCase
                 'projects',
                 'customers',
             ])
-            ->assertSeeText('新しい請求書を作成')
+            ->assertSeeText('請求書作成')
             ->assertSeeText($project->title)
             ->assertSeeText($customer->name);
     }

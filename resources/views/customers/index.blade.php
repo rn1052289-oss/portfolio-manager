@@ -1,8 +1,7 @@
 @extends('layouts.app')
 
 @section('title', '顧客一覧 | ClientWork Manager')
-@section('page-label', 'Customer Management')
-@section('page-title', '顧客管理')
+@section('page-title', '顧客一覧')
 @section('page-description', '顧客の基本情報や連絡先を一覧で確認できます。')
 
 @section('page-actions')
@@ -27,35 +26,9 @@
             </div>
         @endif
 
-        <div class="customer-index__summary">
-            <div class="customer-index__summary-body">
-                <p class="customer-index__eyebrow">
-                    Customer List
-                </p>
-
-                <h2 class="customer-index__heading">
-                    顧客一覧
-                </h2>
-
-                <p class="customer-index__description">
-                    登録されている顧客の会社名、担当者、連絡先を確認できます。
-                </p>
-            </div>
-
-            <div class="customer-index__count">
-                <span class="customer-index__count-label">
-                    登録件数
-                </span>
-
-                <strong class="customer-index__count-value">
-                    {{ number_format($customers->total()) }}
-                </strong>
-
-                <span class="customer-index__count-unit">
-                    件
-                </span>
-            </div>
-        </div>
+        @if ($customers->isNotEmpty())
+            <p class="list-count">全{{ number_format($customers->total()) }}件</p>
+        @endif
 
         @if ($customers->isEmpty())
             <div class="customer-empty">
@@ -146,7 +119,7 @@
                                                 </p>
 
                                                 <p class="customer-table__id">
-                                                    Customer #{{ $customer->id }}
+                                                    {{ sprintf('CUS-%04d', $customer->id) }}
                                                 </p>
                                             </div>
                                         </div>
@@ -242,7 +215,7 @@
                                 </h3>
 
                                 <p class="customer-card__id">
-                                    Customer #{{ $customer->id }}
+                                    {{ sprintf('CUS-%04d', $customer->id) }}
                                 </p>
                             </div>
                         </header>

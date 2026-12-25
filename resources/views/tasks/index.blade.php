@@ -2,8 +2,6 @@
 
 @section('title', 'タスク管理 | ClientWork Manager')
 
-@section('page-label', 'Task Management')
-
 @section('page-title', 'タスク管理')
 
 @section('page-description', '案件に紐づくタスクの進捗・優先度・期限を管理します。')
@@ -65,10 +63,6 @@
                 <section class="task-list-card">
                     <div class="task-list-card__header">
                         <div>
-                            <p class="section-label">
-                                Task List
-                            </p>
-
                             <h2 class="section-title">
                                 タスク一覧
                             </h2>
@@ -213,9 +207,6 @@
 
             {{-- 進捗率 --}}
             <aside class="task-progress-card">
-                <p class="section-label">
-                    Progress
-                </p>
 
                 <h2 class="task-progress-card__title">
                     タスク進捗率

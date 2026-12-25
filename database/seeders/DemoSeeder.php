@@ -341,6 +341,7 @@ class DemoSeeder extends Seeder
             ->completed()
             ->create([
                 'title' => 'トップページデザイン',
+                'memo' => null,
                 'priority' => Task::PRIORITY_HIGH,
                 'due_date' => today()->subDays(3),
                 'sort_order' => 2,
@@ -353,6 +354,7 @@ class DemoSeeder extends Seeder
             ->dueOn(today())
             ->create([
                 'title' => '下層ページ実装',
+                'memo' => null,
                 'sort_order' => 3,
             ]);
 
@@ -363,6 +365,7 @@ class DemoSeeder extends Seeder
             ->dueOn(today()->addDays(5))
             ->create([
                 'title' => 'スマートフォン表示確認',
+                'memo' => null,
                 'sort_order' => 4,
             ]);
 
@@ -377,6 +380,7 @@ class DemoSeeder extends Seeder
             ->completed()
             ->create([
                 'title' => 'ワイヤーフレーム作成',
+                'memo' => null,
                 'priority' => Task::PRIORITY_HIGH,
                 'due_date' => today()->subDays(4),
                 'sort_order' => 1,
@@ -389,6 +393,7 @@ class DemoSeeder extends Seeder
             ->dueOn(today())
             ->create([
                 'title' => 'ファーストビュー実装',
+                'memo' => null,
                 'sort_order' => 2,
             ]);
 
@@ -399,6 +404,7 @@ class DemoSeeder extends Seeder
             ->dueOn(today()->addDays(3))
             ->create([
                 'title' => 'お問い合わせ導線調整',
+                'memo' => null,
                 'sort_order' => 3,
             ]);
 
@@ -409,6 +415,7 @@ class DemoSeeder extends Seeder
             ->dueOn(today()->addDays(6))
             ->create([
                 'title' => '最終表示確認',
+                'memo' => null,
                 'sort_order' => 4,
             ]);
 
@@ -418,13 +425,18 @@ class DemoSeeder extends Seeder
         |--------------------------------------------------------------------------
         */
 
-        Task::factory()
-            ->forProject($wordpressProject)
-            ->completed()
-            ->count(3)
-            ->create([
-                'priority' => Task::PRIORITY_MEDIUM,
-            ]);
+        foreach (['要件整理', 'テーマ設計', '固定ページ作成'] as $index => $title) {
+            Task::factory()
+                ->forProject($wordpressProject)
+                ->completed()
+                ->create([
+                    'title' => $title,
+                    'priority' => Task::PRIORITY_MEDIUM,
+                    'due_date' => today()->subDays(6 - $index),
+                    'memo' => null,
+                    'sort_order' => $index + 1,
+                ]);
+        }
 
         Task::factory()
             ->forProject($wordpressProject)
@@ -433,6 +445,7 @@ class DemoSeeder extends Seeder
             ->dueOn(today())
             ->create([
                 'title' => '投稿ページ調整',
+                'memo' => null,
                 'sort_order' => 4,
             ]);
 
@@ -443,6 +456,7 @@ class DemoSeeder extends Seeder
             ->dueOn(today()->addDays(4))
             ->create([
                 'title' => '公開前チェック',
+                'memo' => null,
                 'sort_order' => 5,
             ]);
 

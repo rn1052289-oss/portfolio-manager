@@ -1,7 +1,6 @@
 @extends('layouts.app')
 
 @section('title', '顧客登録 | ClientWork Manager')
-@section('page-label', 'Customer Management')
 @section('page-title', '顧客登録')
 @section('page-description', '顧客の基本情報や連絡先を登録します。')
 
@@ -27,10 +26,6 @@
 
             <div class="customer-form__intro">
                 <div>
-                    <p class="customer-form__eyebrow">
-                        Customer Profile
-                    </p>
-
                     <h2 class="customer-form__heading">
                         顧客情報を登録
                     </h2>

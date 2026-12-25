@@ -1,7 +1,6 @@
 @extends('layouts.app')
 
 @section('title', '請求書詳細 | ClientWork Manager')
-@section('page-label', '請求書')
 @section('page-title', '請求書詳細')
 @section('page-description', '請求内容、請求先、発行日、支払期限、入金状況を確認できます。')
 
@@ -32,13 +31,7 @@
 
 @section('content')
     @php
-        $statusLabels = [
-            \App\Models\Invoice::STATUS_DRAFT => '下書き',
-            \App\Models\Invoice::STATUS_SENT => '送信済み',
-            \App\Models\Invoice::STATUS_PAID => '入金済み',
-            \App\Models\Invoice::STATUS_OVERDUE => '期限超過',
-            \App\Models\Invoice::STATUS_CANCELED => 'キャンセル',
-        ];
+        $statusLabels = \App\Models\Invoice::STATUS_LABELS;
 
         $statusClasses = [
             \App\Models\Invoice::STATUS_DRAFT => 'invoice-detail-status--draft',

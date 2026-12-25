@@ -188,10 +188,6 @@
                             <div class="invoice-payment-checkout">
                                 <div class="invoice-payment-checkout__header">
                                     <div>
-                                        <p class="invoice-payment-checkout__eyebrow">
-                                            SECURE PAYMENT
-                                        </p>
-
                                         <h3 class="invoice-payment-checkout__title">
                                             お支払い情報
                                         </h3>

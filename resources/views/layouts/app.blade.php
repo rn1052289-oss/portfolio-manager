@@ -529,10 +529,6 @@
         <div class="admin-layout__body">
             <header class="admin-header">
                 <div class="admin-header__content">
-                    <p class="admin-header__label">
-                        @yield('page-label', 'Workspace')
-                    </p>
-
                     <h1 class="admin-header__title">
                         @yield('page-title', 'ClientWork Manager')
                     </h1>

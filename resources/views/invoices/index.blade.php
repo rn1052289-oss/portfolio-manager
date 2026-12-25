@@ -1,9 +1,14 @@
 @extends('layouts.app')
 
 @section('title', '請求書一覧 | ClientWork Manager')
-@section('page-label', 'Invoice Management')
-@section('page-title', '請求書管理')
+@section('page-title', '請求書一覧')
 @section('page-description', '案件ごとの請求金額、発行日、支払期限、入金状況を確認できます。')
+
+@section('page-actions')
+    <a href="{{ route('invoices.create') }}" class="button button--primary">
+        請求書を作成
+    </a>
+@endsection
 
 @section('content')
     <section class="invoice-index">
@@ -13,35 +18,9 @@
             </div>
         @endif
 
-        <div class="invoice-index__summary">
-            <div class="invoice-index__summary-body">
-                <p class="invoice-index__eyebrow">
-                    Invoice List
-                </p>
-
-                <h2 class="invoice-index__heading">
-                    請求書一覧
-                </h2>
-
-                <p class="invoice-index__description">
-                    発行済みの請求書と、入金状況・支払期限をまとめて確認できます。
-                </p>
-            </div>
-
-            <div class="invoice-index__count">
-                <span class="invoice-index__count-label">
-                    登録件数
-                </span>
-
-                <strong class="invoice-index__count-value">
-                    {{ number_format($invoices->total()) }}
-                </strong>
-
-                <span class="invoice-index__count-unit">
-                    件
-                </span>
-            </div>
-        </div>
+        @if ($invoices->isNotEmpty())
+            <p class="list-count">全{{ number_format($invoices->total()) }}件</p>
+        @endif
 
         @if ($invoices->isEmpty())
             <div class="invoice-empty">
@@ -63,24 +42,14 @@
                 <p class="invoice-empty__text">
                     請求書を作成すると、案件ごとの請求金額、発行日、支払期限、入金状況を管理できます。
                 </p>
+
+                <a href="{{ route('invoices.create') }}" class="button button--primary">
+                    最初の請求書を作成
+                </a>
             </div>
         @else
             @php
-                $statusLabels = [
-                    \App\Models\Invoice::STATUS_DRAFT => '下書き',
-                    \App\Models\Invoice::STATUS_SENT => '送信済み',
-                    \App\Models\Invoice::STATUS_PAID => '入金済み',
-                    \App\Models\Invoice::STATUS_OVERDUE => '期限超過',
-                    \App\Models\Invoice::STATUS_CANCELED => 'キャンセル',
-                ];
-
-                $statusDescriptions = [
-                    \App\Models\Invoice::STATUS_DRAFT => '編集中',
-                    \App\Models\Invoice::STATUS_SENT => '入金待ち',
-                    \App\Models\Invoice::STATUS_PAID => '支払完了',
-                    \App\Models\Invoice::STATUS_OVERDUE => '期限を超過',
-                    \App\Models\Invoice::STATUS_CANCELED => '処理終了',
-                ];
+                $statusLabels = \App\Models\Invoice::STATUS_LABELS;
 
                 $formatInvoiceAmount = static function (int $amount, string $currency): string {
                     if (strtolower($currency) === 'jpy') {
@@ -136,17 +105,6 @@
                                                 data-invoice-url="{{ route('invoices.show', $invoice) }}">
                                                 <td>
                                                     <div class="invoice-table__primary">
-                                                        <span class="invoice-table__document-icon" aria-hidden="true">
-                                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
-                                                                stroke-linecap="round" stroke-linejoin="round">
-                                                                <path d="M6 2.75h9l3 3V21.25H6z"></path>
-                                                                <path d="M15 2.75v3h3"></path>
-                                                                <path d="M9 10h6"></path>
-                                                                <path d="M9 14h6"></path>
-                                                                <path d="M9 18h3"></path>
-                                                            </svg>
-                                                        </span>
-
                                                         <div class="invoice-table__primary-body">
                                                             <p class="invoice-table__number">
                                                                 {{ $invoice->invoice_number }}
@@ -184,15 +142,9 @@
                                                 </td>
 
                                                 <td>
-                                                    <div class="invoice-status">
-                                                        <span class="invoice-status__badge invoice-status__badge--{{ $invoice->status }}">
+                                                    <span class="invoice-status__badge invoice-status__badge--{{ $invoice->status }}">
                                                             {{ $statusLabels[$invoice->status] ?? $invoice->status }}
                                                         </span>
-
-                                                        <span class="invoice-status__description">
-                                                            {{ $statusDescriptions[$invoice->status] ?? '状態を確認してください' }}
-                                                        </span>
-                                                    </div>
                                                 </td>
 
                                                 <td class="invoice-table__date-cell">
@@ -232,17 +184,6 @@
                         data-invoice-url="{{ route('invoices.show', $invoice) }}">
                         <header class="invoice-card__header">
                             <div class="invoice-card__identity">
-                                <span class="invoice-card__document-icon" aria-hidden="true">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
-                                        stroke-linecap="round" stroke-linejoin="round">
-                                        <path d="M6 2.75h9l3 3V21.25H6z"></path>
-                                        <path d="M15 2.75v3h3"></path>
-                                        <path d="M9 10h6"></path>
-                                        <path d="M9 14h6"></path>
-                                        <path d="M9 18h3"></path>
-                                    </svg>
-                                </span>
-
                                 <div class="invoice-card__heading">
                                     <p class="invoice-card__number">
                                         {{ $invoice->invoice_number }}
@@ -331,10 +272,6 @@
                         </dl>
 
                         <footer class="invoice-card__footer">
-                            <span class="invoice-card__status-description">
-                                {{ $statusDescriptions[$invoice->status] ?? '状態を確認してください' }}
-                            </span>
-
                             <span class="invoice-card__created-at">
                                 登録日
 

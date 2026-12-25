@@ -29,7 +29,6 @@ body {
     padding: 40px;
 }
 
-
 /* ==============================
    Sidebar
 ============================== */
@@ -245,7 +244,6 @@ body {
     border-top: 1px solid #dbe3ef;
 }
 
-
 /* ==============================
    Header
 ============================== */
@@ -272,17 +270,6 @@ body {
 
 .admin-header__content {
     min-width: 0;
-}
-
-.admin-header__label {
-    margin: 0 0 8px;
-
-    color: #2563eb;
-
-    font-size: 12px;
-    font-weight: 800;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
 }
 
 .admin-header__title {
@@ -319,7 +306,6 @@ body {
     gap: 12px;
 }
 
-
 /* ==============================
    Header User
 ============================== */
@@ -351,7 +337,7 @@ body {
 
     border-radius: 999px;
 
-    background: linear-gradient(135deg, #2563eb, #38bdf8);
+    background: #2563eb;
     color: #ffffff;
 
     font-size: 14px;
@@ -371,7 +357,6 @@ body {
     font-weight: 800;
     line-height: 1.2;
 }
-
 
 /* ==============================
    Desktop Logout
@@ -419,7 +404,6 @@ body {
     outline-offset: 2px;
 }
 
-
 /* ==============================
    Mobile Topbar
 ============================== */
@@ -427,7 +411,6 @@ body {
 .mobile-topbar {
     display: none;
 }
-
 
 /* ==============================
    Mobile User Menu
@@ -641,7 +624,6 @@ body {
     height: 17px;
 }
 
-
 /* ==============================
    Mobile Bottom Navigation
 ============================== */
@@ -649,7 +631,6 @@ body {
 .mobile-bottom-nav {
     display: none;
 }
-
 
 /* ==============================
    Responsive
@@ -949,7 +930,6 @@ body {
         right: -2px;
     }
 }
-
 
 /* ==============================
    Reduced Motion

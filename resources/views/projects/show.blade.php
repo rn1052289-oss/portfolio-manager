@@ -2,32 +2,15 @@
 
 @section('title', '案件詳細 | ClientWork Manager')
 
+@section('page-title', '案件詳細')
+@section('page-description', '案件の内容、タスクの進み具合、日程を確認できます。')
+
 @section('content')
     @php
-        $statusLabels = [
-            'not_started' => '未着手',
-            'in_progress' => '進行中',
-            'completed' => '完了',
-            'paused' => '保留',
-        ];
-
-        $projectPriorityLabels = [
-            'high' => '高',
-            'medium' => '中',
-            'low' => '低',
-        ];
-
-        $taskPriorityLabels = [
-            'high' => '高',
-            'medium' => '中',
-            'low' => '低',
-        ];
-
-        $taskStatusLabels = [
-            'not_started' => '未着手',
-            'in_progress' => '進行中',
-            'completed' => '完了',
-        ];
+        $statusLabels = \App\Models\Project::STATUS_LABELS;
+        $projectPriorityLabels = \App\Models\Project::PRIORITY_LABELS;
+        $taskPriorityLabels = \App\Models\Task::PRIORITY_LABELS;
+        $taskStatusLabels = \App\Models\Task::STATUS_LABELS;
     @endphp
 
     <section class="page-section project-show-page">
@@ -49,9 +32,9 @@
                                 </span>
                             </div>
 
-                            <h1 class="project-hero-card__title">
+                            <h2 class="project-hero-card__title">
                                 {{ $project->title }}
-                            </h1>
+                            </h2>
 
                             <p class="project-hero-card__client">
                                 {{ $project->client_name }}
@@ -59,6 +42,10 @@
                         </div>
 
                         <div class="project-hero-card__actions">
+                            <a href="{{ route('invoices.create', ['project_id' => $project->id]) }}" class="button button--secondary button--small">
+                                請求書を作成
+                            </a>
+
                             <a href="{{ route('projects.edit', $project) }}" class="button button--secondary button--small">
                                 編集
                             </a>
@@ -217,23 +204,6 @@
                     @endcan
                 </section>
 
-                {{-- 備考・メモ --}}
-                <section class="project-panel">
-                    <div class="project-panel__header">
-                        <h2>
-                            備考・メモ
-                        </h2>
-
-                        <span class="project-panel__badge">
-                            Coming Soon
-                        </span>
-                    </div>
-
-                    <p class="project-empty-text">
-                        メモ機能は今後追加予定です。クライアントとのやり取りや補足情報を残せるようにします。
-                    </p>
-                </section>
-
                 {{-- 関連タスク一覧 --}}
                 <section class="project-panel project-related-tasks">
                     <div class="project-panel__header">
@@ -360,10 +330,6 @@
                                 {{ $project->category->name }}
                             </span>
                         </div>
-
-                        <p class="project-side-card__note">
-                            この案件に紐づいているカテゴリです。
-                        </p>
                     @else
                         <p class="project-empty-text">
                             未分類
@@ -389,10 +355,6 @@
                                 </span>
                             @endforeach
                         </div>
-
-                        <p class="project-side-card__note">
-                            この案件に紐づいているタグです。
-                        </p>
                     @else
                         <p class="project-empty-text">
                             タグはまだ設定されていません。
@@ -412,10 +374,10 @@
 
                     <dl class="project-info-list">
                         <div>
-                            <dt>案件ID</dt>
+                            <dt>案件番号</dt>
 
                             <dd>
-                                #{{ $project->id }}
+                                {{ $project->code() }}
                             </dd>
                         </div>
 
@@ -455,17 +417,6 @@
                             </dd>
                         </div>
                     </dl>
-                </section>
-
-                {{-- 添付ファイル --}}
-                <section class="project-side-card">
-                    <h2 class="project-side-card__title">
-                        添付ファイル
-                    </h2>
-
-                    <p class="project-empty-text">
-                        添付ファイル機能は今後追加予定です。
-                    </p>
                 </section>
             </aside>
         </div>

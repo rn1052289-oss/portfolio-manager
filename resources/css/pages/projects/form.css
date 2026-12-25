@@ -8,6 +8,10 @@
     gap: 18px;
 }
 
+.editor-section__body > .form-field + .form-field {
+    margin-top: 20px;
+}
+
 .form-field {
     display: flex;
     flex-direction: column;
@@ -117,13 +121,6 @@
    Project Create / Edit
 ============================== */
 
-.project-editor-layout {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 300px;
-    gap: 24px;
-    align-items: start;
-}
-
 .project-editor-form {
     display: flex;
     flex-direction: column;
@@ -137,9 +134,8 @@
     gap: 20px;
     padding: 20px;
     border: 1px solid #dbe3ef;
-    border-radius: 20px;
+    border-radius: 12px;
     background: #ffffff;
-    box-shadow: 0 14px 34px rgba(15, 23, 42, 0.05);
 }
 
 .editor-section__side {
@@ -176,40 +172,6 @@
     min-width: 0;
 }
 
-.editor-section--disabled {
-    background: #f8fafc;
-}
-
-.coming-soon-box {
-    padding: 20px;
-    border: 1px dashed #cbd5e1;
-    border-radius: 16px;
-    background: #ffffff;
-}
-
-.coming-soon-box__label {
-    margin: 0 0 8px;
-    color: #2563eb;
-    font-size: 12px;
-    font-weight: 900;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-}
-
-.coming-soon-box h3 {
-    margin: 0;
-    color: #0f172a;
-    font-size: 16px;
-    font-weight: 900;
-}
-
-.coming-soon-box p {
-    margin: 8px 0 0;
-    color: #64748b;
-    font-size: 13px;
-    line-height: 1.7;
-}
-
 .editor-actions {
     display: grid;
     grid-template-columns: 180px 220px;
@@ -229,14 +191,8 @@
     min-width: 0;
     padding: 18px;
     border: 1px dashed #bfdbfe;
-    border-radius: 16px;
-    background:
-        linear-gradient(
-            135deg,
-            rgba(239, 246, 255, 0.82) 0%,
-            rgba(255, 255, 255, 0.98) 56%,
-            rgba(248, 250, 252, 0.98) 100%
-        );
+    border-radius: 12px;
+    background: #ffffff;
 }
 
 .project-image-upload__intro {
@@ -276,13 +232,6 @@
     font-size: 14px;
     font-weight: 900;
     line-height: 1.5;
-}
-
-.project-image-upload__text {
-    margin: 5px 0 0;
-    color: #64748b;
-    font-size: 12px;
-    line-height: 1.7;
 }
 
 /*
@@ -492,96 +441,6 @@
    Project Editor Guide
 ============================== */
 
-.project-editor-guide {
-    position: sticky;
-    top: 24px;
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-}
-
-.guide-panel,
-.guide-step {
-    padding: 18px;
-    border: 1px solid #e2e8f0;
-    border-radius: 18px;
-    background: #ffffff;
-    box-shadow: 0 14px 34px rgba(15, 23, 42, 0.05);
-}
-
-.guide-panel {
-    background: #0f172a;
-    color: #ffffff;
-}
-
-.guide-panel__label {
-    margin: 0 0 10px;
-    color: #93c5fd;
-    font-size: 11px;
-    font-weight: 900;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-}
-
-.guide-panel h2 {
-    margin: 0;
-    font-size: 18px;
-    font-weight: 900;
-}
-
-.guide-panel p {
-    margin: 10px 0 0;
-    color: #cbd5e1;
-    font-size: 13px;
-    line-height: 1.7;
-}
-
-.guide-step span {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 26px;
-    height: 26px;
-    margin-bottom: 10px;
-    border-radius: 999px;
-    background: #eff6ff;
-    color: #2563eb;
-    font-size: 13px;
-    font-weight: 900;
-}
-
-.guide-step h3 {
-    margin: 0;
-    color: #0f172a;
-    font-size: 16px;
-    font-weight: 900;
-}
-
-.guide-step p {
-    margin: 8px 0 0;
-    color: #64748b;
-    font-size: 13px;
-    line-height: 1.7;
-}
-
-.guide-step--muted {
-    opacity: 0.72;
-}
-
-/* ==============================
-   Project Create / Edit Responsive
-============================== */
-
-@media (max-width: 1180px) {
-    .project-editor-layout {
-        grid-template-columns: 1fr;
-    }
-
-    .project-editor-guide {
-        display: none;
-    }
-}
-
 @media (max-width: 900px) {
     .project-image-upload {
         align-items: stretch;
@@ -662,11 +521,6 @@
 
     .project-image-upload__title {
         font-size: 13px;
-    }
-
-    .project-image-upload__text {
-        font-size: 11px;
-        line-height: 1.65;
     }
 
     .form-field input[type="file"].project-image-upload__input {

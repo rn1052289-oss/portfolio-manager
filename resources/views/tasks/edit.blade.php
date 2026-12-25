@@ -2,8 +2,6 @@
 
 @section('title', 'タスク編集 | ClientWork Manager')
 
-@section('page-label', 'Edit Task')
-
 @section('page-title', 'タスク編集')
 
 @section('page-description', 'タスクの内容や進捗状況を更新します。')
@@ -39,10 +37,6 @@
         <section class="task-create-card">
             <div class="task-create-card__header">
                 <div>
-                    <p class="section-label">
-                        Edit Task
-                    </p>
-
                     <h2 class="section-title">
                         タスク内容を編集
                     </h2>

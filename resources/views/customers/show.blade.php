@@ -1,7 +1,6 @@
 @extends('layouts.app')
 
 @section('title', $customer->name . ' | 顧客詳細')
-@section('page-label', 'Customer Detail')
 @section('page-title', '顧客詳細')
 @section('page-description', '顧客の基本情報、連絡先、名刺画像を確認できます。')
 
@@ -47,16 +46,12 @@
 
             <div class="customer-show__hero-body">
                 <p class="customer-show__number">
-                    Customer #{{ $customer->id }}
+                    {{ sprintf('CUS-%04d', $customer->id) }}
                 </p>
 
                 <h2 class="customer-show__name">
                     {{ $customer->name }}
                 </h2>
-
-                <p class="customer-show__hero-description">
-                    連絡先、住所、メモ、名刺画像、更新履歴をまとめて確認できます。
-                </p>
             </div>
         </div>
 
@@ -65,10 +60,6 @@
                 <section class="customer-show-panel">
                     <header class="customer-show-panel__header">
                         <div>
-                            <p class="customer-show-panel__eyebrow">
-                                Profile
-                            </p>
-
                             <h3 class="customer-show-panel__title">
                                 基本情報
                             </h3>
@@ -176,10 +167,6 @@
                 <section class="customer-show-panel">
                     <header class="customer-show-panel__header">
                         <div>
-                            <p class="customer-show-panel__eyebrow">
-                                Notes
-                            </p>
-
                             <h3 class="customer-show-panel__title">
                                 顧客メモ
                             </h3>
@@ -187,9 +174,7 @@
                     </header>
 
                     @if ($customer->memo)
-                        <p class="customer-show__memo">
-                            {{ $customer->memo }}
-                        </p>
+                        <p class="customer-show__memo">{{ $customer->memo }}</p>
                     @else
                         <p class="customer-show__empty-text">
                             顧客メモはまだ登録されていません。
@@ -200,10 +185,6 @@
                 <section class="customer-show-panel">
                     <header class="customer-show-panel__header">
                         <div>
-                            <p class="customer-show-panel__eyebrow">
-                                Record
-                            </p>
-
                             <h3 class="customer-show-panel__title">
                                 登録情報
                             </h3>
@@ -242,10 +223,6 @@
                 <section class="customer-show-panel customer-show-panel--business-card">
                     <header class="customer-show-panel__header">
                         <div>
-                            <p class="customer-show-panel__eyebrow">
-                                Business Card
-                            </p>
-
                             <h3 class="customer-show-panel__title">
                                 名刺画像
                             </h3>
@@ -266,10 +243,6 @@
         <section class="customer-show-danger" aria-labelledby="customer-delete-title">
             <div class="customer-show-danger__content">
                 <div>
-                    <p class="customer-show-danger__eyebrow">
-                        Danger Zone
-                    </p>
-
                     <h3 id="customer-delete-title" class="customer-show-danger__title">
                         顧客を削除
                     </h3>

@@ -1,9 +1,8 @@
 @extends('layouts.app')
 
 @section('title', '請求書メール送信 | ClientWork Manager')
-@section('page-label', 'Send Invoice')
 @section('page-title', '請求書メール送信')
-@section('page-description', '送信先、件名、本文を確認して請求書PDFを送信します。')
+@section('page-description', '宛先と本文を確認して送信します。請求書PDFは自動で添付され、請求書は送信済みに変わります。')
 
 @section('page-actions')
     <a href="{{ route('invoices.show', $invoice) }}" class="button button--secondary">
@@ -32,7 +31,7 @@
             ?? '未設定';
     @endphp
 
-    <section class="invoice-send-page" aria-labelledby="invoice-send-title">
+    <section class="invoice-send-page">
         <nav class="invoice-send-breadcrumb" aria-label="パンくずリスト">
             <ol class="invoice-send-breadcrumb__list">
                 <li class="invoice-send-breadcrumb__item">
@@ -80,33 +79,6 @@
             </div>
         @endif
 
-        <header class="invoice-send-hero">
-            <div class="invoice-send-hero__content">
-                <p class="invoice-send-hero__eyebrow">
-                    Send Invoice
-                </p>
-
-                <h2 id="invoice-send-title" class="invoice-send-hero__title">
-                    請求書をメールで送信
-                </h2>
-
-                <p class="invoice-send-hero__description">
-                    送信前に宛先、件名、本文を確認してください。
-                    請求書PDFは自動的に添付されます。
-                </p>
-            </div>
-
-            <div class="invoice-send-hero__number">
-                <span>
-                    請求書番号
-                </span>
-
-                <strong>
-                    {{ $invoice->invoice_number }}
-                </strong>
-            </div>
-        </header>
-
         <div class="invoice-send-layout">
             <main class="invoice-send-main">
                 <form method="POST" action="{{ route('invoices.mail.store', $invoice) }}" class="invoice-send-form"
@@ -116,18 +88,10 @@
                     <section class="invoice-send-card">
                         <header class="invoice-send-card__header">
                             <div>
-                                <p class="invoice-send-card__eyebrow">
-                                    Recipient
-                                </p>
-
                                 <h3 class="invoice-send-card__title">
                                     送信先
                                 </h3>
                             </div>
-
-                            <span class="invoice-send-card__icon" aria-hidden="true">
-                                宛
-                            </span>
                         </header>
 
                         <div class="invoice-send-card__body">
@@ -168,18 +132,10 @@
                     <section class="invoice-send-card">
                         <header class="invoice-send-card__header">
                             <div>
-                                <p class="invoice-send-card__eyebrow">
-                                    Message
-                                </p>
-
                                 <h3 class="invoice-send-card__title">
                                     メール内容
                                 </h3>
                             </div>
-
-                            <span class="invoice-send-card__icon" aria-hidden="true">
-                                文
-                            </span>
                         </header>
 
                         <div class="invoice-send-card__body">
@@ -263,10 +219,6 @@
                 <section class="invoice-send-summary" aria-labelledby="invoice-send-summary-title">
                     <header class="invoice-send-summary__header">
                         <div>
-                            <p class="invoice-send-summary__eyebrow">
-                                Invoice Summary
-                            </p>
-
                             <h3 id="invoice-send-summary-title" class="invoice-send-summary__title">
                                 送信する請求書
                             </h3>
@@ -338,30 +290,6 @@
                             メールへ自動添付します。
                         </p>
                     </div>
-                </section>
-
-                <section class="invoice-send-notice">
-                    <h3 class="invoice-send-notice__title">
-                        送信後に更新される情報
-                    </h3>
-
-                    <ul class="invoice-send-notice__list">
-                        <li>
-                            初回送信時はステータスが送信済みになります。
-                        </li>
-
-                        <li>
-                            送信日時と送信先が保存されます。
-                        </li>
-
-                        <li>
-                            送信回数が1回加算されます。
-                        </li>
-
-                        <li>
-                            添付したPDFが非公開Storageへ保存されます。
-                        </li>
-                    </ul>
                 </section>
             </aside>
         </div>

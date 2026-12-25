@@ -1,7 +1,6 @@
 @extends('layouts.app')
 
 @section('title', $customer->name . 'を編集 | ClientWork Manager')
-@section('page-label', 'Customer Management')
 @section('page-title', '顧客編集')
 @section('page-description', '登録済みの顧客情報と名刺画像を編集します。')
 
@@ -28,10 +27,6 @@
 
             <div class="customer-form__intro">
                 <div>
-                    <p class="customer-form__eyebrow">
-                        Customer Profile
-                    </p>
-
                     <h2 class="customer-form__heading">
                         顧客情報を編集
                     </h2>

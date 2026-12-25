@@ -7,18 +7,15 @@
     min-height: 100vh;
     padding: 32px 16px;
     place-items: center;
-    background:
-        radial-gradient(circle at top left, rgba(37, 99, 235, 0.16), transparent 32%),
-        linear-gradient(135deg, #f8fbff 0%, #eef4ff 48%, #f8fafc 100%);
+    background: var(--color-bg);
 }
 
 .auth-card {
     width: min(100%, 440px);
     padding: 36px;
     border: 1px solid rgba(219, 227, 239, 0.9);
-    border-radius: 24px;
+    border-radius: 12px;
     background: var(--color-surface);
-    box-shadow: var(--shadow-card);
 }
 
 .auth-card__header {
@@ -49,15 +46,6 @@
     font-size: 15px;
     font-weight: 800;
     letter-spacing: 0.02em;
-}
-
-.auth-card__label {
-    margin: 0 0 8px;
-    color: var(--color-primary);
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
 }
 
 .auth-card__title {
@@ -243,7 +231,7 @@
 
     .auth-card {
         padding: 28px 20px;
-        border-radius: 20px;
+        border-radius: 12px;
     }
 
     .auth-card__title {
