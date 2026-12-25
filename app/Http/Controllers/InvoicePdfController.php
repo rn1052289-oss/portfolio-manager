@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers;
 
+use App\Exceptions\MissingInvoicePdfFieldsException;
 use App\Models\Invoice;
 use App\Services\InvoicePdfService;
 use Illuminate\Http\RedirectResponse;
@@ -72,12 +73,6 @@ final class InvoicePdfController extends Controller
     ): RedirectResponse {
         return redirect()
             ->route('invoices.show', $invoice)
-            ->with(
-                'error',
-                sprintf(
-                    'PDF生成に必要な情報が不足しています：%s',
-                    implode('、', $missingFields)
-                )
-            );
+            ->with('error', (new MissingInvoicePdfFieldsException($missingFields))->getMessage());
     }
 }

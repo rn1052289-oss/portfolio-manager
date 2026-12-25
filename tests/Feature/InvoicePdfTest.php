@@ -190,7 +190,7 @@ final class InvoicePdfTest extends TestCase
             )
             ->assertSessionHas(
                 'error',
-                'PDF生成に必要な情報が不足しています：発行者名'
+                'PDFの作成に必要な情報が不足しています（発行者名）。発行者の情報はプロフィールで登録し、この請求書を編集画面で保存し直すと反映されます。'
             );
     }
 

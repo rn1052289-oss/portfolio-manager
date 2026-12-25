@@ -28,6 +28,20 @@ class DemoSeeder extends Seeder
             ]
         );
 
+        $user->businessProfile()->updateOrCreate([], [
+            'business_name' => 'サンプルデザイン事務所',
+            'representative_name' => '見本 花子',
+            'email' => 'billing@example.test',
+            'phone' => '03-0000-0000',
+            'postal_code' => '100-0001',
+            'address' => '東京都千代田区サンプル1-1-1',
+            'bank_name' => 'サンプル銀行',
+            'bank_branch_name' => '本店',
+            'bank_account_type' => '普通',
+            'bank_account_number' => '0000000',
+            'bank_account_holder' => 'ミホン ハナコ',
+        ]);
+
         Invoice::query()
             ->where('user_id', $user->id)
             ->delete();
