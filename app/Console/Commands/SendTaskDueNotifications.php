@@ -2,6 +2,7 @@
 
 namespace App\Console\Commands;
 
+use App\Models\Task;
 use App\Models\TaskDueNotificationHistory;
 use App\Services\TaskDueNotificationService;
 use Carbon\CarbonImmutable;
@@ -181,7 +182,7 @@ class SendTaskDueNotifications extends Command
                 ],
                 collect($summary['failures'])
                     ->map(
-                        fn(array $failure): array => [
+                        fn (array $failure): array => [
                             $failure['user_id'],
                             $failure['email'],
                             $failure['message'],
@@ -212,8 +213,6 @@ class SendTaskDueNotifications extends Command
 
     /**
      * --dateオプションを検証します。
-     *
-     * @return string|false|null
      */
     private function validateDateOption(): string|false|null
     {
@@ -223,7 +222,7 @@ class SendTaskDueNotifications extends Command
             return null;
         }
 
-        if (!is_string($dateOption)) {
+        if (! is_string($dateOption)) {
             $this->error(
                 '--dateにはY-m-d形式の日付を指定してください。'
             );
@@ -283,10 +282,9 @@ class SendTaskDueNotifications extends Command
      * ドライラン結果の表データを作成します。
      *
      * @param Collection<int, array{
-     *     task: \App\Models\Task,
+     *     task: Task,
      *     notification_type: string
      * }> $reminders
-     *
      * @return array<int, array<int, int|string>>
      */
     private function dryRunRows(
@@ -319,17 +317,13 @@ class SendTaskDueNotifications extends Command
         string $notificationType
     ): string {
         return match ($notificationType) {
-            TaskDueNotificationHistory::TYPE_THREE_DAYS_BEFORE
-            => '期限3日前',
+            TaskDueNotificationHistory::TYPE_THREE_DAYS_BEFORE => '期限3日前',
 
-            TaskDueNotificationHistory::TYPE_ONE_DAY_BEFORE
-            => '期限前日',
+            TaskDueNotificationHistory::TYPE_ONE_DAY_BEFORE => '期限前日',
 
-            TaskDueNotificationHistory::TYPE_DUE_TODAY
-            => '期限当日',
+            TaskDueNotificationHistory::TYPE_DUE_TODAY => '期限当日',
 
-            TaskDueNotificationHistory::TYPE_OVERDUE
-            => '期限超過',
+            TaskDueNotificationHistory::TYPE_OVERDUE => '期限超過',
 
             default => $notificationType,
         };

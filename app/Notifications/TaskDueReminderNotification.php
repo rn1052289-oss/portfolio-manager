@@ -22,8 +22,7 @@ class TaskDueReminderNotification extends Notification
      */
     public function __construct(
         public readonly Collection $reminders
-    ) {
-    }
+    ) {}
 
     /**
      * 通知に使用するチャンネルを返します。

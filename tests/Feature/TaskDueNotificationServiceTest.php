@@ -121,7 +121,7 @@ class TaskDueNotificationServiceTest extends TestCase
 
         $notifiedTaskIds = $notification->reminders
             ->map(
-                fn(array $reminder): int => $reminder['task']->id
+                fn (array $reminder): int => $reminder['task']->id
             )
             ->all();
 
@@ -238,7 +238,7 @@ class TaskDueNotificationServiceTest extends TestCase
             [$taskA1->id, $taskA2->id],
             $ownerANotification->reminders
                 ->map(
-                    fn(array $reminder): int => $reminder['task']->id
+                    fn (array $reminder): int => $reminder['task']->id
                 )
                 ->all()
         );
@@ -247,22 +247,20 @@ class TaskDueNotificationServiceTest extends TestCase
             [$taskB->id],
             $ownerBNotification->reminders
                 ->map(
-                    fn(array $reminder): int => $reminder['task']->id
+                    fn (array $reminder): int => $reminder['task']->id
                 )
                 ->all()
         );
 
         $this->assertTrue(
             $ownerANotification->reminders->every(
-                fn(array $reminder): bool =>
-                $reminder['task']->project->user_id === $ownerA->id
+                fn (array $reminder): bool => $reminder['task']->project->user_id === $ownerA->id
             )
         );
 
         $this->assertTrue(
             $ownerBNotification->reminders->every(
-                fn(array $reminder): bool =>
-                $reminder['task']->project->user_id === $ownerB->id
+                fn (array $reminder): bool => $reminder['task']->project->user_id === $ownerB->id
             )
         );
     }
@@ -318,10 +316,8 @@ class TaskDueNotificationServiceTest extends TestCase
             [
                 'task_id' => $task->id,
                 'due_date' => '2030-03-10',
-                'notification_type' =>
-                    TaskDueNotificationHistory::TYPE_DUE_TODAY,
-                'status' =>
-                    TaskDueNotificationHistory::STATUS_SENT,
+                'notification_type' => TaskDueNotificationHistory::TYPE_DUE_TODAY,
+                'status' => TaskDueNotificationHistory::STATUS_SENT,
             ]
         );
     }
@@ -377,10 +373,8 @@ class TaskDueNotificationServiceTest extends TestCase
             [
                 'task_id' => $task->id,
                 'due_date' => '2030-04-10',
-                'notification_type' =>
-                    TaskDueNotificationHistory::TYPE_DUE_TODAY,
-                'status' =>
-                    TaskDueNotificationHistory::STATUS_SENT,
+                'notification_type' => TaskDueNotificationHistory::TYPE_DUE_TODAY,
+                'status' => TaskDueNotificationHistory::STATUS_SENT,
             ]
         );
 
@@ -389,10 +383,8 @@ class TaskDueNotificationServiceTest extends TestCase
             [
                 'task_id' => $task->id,
                 'due_date' => '2030-04-11',
-                'notification_type' =>
-                    TaskDueNotificationHistory::TYPE_DUE_TODAY,
-                'status' =>
-                    TaskDueNotificationHistory::STATUS_SENT,
+                'notification_type' => TaskDueNotificationHistory::TYPE_DUE_TODAY,
+                'status' => TaskDueNotificationHistory::STATUS_SENT,
             ]
         );
     }
@@ -418,8 +410,7 @@ class TaskDueNotificationServiceTest extends TestCase
         $history = $task->dueNotificationHistories()->create([
             'user_id' => $owner->id,
             'due_date' => '2030-05-10',
-            'notification_type' =>
-                TaskDueNotificationHistory::TYPE_DUE_TODAY,
+            'notification_type' => TaskDueNotificationHistory::TYPE_DUE_TODAY,
             'recipient_email' => $owner->email,
             'status' => TaskDueNotificationHistory::STATUS_FAILED,
             'sent_at' => null,

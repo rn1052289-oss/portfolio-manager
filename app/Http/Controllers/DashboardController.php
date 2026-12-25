@@ -198,7 +198,7 @@ class DashboardController extends Controller
             ->projects()
             ->withCount([
                 'tasks',
-                'tasks as completed_tasks_count' => fn($query) => $query
+                'tasks as completed_tasks_count' => fn ($query) => $query
                     ->where('status', Task::STATUS_COMPLETED),
             ])
             ->latest('updated_at')

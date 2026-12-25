@@ -83,7 +83,7 @@ class ProjectSearchService
         Builder $query,
         mixed $keyword
     ): void {
-        if (!is_string($keyword)) {
+        if (! is_string($keyword)) {
             return;
         }
 
@@ -110,7 +110,7 @@ class ProjectSearchService
         User $user,
         mixed $categoryId
     ): void {
-        if (!$this->hasFilterValue($categoryId)) {
+        if (! $this->hasFilterValue($categoryId)) {
             return;
         }
 
@@ -134,7 +134,7 @@ class ProjectSearchService
             ->whereKey($categoryId)
             ->exists();
 
-        if (!$ownsCategory) {
+        if (! $ownsCategory) {
             $this->forceEmptyResult($query);
 
             return;
@@ -154,7 +154,7 @@ class ProjectSearchService
         User $user,
         mixed $tagId
     ): void {
-        if (!$this->hasFilterValue($tagId)) {
+        if (! $this->hasFilterValue($tagId)) {
             return;
         }
 
@@ -178,7 +178,7 @@ class ProjectSearchService
             ->whereKey($tagId)
             ->exists();
 
-        if (!$ownsTag) {
+        if (! $ownsTag) {
             $this->forceEmptyResult($query);
 
             return;
@@ -198,11 +198,11 @@ class ProjectSearchService
         Builder $query,
         mixed $status
     ): void {
-        if (!is_string($status)) {
+        if (! is_string($status)) {
             return;
         }
 
-        if (!in_array($status, self::ALLOWED_STATUSES, true)) {
+        if (! in_array($status, self::ALLOWED_STATUSES, true)) {
             return;
         }
 
@@ -219,8 +219,8 @@ class ProjectSearchService
         mixed $sort
     ): void {
         if (
-            !is_string($sort)
-            || !in_array($sort, self::ALLOWED_SORTS, true)
+            ! is_string($sort)
+            || ! in_array($sort, self::ALLOWED_SORTS, true)
         ) {
             $sort = 'latest';
         }

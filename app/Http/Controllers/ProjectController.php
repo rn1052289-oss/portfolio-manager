@@ -9,6 +9,7 @@ use App\Models\Task;
 use App\Services\ProjectImageService;
 use App\Services\ProjectSearchService;
 use Illuminate\Http\Request;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
 use Throwable;
 
@@ -55,10 +56,10 @@ class ProjectController extends Controller
         $query
             ->with([
                 'category',
-                'tags' => fn($query) => $query->orderBy('name'),
+                'tags' => fn ($query) => $query->orderBy('name'),
             ])
             ->withCount([
-                'tasks' => fn($taskQuery) => $taskQuery
+                'tasks' => fn ($taskQuery) => $taskQuery
                     ->where('user_id', $userId),
             ]);
 
@@ -113,7 +114,7 @@ class ProjectController extends Controller
 
         try {
             if ($request->hasFile('cover_image')) {
-                /** @var \Illuminate\Http\UploadedFile $coverImage */
+                /** @var UploadedFile $coverImage */
                 $coverImage = $request->file('cover_image');
 
                 $storedImagePath = $projectImageService
@@ -155,22 +156,22 @@ class ProjectController extends Controller
 
         $project->load([
             'category',
-            'tags' => fn($query) => $query->orderBy('name'),
+            'tags' => fn ($query) => $query->orderBy('name'),
         ]);
 
         $project->loadCount([
-            'tasks as total_tasks_count' => fn($query) => $query
+            'tasks as total_tasks_count' => fn ($query) => $query
                 ->where('user_id', $userId),
 
-            'tasks as not_started_tasks_count' => fn($query) => $query
+            'tasks as not_started_tasks_count' => fn ($query) => $query
                 ->where('user_id', $userId)
                 ->where('status', Task::STATUS_NOT_STARTED),
 
-            'tasks as in_progress_tasks_count' => fn($query) => $query
+            'tasks as in_progress_tasks_count' => fn ($query) => $query
                 ->where('user_id', $userId)
                 ->where('status', Task::STATUS_IN_PROGRESS),
 
-            'tasks as completed_tasks_count' => fn($query) => $query
+            'tasks as completed_tasks_count' => fn ($query) => $query
                 ->where('user_id', $userId)
                 ->where('status', Task::STATUS_COMPLETED),
         ]);
@@ -266,7 +267,7 @@ class ProjectController extends Controller
 
         try {
             if ($request->hasFile('cover_image')) {
-                /** @var \Illuminate\Http\UploadedFile $coverImage */
+                /** @var UploadedFile $coverImage */
                 $coverImage = $request->file('cover_image');
 
                 $storedImagePath = $projectImageService

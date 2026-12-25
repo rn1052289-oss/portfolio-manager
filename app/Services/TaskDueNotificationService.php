@@ -70,7 +70,6 @@ class TaskDueNotificationService
      *     task: Task,
      *     notification_type: string
      * }> $reminders
-     *
      * @return Collection<int, array{
      *     user: User,
      *     reminders: Collection<int, array{
@@ -83,7 +82,7 @@ class TaskDueNotificationService
     {
         return $reminders
             ->groupBy(
-                fn(array $reminder): int => $reminder['task']
+                fn (array $reminder): int => $reminder['task']
                     ->project
                     ->user_id
             )
@@ -220,7 +219,7 @@ class TaskDueNotificationService
                         'email' => $user->email,
                         'task_ids' => $claimedReminders
                             ->map(
-                                fn(array $reminder): int => $reminder['task']->id
+                                fn (array $reminder): int => $reminder['task']->id
                             )
                             ->all(),
                         'exception' => $exception,
@@ -323,17 +322,13 @@ class TaskDueNotificationService
         )->startOfDay();
 
         return match (true) {
-            $dueDate->lessThan($today)
-            => TaskDueNotificationHistory::TYPE_OVERDUE,
+            $dueDate->lessThan($today) => TaskDueNotificationHistory::TYPE_OVERDUE,
 
-            $dueDate->isSameDay($today)
-            => TaskDueNotificationHistory::TYPE_DUE_TODAY,
+            $dueDate->isSameDay($today) => TaskDueNotificationHistory::TYPE_DUE_TODAY,
 
-            $dueDate->isSameDay($today->addDay())
-            => TaskDueNotificationHistory::TYPE_ONE_DAY_BEFORE,
+            $dueDate->isSameDay($today->addDay()) => TaskDueNotificationHistory::TYPE_ONE_DAY_BEFORE,
 
-            $dueDate->isSameDay($today->addDays(3))
-            => TaskDueNotificationHistory::TYPE_THREE_DAYS_BEFORE,
+            $dueDate->isSameDay($today->addDays(3)) => TaskDueNotificationHistory::TYPE_THREE_DAYS_BEFORE,
 
             default => null,
         };
@@ -362,7 +357,7 @@ class TaskDueNotificationService
                         && $history->notification_type
                         === $notificationType;
 
-                    if (!$isSameNotification) {
+                    if (! $isSameNotification) {
                         return false;
                     }
 
@@ -377,7 +372,7 @@ class TaskDueNotificationService
                         $history->status
                         === TaskDueNotificationHistory::STATUS_PENDING
                     ) {
-                        return !$this->isStalePending($history);
+                        return ! $this->isStalePending($history);
                     }
 
                     return false;
@@ -446,7 +441,7 @@ class TaskDueNotificationService
                 if (
                     $lockedHistory->status
                     === TaskDueNotificationHistory::STATUS_PENDING
-                    && !$this->isStalePending($lockedHistory)
+                    && ! $this->isStalePending($lockedHistory)
                 ) {
                     return null;
                 }
@@ -486,7 +481,7 @@ class TaskDueNotificationService
     /**
      * 通知履歴を送信成功へ更新します。
      *
-     * @param Collection<int, TaskDueNotificationHistory> $histories
+     * @param  Collection<int, TaskDueNotificationHistory>  $histories
      */
     private function markHistoriesAsSent(
         Collection $histories
@@ -513,7 +508,7 @@ class TaskDueNotificationService
     /**
      * 通知履歴を送信失敗へ更新します。
      *
-     * @param Collection<int, TaskDueNotificationHistory> $histories
+     * @param  Collection<int, TaskDueNotificationHistory>  $histories
      */
     private function markHistoriesAsFailed(
         Collection $histories,

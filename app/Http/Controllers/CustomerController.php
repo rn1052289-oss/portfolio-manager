@@ -6,6 +6,7 @@ use App\Http\Requests\StoreCustomerRequest;
 use App\Http\Requests\UpdateCustomerRequest;
 use App\Models\Customer;
 use App\Services\CustomerBusinessCardService;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
 use Throwable;
 
@@ -66,7 +67,7 @@ class CustomerController extends Controller
 
         try {
             if ($request->hasFile('business_card_front')) {
-                /** @var \Illuminate\Http\UploadedFile $frontImage */
+                /** @var UploadedFile $frontImage */
                 $frontImage = $request->file(
                     'business_card_front'
                 );
@@ -79,7 +80,7 @@ class CustomerController extends Controller
             }
 
             if ($request->hasFile('business_card_back')) {
-                /** @var \Illuminate\Http\UploadedFile $backImage */
+                /** @var UploadedFile $backImage */
                 $backImage = $request->file(
                     'business_card_back'
                 );
@@ -182,7 +183,7 @@ class CustomerController extends Controller
 
         try {
             if ($request->hasFile('business_card_front')) {
-                /** @var \Illuminate\Http\UploadedFile $frontImage */
+                /** @var UploadedFile $frontImage */
                 $frontImage = $request->file(
                     'business_card_front'
                 );
@@ -202,7 +203,7 @@ class CustomerController extends Controller
             }
 
             if ($request->hasFile('business_card_back')) {
-                /** @var \Illuminate\Http\UploadedFile $backImage */
+                /** @var UploadedFile $backImage */
                 $backImage = $request->file(
                     'business_card_back'
                 );
