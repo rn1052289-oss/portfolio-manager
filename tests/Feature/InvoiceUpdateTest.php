@@ -68,10 +68,6 @@ final class InvoiceUpdateTest extends TestCase
                     [
                         'subtotal' => 100000,
 
-                        /*
-                         * リクエスト上は整合しているが、
-                         * 実際の10％計算とは異なる値を送信します。
-                         */
                         'tax_amount' => 0,
                         'total_amount' => 100000,
                     ]
@@ -133,9 +129,6 @@ final class InvoiceUpdateTest extends TestCase
     {
         [$user, $customer, $project, $invoice] =
             $this->createInvoiceContext([
-                /*
-                 * 更新前の古い発行者スナップショットです。
-                 */
                 'issuer_business_name' => '更新前の屋号',
                 'issuer_representative_name' => '更新前 代表者',
                 'issuer_email' => 'before@example.com',
@@ -198,9 +191,6 @@ final class InvoiceUpdateTest extends TestCase
                 '請求書を更新しました。'
             );
 
-        /*
-         * DBから更新後の請求書を再取得します。
-         */
         $updatedInvoice = $invoice->fresh();
 
         $this->assertNotNull(
@@ -309,10 +299,6 @@ final class InvoiceUpdateTest extends TestCase
             strlen($rawAccountNumber)
         );
 
-        /*
-         * 請求書更新後にBusinessProfileを変更しても、
-         * 保存済みのInvoiceスナップショットは変化しません。
-         */
         $businessProfile->update([
             'business_name' => 'さらに変更した屋号',
             'bank_name' => 'さらに変更した銀行',

@@ -77,10 +77,6 @@ final class InvoicePdfTest extends TestCase
             ->headers
             ->get('content-disposition');
 
-        /*
-         * プレビューではブラウザ内表示を指示する
-         * inlineヘッダーが必要です。
-         */
         $this->assertStringContainsString(
             'inline',
             $contentDisposition
@@ -122,10 +118,6 @@ final class InvoicePdfTest extends TestCase
             ->headers
             ->get('content-disposition');
 
-        /*
-         * ダウンロードでは保存を指示する
-         * attachmentヘッダーが必要です。
-         */
         $this->assertStringContainsString(
             'attachment',
             $contentDisposition
@@ -182,10 +174,6 @@ final class InvoicePdfTest extends TestCase
         $invoice = $this->createPdfReadyInvoice(
             $user,
             [
-                /*
-                 * PDF生成に必須としている発行者名を
-                 * 意図的に未設定にします。
-                 */
                 'issuer_business_name' => null,
             ]
         );
@@ -225,8 +213,6 @@ final class InvoicePdfTest extends TestCase
     }
 
     /**
-     * PDF生成に必要な情報が揃った請求書を作成します。
-     *
      * @param  array<string, mixed>  $overrides
      */
     private function createPdfReadyInvoice(
@@ -265,9 +251,6 @@ final class InvoicePdfTest extends TestCase
             'total_amount' => 330000,
             'currency' => 'jpy',
 
-            /*
-             * 請求先スナップショットです。
-             */
             'billing_name' => '小田原漆器',
             'billing_contact_name' => '田中太郎',
             'billing_email' => 'trou@example.com',
@@ -275,9 +258,6 @@ final class InvoicePdfTest extends TestCase
             'billing_postal_code' => '100-0001',
             'billing_address' => '東京都千代田区千代田1-1',
 
-            /*
-             * 発行者スナップショットです。
-             */
             'issuer_business_name' => 'ClientWork Studio',
 
             'issuer_representative_name' => '山田 太郎',
@@ -302,9 +282,6 @@ final class InvoicePdfTest extends TestCase
 
             'issuer_bank_account_holder' => 'ヤマダ タロウ',
 
-            /*
-             * 取引日と税計算情報です。
-             */
             'transaction_date' => '2026-07-21',
             'tax_rate' => Invoice::DEFAULT_TAX_RATE,
             'tax_rounding_method' => Invoice::TAX_ROUNDING_FLOOR,

@@ -23,8 +23,6 @@ use Stripe\Exception\UnexpectedValueException;
 final class StripeWebhookController extends Controller
 {
     /**
-     * ClientWork Managerで処理するStripeイベントです。
-     *
      * @var array<int, string>
      */
     private const SUPPORTED_EVENT_TYPES = [
@@ -34,9 +32,6 @@ final class StripeWebhookController extends Controller
         'payment_intent.canceled',
     ];
 
-    /**
-     * Stripe Webhookを受信する。
-     */
     public function __invoke(
         Request $request,
         StripeWebhookVerifier $webhookVerifier,
@@ -86,7 +81,7 @@ final class StripeWebhookController extends Controller
         $eventType = (string) $event->type;
 
         /*
-         * 今回処理しない正規のStripeイベントには200を返す。
+         * 処理対象ではない正規のStripeイベントにも200を返す。
          * エラーにするとStripeから不要な再送が発生する。
          */
         if (

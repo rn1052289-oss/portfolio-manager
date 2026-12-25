@@ -90,8 +90,6 @@ final class SendInvoiceAction
     }
 
     /**
-     * 下書きを送信済みにして、公開ページを開ける状態にする。
-     *
      * @return array{Invoice, bool}
      */
     private function publish(Invoice $invoice): array

@@ -50,9 +50,6 @@ class InvoicePaymentStatusSynchronizer
         return $invoice;
     }
 
-    /**
-     * Paymentが、更新対象のInvoiceと正しく対応しているか確認する。
-     */
     private function assertPaymentMatchesInvoice(
         Payment $payment,
         Invoice $invoice
@@ -94,9 +91,6 @@ class InvoicePaymentStatusSynchronizer
         }
     }
 
-    /**
-     * nullableな外部キーを比較しやすい形へ統一する。
-     */
     private function normalizeNullableId(mixed $value): ?int
     {
         return $value === null ? null : (int) $value;

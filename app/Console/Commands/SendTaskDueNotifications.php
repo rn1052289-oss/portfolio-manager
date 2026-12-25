@@ -13,8 +13,6 @@ use Throwable;
 class SendTaskDueNotifications extends Command
 {
     /**
-     * コマンド名とオプションです。
-     *
      * @var string
      */
     protected $signature = 'tasks:send-due-notifications
@@ -22,15 +20,10 @@ class SendTaskDueNotifications extends Command
         {--dry-run : メール送信・通知履歴登録を行わず対象だけ確認する}';
 
     /**
-     * コマンドの説明です。
-     *
      * @var string
      */
     protected $description = '期限が近い未完了タスクを案件所有者へメール通知します';
 
-    /**
-     * コマンドを実行します。
-     */
     public function handle(
         TaskDueNotificationService $service
     ): int {
@@ -63,9 +56,6 @@ class SendTaskDueNotifications extends Command
         }
     }
 
-    /**
-     * メールを送らず、通知対象だけを表示します。
-     */
     private function runDryRun(
         TaskDueNotificationService $service,
         ?string $referenceDate
@@ -113,9 +103,6 @@ class SendTaskDueNotifications extends Command
         return self::SUCCESS;
     }
 
-    /**
-     * 通知メールを実際に送信します。
-     */
     private function runNotificationSend(
         TaskDueNotificationService $service,
         ?string $referenceDate
@@ -211,9 +198,6 @@ class SendTaskDueNotifications extends Command
         return self::SUCCESS;
     }
 
-    /**
-     * --dateオプションを検証します。
-     */
     private function validateDateOption(): string|false|null
     {
         $dateOption = $this->option('date');
@@ -263,9 +247,6 @@ class SendTaskDueNotifications extends Command
         return $dateOption;
     }
 
-    /**
-     * 表示用の基準日を返します。
-     */
     private function resolvedReferenceDate(
         ?string $referenceDate
     ): string {
@@ -279,8 +260,6 @@ class SendTaskDueNotifications extends Command
     }
 
     /**
-     * ドライラン結果の表データを作成します。
-     *
      * @param Collection<int, array{
      *     task: Task,
      *     notification_type: string
@@ -310,9 +289,6 @@ class SendTaskDueNotifications extends Command
             ->all();
     }
 
-    /**
-     * 通知種別を表示用の日本語へ変換します。
-     */
     private function notificationTypeLabel(
         string $notificationType
     ): string {

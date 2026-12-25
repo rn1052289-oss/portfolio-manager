@@ -5,9 +5,6 @@ if (paymentForm instanceof HTMLFormElement) {
 }
 
 /**
- * Stripe.jsとPayment Elementを初期化し、
- * 入力された支払い情報をStripeへ送信する。
- *
  * @param {HTMLFormElement} form
  * @returns {Promise<void>}
  */
@@ -57,9 +54,6 @@ async function initializeStripeCheckout(form) {
     }
 
     try {
-        /*
-         * 決済画面でのみStripe.jsを遅延読み込みする。
-         */
         const { loadStripe } = await import('@stripe/stripe-js');
 
         /*
@@ -77,10 +71,6 @@ async function initializeStripeCheckout(form) {
             theme: 'stripe',
         };
 
-        /*
-         * Payment Elementの作成と決済確定の両方で使う
-         * Elementsインスタンスを保持する。
-         */
         const elements = stripe.elements({
             clientSecret,
             appearance,
@@ -140,16 +130,10 @@ async function initializeStripeCheckout(form) {
             );
         });
 
-        /*
-         * Stripeが管理する決済入力欄を表示する。
-         */
         paymentElement.mount(paymentElementContainer);
 
         form.dataset.stripeInitialized = 'true';
 
-        /*
-         * 支払いボタンが押されたときの決済確定処理。
-         */
         form.addEventListener('submit', async (event) => {
             event.preventDefault();
 
@@ -308,8 +292,6 @@ function isSameOriginReturnUrl(returnUrl) {
 }
 
 /**
- * 決済送信中のフォーム表示を切り替える。
- *
  * @param {HTMLFormElement} form
  * @param {HTMLButtonElement} submitButton
  * @param {HTMLElement} submitText
@@ -342,8 +324,6 @@ function setPaymentSubmitting(
 }
 
 /**
- * 支払いボタンの有効・無効を切り替える。
- *
  * @param {Element|null} submitButton
  * @param {boolean} enabled
  */
@@ -360,8 +340,6 @@ function setSubmitButtonEnabled(submitButton, enabled) {
 }
 
 /**
- * 初期化状態の文言を更新する。
- *
  * @param {Element|null} initializationStatus
  * @param {string} message
  */
@@ -372,8 +350,6 @@ function setInitializationStatus(initializationStatus, message) {
 }
 
 /**
- * 決済フォームのメッセージを表示する。
- *
  * @param {Element|null} paymentMessage
  * @param {string} message
  */
@@ -387,8 +363,6 @@ function showPaymentMessage(paymentMessage, message) {
 }
 
 /**
- * 決済フォームのメッセージを非表示にする。
- *
  * @param {Element|null} paymentMessage
  */
 function hidePaymentMessage(paymentMessage) {
@@ -401,9 +375,6 @@ function hidePaymentMessage(paymentMessage) {
 }
 
 /**
- * Stripeから返されたエラーを、
- * ユーザー向けメッセージへ変換して表示する。
- *
  * @param {Element|null} paymentMessage
  * @param {unknown} error
  */
@@ -443,9 +414,6 @@ function stripeErrorMessage(error) {
 }
 
 /**
- * Stripe.jsまたはPayment Elementの初期化エラーを、
- * 安全な文言で表示する。
- *
  * @param {Element|null} paymentMessage
  * @param {Element|null} initializationStatus
  * @param {Element|null} submitButton

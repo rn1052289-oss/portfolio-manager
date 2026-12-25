@@ -1,4 +1,3 @@
-{{-- 基本情報 --}}
 <section
     class="customer-form-section"
     aria-labelledby="customer-basic-information-title"
@@ -70,7 +69,6 @@
     </div>
 </section>
 
-{{-- 連絡先 --}}
 <section
     class="customer-form-section"
     aria-labelledby="customer-contact-information-title"
@@ -139,7 +137,6 @@
     </div>
 </section>
 
-{{-- 住所 --}}
 <section
     class="customer-form-section"
     aria-labelledby="customer-address-information-title"
@@ -206,7 +203,6 @@
     </div>
 </section>
 
-{{-- メモ --}}
 <section
     class="customer-form-section"
     aria-labelledby="customer-memo-information-title"

@@ -1,6 +1,4 @@
-/* ==============================
-   Admin Layout Base
-============================== */
+/* Admin Layout Base */
 
 body {
     margin: 0;
@@ -29,9 +27,7 @@ body {
     padding: 40px;
 }
 
-/* ==============================
-   Sidebar
-============================== */
+/* Sidebar */
 
 .admin-sidebar {
     position: sticky;
@@ -244,9 +240,7 @@ body {
     border-top: 1px solid #dbe3ef;
 }
 
-/* ==============================
-   Header
-============================== */
+/* Header */
 
 .admin-header {
     position: sticky;
@@ -306,9 +300,7 @@ body {
     gap: 12px;
 }
 
-/* ==============================
-   Header User
-============================== */
+/* Header User */
 
 .admin-user {
     display: flex;
@@ -358,9 +350,7 @@ body {
     line-height: 1.2;
 }
 
-/* ==============================
-   Desktop Logout
-============================== */
+/* Desktop Logout */
 
 .admin-logout {
     margin: 0;
@@ -404,17 +394,13 @@ body {
     outline-offset: 2px;
 }
 
-/* ==============================
-   Mobile Topbar
-============================== */
+/* Mobile Topbar */
 
 .mobile-topbar {
     display: none;
 }
 
-/* ==============================
-   Mobile User Menu
-============================== */
+/* Mobile User Menu */
 
 .mobile-user-menu {
     position: relative;
@@ -624,17 +610,13 @@ body {
     height: 17px;
 }
 
-/* ==============================
-   Mobile Bottom Navigation
-============================== */
+/* Mobile Bottom Navigation */
 
 .mobile-bottom-nav {
     display: none;
 }
 
-/* ==============================
-   Responsive
-============================== */
+/* Responsive */
 
 @media (max-width: 1180px) and (min-width: 769px) {
     .admin-sidebar {
@@ -931,9 +913,7 @@ body {
     }
 }
 
-/* ==============================
-   Reduced Motion
-============================== */
+/* Reduced Motion */
 
 @media (prefers-reduced-motion: reduce) {
     .admin-sidebar__link,

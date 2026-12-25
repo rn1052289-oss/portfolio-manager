@@ -17,9 +17,6 @@ class Project extends Model
 {
     use HasFactory;
 
-    /**
-     * 案件優先度です。
-     */
     public const PRIORITY_LOW = 'low';
 
     public const PRIORITY_MEDIUM = 'medium';
@@ -27,8 +24,6 @@ class Project extends Model
     public const PRIORITY_HIGH = 'high';
 
     /**
-     * 使用可能な案件優先度です。
-     *
      * @var array<int, string>
      */
     public const PRIORITIES = [
@@ -66,8 +61,6 @@ class Project extends Model
     ];
 
     /**
-     * 属性を変換する設定です。
-     *
      * @var array<string, string>
      */
     protected $casts = [
@@ -75,66 +68,42 @@ class Project extends Model
         'deadline' => 'date',
     ];
 
-    /**
-     * 一覧やCSVに表示する案件番号。
-     */
     public function code(): string
     {
         return sprintf('PRJ-%04d', $this->id);
     }
 
-    /**
-     * 案件を所有するユーザーです。
-     */
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
     }
 
-    /**
-     * 案件に紐づく顧客です。
-     */
     public function customer(): BelongsTo
     {
         return $this->belongsTo(Customer::class);
     }
 
-    /**
-     * 案件に紐づくカテゴリです。
-     */
     public function category(): BelongsTo
     {
         return $this->belongsTo(Category::class);
     }
 
-    /**
-     * 案件に紐づくタグ一覧です。
-     */
     public function tags(): BelongsToMany
     {
         return $this->belongsToMany(Tag::class)
             ->withTimestamps();
     }
 
-    /**
-     * 案件に紐づくタスク一覧です。
-     */
     public function tasks(): HasMany
     {
         return $this->hasMany(Task::class);
     }
 
-    /**
-     * 案件に紐づく決済履歴一覧です。
-     */
     public function payments(): HasMany
     {
         return $this->hasMany(Payment::class);
     }
 
-    /**
-     * 案件に紐づく請求書一覧です。
-     */
     public function invoices(): HasMany
     {
         return $this->hasMany(Invoice::class);

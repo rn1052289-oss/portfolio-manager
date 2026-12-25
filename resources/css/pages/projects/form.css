@@ -1,6 +1,4 @@
-/* ==============================
-   Form Common
-============================== */
+/* Form Common */
 
 .form-grid {
     display: grid;
@@ -117,9 +115,7 @@
     line-height: 1.6;
 }
 
-/* ==============================
-   Project Create / Edit
-============================== */
+/* Project Create / Edit */
 
 .project-editor-form {
     display: flex;
@@ -180,9 +176,7 @@
     margin-top: 8px;
 }
 
-/* ==============================
-   Project Image Upload
-============================== */
+/* Project Image Upload */
 
 .project-image-upload {
     display: flex;
@@ -296,9 +290,7 @@
     transform: translateY(1px);
 }
 
-/* ==============================
-   Category / Tag Select
-============================== */
+/* Category / Tag Select */
 
 .form-field--tags {
     margin-top: 24px;
@@ -437,9 +429,7 @@
     line-height: 1.7;
 }
 
-/* ==============================
-   Project Editor Guide
-============================== */
+/* Project Editor Guide */
 
 @media (max-width: 900px) {
     .project-image-upload {

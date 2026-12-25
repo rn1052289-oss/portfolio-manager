@@ -12,15 +12,11 @@ use Illuminate\Database\Eloquent\Factories\Factory;
 class ProjectFactory extends Factory
 {
     /**
-     * Factoryが対応するModelです。
-     *
      * @var class-string<Project>
      */
     protected $model = Project::class;
 
     /**
-     * 案件の初期テストデータを定義します。
-     *
      * @return array<string, mixed>
      */
     public function definition(): array

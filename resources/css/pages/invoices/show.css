@@ -1,6 +1,4 @@
-/* ========================================
-   Invoice Detail
-======================================== */
+/* Invoice Detail */
 
 .invoice-detail-page {
     display: grid;
@@ -11,9 +9,7 @@
     margin: 0 auto;
 }
 
-/* ========================================
-   Page Actions
-======================================== */
+/* Page Actions */
 
 .invoice-page-actions {
     display: flex;
@@ -30,9 +26,7 @@
     white-space: nowrap;
 }
 
-/* ========================================
-   Breadcrumb
-======================================== */
+/* Breadcrumb */
 
 .invoice-breadcrumb__list {
     display: flex;
@@ -73,9 +67,7 @@
     font-weight: 600;
 }
 
-/* ========================================
-   Flash
-======================================== */
+/* Flash */
 
 .invoice-detail-flash {
     padding: 13px 15px;
@@ -102,9 +94,7 @@
     color: #b91c1c;
 }
 
-/* ========================================
-   Overview
-======================================== */
+/* Overview */
 
 .invoice-overview {
     display: grid;
@@ -239,9 +229,7 @@
     font-weight: 600;
 }
 
-/* ========================================
-   Status
-======================================== */
+/* Status */
 
 .invoice-detail-status {
     display: inline-flex;
@@ -302,9 +290,7 @@
     background: #94a3b8;
 }
 
-/* ========================================
-   Main Layout
-======================================== */
+/* Main Layout */
 
 .invoice-detail-layout {
     display: grid;
@@ -325,9 +311,7 @@
     min-width: 0;
 }
 
-/* ========================================
-   Main Sections
-======================================== */
+/* Main Sections */
 
 .invoice-section {
     overflow: hidden;
@@ -389,9 +373,7 @@
     padding: 6px 22px 20px;
 }
 
-/* ========================================
-   Definitions
-======================================== */
+/* Definitions */
 
 .invoice-definition {
     margin: 0;
@@ -439,9 +421,7 @@
     gap: 2px;
 }
 
-/* ========================================
-   Links / Empty
-======================================== */
+/* Links / Empty */
 
 .invoice-detail-link {
     color: #2563eb;
@@ -462,9 +442,7 @@
     font-weight: 500;
 }
 
-/* ========================================
-   Snapshot Note
-======================================== */
+/* Snapshot Note */
 
 .invoice-snapshot-note {
     margin: 14px 0 0;
@@ -481,9 +459,7 @@
     line-height: 1.7;
 }
 
-/* ========================================
-   Side Sections
-======================================== */
+/* Side Sections */
 
 .invoice-side-section {
     overflow: hidden;
@@ -509,9 +485,7 @@
     font-weight: 700;
 }
 
-/* ========================================
-   Amount List
-======================================== */
+/* Amount List */
 
 .invoice-amount-list {
     margin: 0;
@@ -568,9 +542,7 @@
     font-weight: 800;
 }
 
-/* ========================================
-   Side Lists
-======================================== */
+/* Side Lists */
 
 .invoice-side-list {
     margin: 0;
@@ -617,9 +589,7 @@
     overflow-wrap: anywhere;
 }
 
-/* ========================================
-   Related Links
-======================================== */
+/* Related Links */
 
 .invoice-related-links {
     display: grid;
@@ -654,9 +624,7 @@
     text-underline-offset: 3px;
 }
 
-/* ========================================
-   Related / Management Subsection
-======================================== */
+/* Related / Management Subsection */
 
 .invoice-side-section__subsection {
     margin: 0 18px;
@@ -680,9 +648,7 @@
     padding-left: 0;
 }
 
-/* ========================================
-   入金の記録
-======================================== */
+/* 入金の記録 */
 
 .invoice-status-section {
     padding: 18px;
@@ -730,9 +696,7 @@
     font: inherit;
 }
 
-/* ========================================
-   Delete
-======================================== */
+/* Delete */
 
 .invoice-delete-section {
     padding: 18px;
@@ -786,9 +750,7 @@
     background: #fef2f2;
 }
 
-/* ========================================
-   Focus
-======================================== */
+/* Focus */
 
 .invoice-detail-link:focus-visible,
 .invoice-breadcrumb__link:focus-visible,
@@ -799,9 +761,7 @@
     outline-offset: 3px;
 }
 
-/* ========================================
-   Responsive - Tablet
-======================================== */
+/* Responsive - Tablet */
 
 @media (max-width: 1100px) {
     .invoice-detail-layout {
@@ -818,9 +778,7 @@
     }
 }
 
-/* ========================================
-   Responsive - Mobile
-======================================== */
+/* Responsive - Mobile */
 
 @media (max-width: 768px) {
     .invoice-page-actions {
@@ -914,9 +872,7 @@
     }
 }
 
-/* ========================================
-   Reduced Motion
-======================================== */
+/* Reduced Motion */
 
 @media (prefers-reduced-motion: reduce) {
     .invoice-detail-link,

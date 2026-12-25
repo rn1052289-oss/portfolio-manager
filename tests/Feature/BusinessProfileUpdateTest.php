@@ -12,9 +12,6 @@ final class BusinessProfileUpdateTest extends TestCase
 {
     use RefreshDatabase;
 
-    /**
-     * 未ログインユーザーは事業者プロフィールを更新できません。
-     */
     public function test_guest_cannot_update_business_profile(): void
     {
         $response = $this->put(
@@ -27,9 +24,6 @@ final class BusinessProfileUpdateTest extends TestCase
         $this->assertDatabaseCount('business_profiles', 0);
     }
 
-    /**
-     * ログインユーザーは事業者プロフィールを初回保存できます。
-     */
     public function test_authenticated_user_can_create_business_profile(): void
     {
         $user = User::factory()->create();
@@ -39,9 +33,6 @@ final class BusinessProfileUpdateTest extends TestCase
             ->put(
                 route('profile.business-profile.update'),
                 $this->validPayload([
-                    /*
-                     * FormRequestによる正規化も同時に確認します。
-                     */
                     'invoice_registration_number' => ' t 1234-5678-9012-3 ',
                     'bank_account_number' => ' 123-4567 ',
                 ])
@@ -150,9 +141,6 @@ final class BusinessProfileUpdateTest extends TestCase
         );
     }
 
-    /**
-     * 更新処理は他ユーザーの事業者プロフィールへ影響しません。
-     */
     public function test_user_cannot_update_another_users_business_profile(): void
     {
         $user = User::factory()->create();
@@ -202,9 +190,6 @@ final class BusinessProfileUpdateTest extends TestCase
         );
     }
 
-    /**
-     * 不正な入力は専用のエラーバッグへ返されます。
-     */
     public function test_invalid_business_profile_data_is_rejected(): void
     {
         $user = User::factory()->create();
@@ -256,8 +241,6 @@ final class BusinessProfileUpdateTest extends TestCase
     }
 
     /**
-     * 正常な事業者プロフィール入力を返します。
-     *
      * @param  array<string, string|null>  $overrides
      * @return array<string, string|null>
      */

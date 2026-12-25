@@ -47,9 +47,6 @@ final class BusinessProfile extends Model
         'bank_account_number' => 'encrypted',
     ];
 
-    /**
-     * この事業者プロフィールを所有するユーザーです。
-     */
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);

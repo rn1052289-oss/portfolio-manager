@@ -16,9 +16,6 @@ final class InvoiceDestroyTest extends TestCase
 {
     use RefreshDatabase;
 
-    /**
-     * 未ログインユーザーは請求書を削除できません。
-     */
     public function test_guest_cannot_delete_invoice(): void
     {
         $invoice = Invoice::factory()->create();
@@ -34,9 +31,6 @@ final class InvoiceDestroyTest extends TestCase
         ]);
     }
 
-    /**
-     * 所有者は決済履歴のない下書きを削除できます。
-     */
     public function test_owner_can_delete_draft_invoice_without_payments(): void
     {
         $user = User::factory()->create();
@@ -63,9 +57,6 @@ final class InvoiceDestroyTest extends TestCase
         ]);
     }
 
-    /**
-     * 他ユーザーの請求書は削除できません。
-     */
     public function test_user_cannot_delete_another_users_invoice(): void
     {
         $owner = User::factory()->create();
@@ -89,9 +80,6 @@ final class InvoiceDestroyTest extends TestCase
         ]);
     }
 
-    /**
-     * 下書き以外の請求書は削除できません。
-     */
     public function test_non_draft_invoices_cannot_be_deleted(): void
     {
         $user = User::factory()->create();
@@ -123,9 +111,6 @@ final class InvoiceDestroyTest extends TestCase
         }
     }
 
-    /**
-     * 決済履歴が紐づく下書きは削除できません。
-     */
     public function test_draft_invoice_with_payment_cannot_be_deleted(): void
     {
         $user = User::factory()->create();
@@ -188,9 +173,6 @@ final class InvoiceDestroyTest extends TestCase
         ]);
     }
 
-    /**
-     * 存在しない請求書IDは404になります。
-     */
     public function test_missing_invoice_returns_not_found(): void
     {
         $user = User::factory()->create();

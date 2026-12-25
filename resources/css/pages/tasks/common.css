@@ -1,6 +1,4 @@
-/* ==============================
-   Related Project Card
-============================== */
+/* Related Project Card */
 
 .task-project-card {
     display: flex;
@@ -61,9 +59,7 @@
     overflow-wrap: anywhere;
 }
 
-/* ==============================
-   Project Card Actions
-============================== */
+/* Project Card Actions */
 
 .task-project-card__actions {
     display: flex;
@@ -78,9 +74,7 @@
     white-space: nowrap;
 }
 
-/* ==============================
-   Add Task Button
-============================== */
+/* Add Task Button */
 
 .task-add-button {
     display: inline-flex;
@@ -119,9 +113,7 @@
     outline-offset: 3px;
 }
 
-/* ==============================
-   Shared Responsive
-============================== */
+/* Shared Responsive */
 
 @media (max-width: 960px) {
     .task-project-card {

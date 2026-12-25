@@ -8,8 +8,6 @@ use Illuminate\Database\Eloquent\Builder;
 class ProjectSearchService
 {
     /**
-     * 検索で許可する案件ステータスです。
-     *
      * @var array<int, string>
      */
     private const ALLOWED_STATUSES = [
@@ -20,8 +18,6 @@ class ProjectSearchService
     ];
 
     /**
-     * 検索で許可する並び順です。
-     *
      * @var array<int, string>
      */
     private const ALLOWED_SORTS = [
@@ -76,9 +72,6 @@ class ProjectSearchService
         return $query;
     }
 
-    /**
-     * 案件名・クライアント名のキーワード検索を適用します。
-     */
     private function applyKeywordFilter(
         Builder $query,
         mixed $keyword
@@ -209,11 +202,6 @@ class ProjectSearchService
         $query->where('status', $status);
     }
 
-    /**
-     * 並び順を適用します。
-     *
-     * 許可されていない値の場合は、新しい順を使用します。
-     */
     private function applySort(
         Builder $query,
         mixed $sort
@@ -260,9 +248,6 @@ class ProjectSearchService
         };
     }
 
-    /**
-     * GETパラメータに絞り込み値が入っているか判定します。
-     */
     private function hasFilterValue(mixed $value): bool
     {
         return $value !== null && $value !== '';

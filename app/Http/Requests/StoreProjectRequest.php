@@ -11,17 +11,12 @@ class StoreProjectRequest extends FormRequest
     /** 保存先のunsigned int列に収まる、区切りのよい上限。 */
     private const MAX_BUDGET = 4_000_000_000;
 
-    /**
-     * このリクエストを実行できるユーザーかを判定します。
-     */
     public function authorize(): bool
     {
         return $this->user() !== null;
     }
 
     /**
-     * 案件登録時のバリデーションルールです。
-     *
      * @return array<string, mixed>
      */
     public function rules(): array
@@ -75,8 +70,6 @@ class StoreProjectRequest extends FormRequest
     }
 
     /**
-     * バリデーションエラー時に表示する項目名です。
-     *
      * @return array<string, string>
      */
     public function attributes(): array
@@ -97,8 +90,6 @@ class StoreProjectRequest extends FormRequest
     }
 
     /**
-     * 独自のエラーメッセージです。
-     *
      * @return array<string, string>
      */
     public function messages(): array

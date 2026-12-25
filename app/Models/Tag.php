@@ -16,17 +16,11 @@ class Tag extends Model
         'name',
     ];
 
-    /**
-     * このタグを所有しているユーザー
-     */
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
     }
 
-    /**
-     * このタグが紐づいている案件一覧
-     */
     public function projects(): BelongsToMany
     {
         return $this->belongsToMany(Project::class)->withTimestamps();

@@ -9,19 +9,10 @@ use RuntimeException;
 
 class ProjectImageService
 {
-    /**
-     * 案件画像を保存するdisk。
-     */
     private const DISK = 'public';
 
-    /**
-     * public disk内の案件画像保存ディレクトリ。
-     */
     private const DIRECTORY = 'projects/covers';
 
-    /**
-     * 案件の代表画像を保存し、DB保存用の相対パスを返す。
-     */
     public function store(UploadedFile $image): string
     {
         $path = $image->store(
@@ -38,12 +29,6 @@ class ProjectImageService
         return $path;
     }
 
-    /**
-     * 管理対象の案件画像を削除する。
-     *
-     * 新規登録失敗時のcleanup、
-     * 将来の画像差し替え・案件削除でも再利用する。
-     */
     public function delete(?string $path): bool
     {
         if ($path === null || $path === '') {

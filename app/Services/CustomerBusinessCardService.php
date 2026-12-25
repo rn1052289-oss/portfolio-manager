@@ -9,19 +9,10 @@ use RuntimeException;
 
 class CustomerBusinessCardService
 {
-    /**
-     * 名刺画像を保存するdiskです。
-     */
     private const DISK = 'public';
 
-    /**
-     * public disk内の名刺画像保存先です。
-     */
     private const DIRECTORY = 'customers/business-cards';
 
-    /**
-     * 名刺画像を保存し、DB保存用の相対パスを返します。
-     */
     public function store(UploadedFile $image): string
     {
         $path = $image->store(
@@ -38,9 +29,6 @@ class CustomerBusinessCardService
         return $path;
     }
 
-    /**
-     * 管理対象の名刺画像を削除します。
-     */
     public function delete(?string $path): bool
     {
         if ($path === null || $path === '') {
@@ -85,10 +73,6 @@ class CustomerBusinessCardService
     }
 
     /**
-     * 複数の名刺画像を削除します。
-     *
-     * DB登録失敗時のcleanupなどで使用します。
-     *
      * @param  array<int, string|null>  $paths
      */
     public function deleteMany(array $paths): void
@@ -105,9 +89,6 @@ class CustomerBusinessCardService
         }
     }
 
-    /**
-     * CustomerBusinessCardServiceが管理するパスか確認します。
-     */
     private function isManagedPath(string $path): bool
     {
         return preg_match(

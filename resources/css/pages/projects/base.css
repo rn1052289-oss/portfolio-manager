@@ -1,6 +1,4 @@
-/* ==============================
-   Projects Page Common
-============================== */
+/* Projects Page Common */
 
 .page-section {
     width: 100%;
@@ -54,9 +52,7 @@
     color: #1d4ed8;
 }
 
-/* ==============================
-   Buttons
-============================== */
+/* Buttons */
 
 .button {
     display: inline-flex;
@@ -109,9 +105,7 @@
     opacity: 0.85;
 }
 
-/* ==============================
-   Status Badge
-============================== */
+/* Status Badge */
 
 .status-badge {
     display: inline-flex;

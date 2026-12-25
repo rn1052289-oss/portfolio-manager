@@ -16,7 +16,6 @@
     <section class="page-section project-show-page">
         <div class="project-show-layout">
             <div class="project-show-main">
-                {{-- 案件基本情報 --}}
                 <article class="project-hero-card">
                     <div class="project-hero-card__header">
                         <div>
@@ -101,7 +100,6 @@
                     </div>
                 </article>
 
-                {{-- 案件概要 --}}
                 <section class="project-panel">
                     <div class="project-panel__header">
                         <h2>
@@ -120,7 +118,6 @@
                     @endif
                 </section>
 
-                {{-- タスク概要 --}}
                 <section class="project-panel project-task-summary">
                     <div class="project-panel__header">
                         <h2>
@@ -204,7 +201,6 @@
                     @endcan
                 </section>
 
-                {{-- 関連タスク一覧 --}}
                 <section class="project-panel project-related-tasks">
                     <div class="project-panel__header">
                         <h2>
@@ -303,9 +299,7 @@
                 </section>
             </div>
 
-            {{-- 右サイド --}}
             <aside class="project-show-side">
-                {{-- 案件イメージ --}}
                 <section class="project-side-card">
                     <h2 class="project-side-card__title">
                         案件イメージ
@@ -318,7 +312,6 @@
                     </p>
                 </section>
 
-                {{-- カテゴリ --}}
                 <section class="project-side-card">
                     <h2 class="project-side-card__title">
                         カテゴリ
@@ -341,7 +334,6 @@
                     @endif
                 </section>
 
-                {{-- タグ --}}
                 <section class="project-side-card">
                     <h2 class="project-side-card__title">
                         タグ
@@ -366,7 +358,6 @@
                     @endif
                 </section>
 
-                {{-- 主要情報 --}}
                 <section class="project-side-card">
                     <h2 class="project-side-card__title">
                         主要情報

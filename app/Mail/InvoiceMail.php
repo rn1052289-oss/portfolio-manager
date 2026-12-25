@@ -17,9 +17,6 @@ final class InvoiceMail extends Mailable
     use Queueable;
     use SerializesModels;
 
-    /**
-     * 請求書PDFを保存しているFilesystemディスクです。
-     */
     private const PDF_DISK = 'local';
 
     public function __construct(
@@ -31,9 +28,6 @@ final class InvoiceMail extends Mailable
         public readonly ?string $paymentUrl
     ) {}
 
-    /**
-     * メールの件名を設定します。
-     */
     public function envelope(): Envelope
     {
         return new Envelope(
@@ -41,9 +35,6 @@ final class InvoiceMail extends Mailable
         );
     }
 
-    /**
-     * HTMLメールとテキストメールに使用するBladeを設定します。
-     */
     public function content(): Content
     {
         return new Content(
@@ -58,8 +49,6 @@ final class InvoiceMail extends Mailable
     }
 
     /**
-     * 非公開Storageに保存した請求書PDFを添付します。
-     *
      * @return array<int, Attachment>
      */
     public function attachments(): array

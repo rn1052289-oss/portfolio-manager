@@ -15,9 +15,6 @@ final class BusinessProfileTest extends TestCase
 {
     use RefreshDatabase;
 
-    /**
-     * ユーザーのリレーションから事業者プロフィールを作成できます。
-     */
     public function test_user_can_create_business_profile_through_relationship(): void
     {
         $user = User::factory()->create();
@@ -44,9 +41,6 @@ final class BusinessProfileTest extends TestCase
         );
     }
 
-    /**
-     * 事業者プロフィールから所有ユーザーを取得できます。
-     */
     public function test_business_profile_belongs_to_user(): void
     {
         $user = User::factory()->create();
@@ -79,19 +73,12 @@ final class BusinessProfileTest extends TestCase
         $this->assertNotNull($storedValue);
         $this->assertNotSame('1234567', $storedValue);
 
-        /*
-         * Model経由で取得すると、
-         * encrypted castによって復号された値を取得できます。
-         */
         $this->assertSame(
             '1234567',
             $profile->fresh()->bank_account_number
         );
     }
 
-    /**
-     * 1ユーザーに複数の事業者プロフィールは登録できません。
-     */
     public function test_user_cannot_have_multiple_business_profiles(): void
     {
         $user = User::factory()->create();
@@ -102,19 +89,12 @@ final class BusinessProfileTest extends TestCase
 
         $this->expectException(QueryException::class);
 
-        /*
-         * business_profiles.user_idのunique制約により、
-         * 同じユーザーの2件目はDBで拒否されます。
-         */
         BusinessProfile::query()->forceCreate([
             'user_id' => $user->id,
             'business_name' => '2件目の事業者情報',
         ]);
     }
 
-    /**
-     * ユーザー削除時に事業者プロフィールも削除されます。
-     */
     public function test_business_profile_is_deleted_when_user_is_deleted(): void
     {
         $user = User::factory()->create();

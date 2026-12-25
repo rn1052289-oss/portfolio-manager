@@ -8,9 +8,6 @@ use Illuminate\Validation\Rule;
 
 class StoreCustomerRequest extends FormRequest
 {
-    /**
-     * 顧客を登録できるユーザーか判定します。
-     */
     public function authorize(): bool
     {
         return $this->user()?->can(
@@ -20,8 +17,6 @@ class StoreCustomerRequest extends FormRequest
     }
 
     /**
-     * 顧客登録時のバリデーションルールです。
-     *
      * @return array<string, mixed>
      */
     public function rules(): array
@@ -89,8 +84,6 @@ class StoreCustomerRequest extends FormRequest
     }
 
     /**
-     * エラー表示に使用する項目名です。
-     *
      * @return array<string, string>
      */
     public function attributes(): array
@@ -109,8 +102,6 @@ class StoreCustomerRequest extends FormRequest
     }
 
     /**
-     * 独自のエラーメッセージです。
-     *
      * @return array<string, string>
      */
     public function messages(): array

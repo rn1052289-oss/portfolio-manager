@@ -18,9 +18,6 @@ use Throwable;
 
 final class InvoiceMailController extends Controller
 {
-    /**
-     * 請求書メールの送信画面を表示します。
-     */
     public function create(
         Invoice $invoice,
         InvoicePdfService $invoicePdfService
@@ -45,9 +42,6 @@ final class InvoiceMailController extends Controller
         ]);
     }
 
-    /**
-     * 請求書PDFを添付してメールを送信します。
-     */
     public function store(
         SendInvoiceRequest $request,
         Invoice $invoice,
@@ -81,9 +75,6 @@ final class InvoiceMailController extends Controller
         return back()->withInput()->withErrors(['mail' => $message]);
     }
 
-    /**
-     * メール件名の初期値を作成します。
-     */
     private function defaultSubject(Invoice $invoice): string
     {
         return sprintf(
@@ -93,9 +84,6 @@ final class InvoiceMailController extends Controller
         );
     }
 
-    /**
-     * メール本文の初期値を作成します。
-     */
     private function defaultMessageBody(Invoice $invoice): string
     {
         $dueDate = $invoice->due_date?->format('Y年n月j日')
@@ -118,8 +106,6 @@ final class InvoiceMailController extends Controller
     }
 
     /**
-     * PDF生成に必要な情報不足を案内します。
-     *
      * @param  array<int, string>  $missingFields
      */
     private function redirectWithMissingFields(

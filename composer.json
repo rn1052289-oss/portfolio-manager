@@ -1,8 +1,7 @@
 {
-    "name": "laravel/laravel",
+    "name": "rn1052289-oss/portfolio-manager",
     "type": "project",
-    "description": "The skeleton application for the Laravel framework.",
-    "keywords": ["laravel", "framework"],
+    "description": "フリーランス・小規模事業者向けの業務管理アプリ ClientWork Manager",
     "license": "MIT",
     "require": {
         "php": "^8.1",

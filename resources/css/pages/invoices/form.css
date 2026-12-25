@@ -1,6 +1,4 @@
-/* ========================================
-   Invoice Form
-======================================== */
+/* Invoice Form */
 
 .invoice-form {
     display: grid;
@@ -9,9 +7,7 @@
     min-width: 0;
 }
 
-/* ========================================
-   Form Section
-======================================== */
+/* Form Section */
 
 .invoice-form__section {
     padding: 28px;
@@ -58,9 +54,7 @@
     line-height: 1.7;
 }
 
-/* ========================================
-   Grid
-======================================== */
+/* Grid */
 
 .invoice-form__grid {
     display: grid;
@@ -75,9 +69,7 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
-/* ========================================
-   Field
-======================================== */
+/* Field */
 
 .invoice-form__field {
     min-width: 0;
@@ -177,9 +169,7 @@
     line-height: 1.6;
 }
 
-/* ========================================
-   Select
-======================================== */
+/* Select */
 
 select.invoice-form__control {
     padding-right: 38px;
@@ -203,9 +193,7 @@ select.invoice-form__control:disabled {
     cursor: not-allowed;
 }
 
-/* ========================================
-   Money Input
-======================================== */
+/* Money Input */
 
 .invoice-form__money-control {
     position: relative;
@@ -239,9 +227,7 @@ select.invoice-form__control:disabled {
     appearance: none;
 }
 
-/* ========================================
-   Validation Summary
-======================================== */
+/* Validation Summary */
 
 .invoice-form-errors {
     padding: 18px 20px;
@@ -266,9 +252,7 @@ select.invoice-form__control:disabled {
     line-height: 1.6;
 }
 
-/* ========================================
-   Notice
-======================================== */
+/* Notice */
 
 .invoice-form__notice {
     padding: 20px 22px;
@@ -294,9 +278,7 @@ select.invoice-form__control:disabled {
     line-height: 1.75;
 }
 
-/* ========================================
-   Actions
-======================================== */
+/* Actions */
 
 .invoice-form__actions {
     display: flex;
@@ -324,9 +306,7 @@ select.invoice-form__control:disabled {
     opacity: 1;
 }
 
-/* ========================================
-   Responsive
-======================================== */
+/* Responsive */
 
 @media (max-width: 900px) {
     .invoice-form__grid--three-columns {
@@ -397,9 +377,7 @@ select.invoice-form__control:disabled {
     }
 }
 
-/* ========================================
-   Reduced Motion
-======================================== */
+/* Reduced Motion */
 
 @media (prefers-reduced-motion: reduce) {
     .invoice-form__control {

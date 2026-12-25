@@ -15,9 +15,6 @@ final class InvoiceShowTest extends TestCase
 {
     use RefreshDatabase;
 
-    /**
-     * 未ログインユーザーは請求書詳細を表示できません。
-     */
     public function test_guest_is_redirected_from_invoice_show_page(): void
     {
         $invoice = Invoice::factory()->create();
@@ -31,9 +28,6 @@ final class InvoiceShowTest extends TestCase
         );
     }
 
-    /**
-     * 所有者は請求書詳細を表示できます。
-     */
     public function test_owner_can_view_invoice_show_page(): void
     {
         $user = User::factory()->create();
@@ -87,9 +81,6 @@ final class InvoiceShowTest extends TestCase
             ->assertSeeText('¥110,000');
     }
 
-    /**
-     * 詳細画面にはパンくずとPDF操作への導線が表示されます。
-     */
     public function test_invoice_show_page_displays_breadcrumb_and_pdf_actions(): void
     {
         $user = User::factory()->create();
@@ -116,33 +107,21 @@ final class InvoiceShowTest extends TestCase
         $response
             ->assertOk()
 
-            /*
-             * パンくずの表示順を確認します。
-             */
             ->assertSeeTextInOrder([
                 '請求書一覧',
                 '請求書詳細',
             ])
 
-            /*
-             * パンくずから請求書一覧へ移動できます。
-             */
             ->assertSee(
                 'href="'.route('invoices.index').'"',
                 false
             )
 
-            /*
-             * 現在のページがパンくずで明示されています。
-             */
             ->assertSee(
                 'aria-current="page"',
                 false
             )
 
-            /*
-             * PDFプレビューへのリンクを確認します。
-             */
             ->assertSeeText('PDFをプレビュー')
             ->assertSee(
                 'href="'.route(
@@ -152,9 +131,6 @@ final class InvoiceShowTest extends TestCase
                 false
             )
 
-            /*
-             * プレビューは新しいタブで開きます。
-             */
             ->assertSee(
                 'target="_blank"',
                 false
@@ -164,9 +140,6 @@ final class InvoiceShowTest extends TestCase
                 false
             )
 
-            /*
-             * PDFダウンロードへのリンクを確認します。
-             */
             ->assertSeeText('PDFをダウンロード')
             ->assertSee(
                 'href="'.route(
@@ -176,17 +149,11 @@ final class InvoiceShowTest extends TestCase
                 false
             )
 
-            /*
-             * 旧来の戻るボタンが残っていないことを確認します。
-             */
             ->assertDontSeeText(
                 '← 請求書一覧へ戻る'
             );
     }
 
-    /**
-     * 他ユーザーは請求書詳細を表示できません。
-     */
     public function test_user_cannot_view_another_users_invoice(): void
     {
         $owner = User::factory()->create();
@@ -215,9 +182,6 @@ final class InvoiceShowTest extends TestCase
         $response->assertForbidden();
     }
 
-    /**
-     * 存在しない請求書IDでは404になります。
-     */
     public function test_invoice_show_page_returns_not_found_for_missing_invoice(): void
     {
         $user = User::factory()->create();
@@ -229,10 +193,6 @@ final class InvoiceShowTest extends TestCase
         $response->assertNotFound();
     }
 
-    /**
-     * 顧客の現在情報ではなく請求書作成時の
-     * スナップショット情報が表示されます。
-     */
     public function test_invoice_show_page_displays_billing_snapshot(): void
     {
         $user = User::factory()->create();

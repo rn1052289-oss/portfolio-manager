@@ -9,9 +9,6 @@ use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class ProjectCsvExportController extends Controller
 {
-    /**
-     * ログインユーザーが所有する案件をCSVでダウンロードします。
-     */
     public function __invoke(
         Request $request,
         ProjectCsvExport $csvExport

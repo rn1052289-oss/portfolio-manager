@@ -26,20 +26,12 @@ class StoreInvoiceRequest extends FormRequest
         'sent_at', 'paid_at', 'canceled_at', 'pdf_path', 'last_sent_to', 'send_count',
     ];
 
-    /**
-     * このリクエストを実行できるユーザーか判定します。
-     *
-     * 請求書作成自体の権限はInvoicePolicyで管理し、
-     * ここではログイン状態だけを確認します。
-     */
     public function authorize(): bool
     {
         return $this->user()->can('create', Invoice::class);
     }
 
     /**
-     * 請求書作成時のバリデーションルールです。
-     *
      * @return array<string, mixed>
      */
     public function rules(): array
@@ -112,10 +104,6 @@ class StoreInvoiceRequest extends FormRequest
         ];
     }
 
-    /**
-     * 通常のルールだけでは検証しにくい、
-     * 複数項目間の整合性を確認します。
-     */
     public function withValidator(Validator $validator): void
     {
         $validator->after(function (Validator $validator): void {
@@ -124,9 +112,6 @@ class StoreInvoiceRequest extends FormRequest
         });
     }
 
-    /**
-     * 小計、消費税、合計金額の整合性を確認します。
-     */
     private function validateAmounts(Validator $validator): void
     {
         if (
@@ -190,8 +175,6 @@ class StoreInvoiceRequest extends FormRequest
     }
 
     /**
-     * バリデーションエラー時に表示する項目名です。
-     *
      * @return array<string, string>
      */
     public function attributes(): array
@@ -210,8 +193,6 @@ class StoreInvoiceRequest extends FormRequest
     }
 
     /**
-     * 独自のエラーメッセージです。
-     *
      * @return array<string, string>
      */
     public function messages(): array

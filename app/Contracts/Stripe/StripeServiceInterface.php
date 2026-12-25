@@ -9,8 +9,6 @@ use Stripe\PaymentIntent;
 interface StripeServiceInterface
 {
     /**
-     * StripeにPaymentIntentを作成する。
-     *
      * @param  array<string, string>  $metadata
      */
     public function createPaymentIntent(
@@ -21,9 +19,6 @@ interface StripeServiceInterface
         string $idempotencyKey,
     ): PaymentIntent;
 
-    /**
-     * 作成済みのPaymentIntentをStripeから取得する。
-     */
     public function retrievePaymentIntent(
         string $paymentIntentId,
     ): PaymentIntent;

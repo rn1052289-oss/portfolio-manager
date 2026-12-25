@@ -6,9 +6,6 @@ namespace App\Services\Stripe;
 
 use App\Models\Payment;
 
-/**
- * 公開請求書ページに表示する、オンライン決済の状態。
- */
 final class InvoiceCheckout
 {
     private function __construct(

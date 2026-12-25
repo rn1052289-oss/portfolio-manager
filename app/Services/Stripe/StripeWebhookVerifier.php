@@ -14,9 +14,6 @@ use Stripe\Webhook;
 final class StripeWebhookVerifier
 {
     /**
-     * Stripe Webhookの署名を検証し、
-     * 検証済みのStripeイベントを返す。
-     *
      * @throws InvalidArgumentException
      * @throws RuntimeException
      * @throws SignatureVerificationException
@@ -30,10 +27,6 @@ final class StripeWebhookVerifier
             'services.stripe.webhook_secret'
         );
 
-        /*
-         * Webhookシークレットが未設定の状態で、
-         * 署名検証を実行しない。
-         */
         if (
             ! is_string($webhookSecret)
             || trim($webhookSecret) === ''
@@ -43,19 +36,12 @@ final class StripeWebhookVerifier
             );
         }
 
-        /*
-         * 空のリクエスト本文はWebhookとして処理しない。
-         */
         if ($payload === '') {
             throw new InvalidArgumentException(
                 'Stripe Webhookのペイロードが空です。'
             );
         }
 
-        /*
-         * Stripe-Signatureヘッダーがなければ、
-         * 正規のStripe Webhookとして検証できない。
-         */
         if (
             ! is_string($signature)
             || trim($signature) === ''
@@ -65,10 +51,6 @@ final class StripeWebhookVerifier
             );
         }
 
-        /*
-         * 生のリクエスト本文、Stripe-Signature、
-         * Webhookシークレットを使って公式SDKで検証する。
-         */
         return Webhook::constructEvent(
             $payload,
             $signature,

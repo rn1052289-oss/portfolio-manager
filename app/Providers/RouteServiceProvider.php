@@ -37,12 +37,6 @@ class RouteServiceProvider extends ServiceProvider
                     ->by('stripe-webhook:'.$request->ip());
             }
 
-            /*
-             * 既存APIのレート制限は変更しない。
-             *
-             * 認証済みの場合はユーザー単位、
-             * 未認証の場合はIPアドレス単位で制限する。
-             */
             return Limit::perMinute(60)
                 ->by($request->user()?->id ?: $request->ip());
         });

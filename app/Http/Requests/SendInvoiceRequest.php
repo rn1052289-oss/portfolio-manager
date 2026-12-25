@@ -8,20 +8,11 @@ use Illuminate\Foundation\Http\FormRequest;
 
 final class SendInvoiceRequest extends FormRequest
 {
-    /**
-     * このリクエストを実行できるユーザーか判定します。
-     *
-     * 請求書を送信できるかどうかはInvoicePolicyで判定し、
-     * ここではログイン状態だけを確認します。
-     */
     public function authorize(): bool
     {
         return $this->user() !== null;
     }
 
-    /**
-     * バリデーション前に入力値を整えます。
-     */
     protected function prepareForValidation(): void
     {
         $this->merge([
@@ -42,8 +33,6 @@ final class SendInvoiceRequest extends FormRequest
     }
 
     /**
-     * 請求書メール送信時のバリデーションルールです。
-     *
      * @return array<string, mixed>
      */
     public function rules(): array
@@ -85,8 +74,6 @@ final class SendInvoiceRequest extends FormRequest
     }
 
     /**
-     * バリデーションエラー時に表示する項目名です。
-     *
      * @return array<string, string>
      */
     public function attributes(): array
@@ -99,8 +86,6 @@ final class SendInvoiceRequest extends FormRequest
     }
 
     /**
-     * 独自のエラーメッセージです。
-     *
      * @return array<string, string>
      */
     public function messages(): array

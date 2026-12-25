@@ -79,10 +79,6 @@
                     </div>
 
                     @if ($tags->count() > 0)
-                        {{-- =========================================
-                        Desktop Table
-                        901px以上で表示
-                        ========================================== --}}
                         <div class="tag-table-wrap">
                             <table class="tag-table">
                                 <thead>
@@ -154,10 +150,6 @@
                             </table>
                         </div>
 
-                        {{-- =========================================
-                        Mobile Cards
-                        900px以下で表示
-                        ========================================== --}}
                         <div class="tag-mobile-list">
                             @foreach ($tags as $tag)
                                 @php

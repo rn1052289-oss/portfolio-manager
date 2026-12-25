@@ -21,8 +21,6 @@ final class ProjectCsvExport
     ) {}
 
     /**
-     * 一覧と同じ条件で絞り込んだ案件を出力する。
-     *
      * @param  array<string, mixed>  $filters
      */
     public function download(User $user, array $filters = []): StreamedResponse

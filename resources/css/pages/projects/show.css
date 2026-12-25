@@ -1,6 +1,4 @@
-/* ==============================
-   Project Show
-============================== */
+/* Project Show */
 
 .project-show-page {
     --project-show-text: #0f172a;
@@ -52,9 +50,7 @@
 
 }
 
-/* ==============================
-   Project Hero
-============================== */
+/* Project Hero */
 
 .project-hero-card {
     padding: 24px;
@@ -114,9 +110,7 @@
     margin: 0;
 }
 
-/* ==============================
-   Project Meta
-============================== */
+/* Project Meta */
 
 .project-meta-pill {
     display: inline-flex;
@@ -149,9 +143,7 @@
     white-space: nowrap;
 }
 
-/* ==============================
-   Project Panel
-============================== */
+/* Project Panel */
 
 .project-panel {
     padding: 20px;
@@ -201,9 +193,7 @@
     line-height: 1.7;
 }
 
-/* ==============================
-   Task Summary
-============================== */
+/* Task Summary */
 
 .project-task-summary .project-panel__header {
     margin-bottom: 16px;
@@ -288,9 +278,7 @@
     transition: width 0.3s ease;
 }
 
-/* ==============================
-   Task Summary Status
-============================== */
+/* Task Summary Status */
 
 .project-task-summary__status-list {
     display: grid;
@@ -365,9 +353,7 @@
     margin-top: 14px;
 }
 
-/* ==============================
-   Related Tasks
-============================== */
+/* Related Tasks */
 
 .project-related-tasks .project-panel__header {
     margin-bottom: 16px;
@@ -487,9 +473,7 @@
     white-space: nowrap;
 }
 
-/* ==============================
-   Task Priority
-============================== */
+/* Task Priority */
 
 .project-task-priority {
     display: inline-flex;
@@ -531,9 +515,7 @@
     color: var(--project-show-primary);
 }
 
-/* ==============================
-   Task Status
-============================== */
+/* Task Status */
 
 .project-task-status {
     display: inline-flex;
@@ -574,9 +556,7 @@
     color: var(--project-show-success);
 }
 
-/* ==============================
-   Related Task Actions
-============================== */
+/* Related Task Actions */
 
 .project-related-tasks__edit-link {
     display: inline-flex;
@@ -655,9 +635,7 @@
     color: var(--project-show-primary-dark);
 }
 
-/* ==============================
-   Related Task Empty State
-============================== */
+/* Related Task Empty State */
 
 .project-related-tasks__empty {
     display: grid;
@@ -698,9 +676,7 @@
     margin-top: 6px;
 }
 
-/* ==============================
-   Project Side
-============================== */
+/* Project Side */
 
 .project-side-card {
     padding: 18px;
@@ -720,9 +696,7 @@
     line-height: 1.6;
 }
 
-/* ==============================
-   Project Cover
-============================== */
+/* Project Cover */
 
 .project-cover {
     position: relative;
@@ -796,9 +770,7 @@
     line-height: 1.5;
 }
 
-/* ==============================
-   Project Tags
-============================== */
+/* Project Tags */
 
 .project-tags {
     display: flex;
@@ -825,9 +797,7 @@
     font-weight: 900;
 }
 
-/* ==============================
-   Project Information
-============================== */
+/* Project Information */
 
 .project-info-list {
     display: grid;
@@ -872,9 +842,7 @@
     overflow-wrap: anywhere;
 }
 
-/* ==============================
-   Buttons
-============================== */
+/* Buttons */
 
 .button--small {
     min-height: 36px;
@@ -902,19 +870,9 @@
     transform: none;
 }
 
-/* ==============================
-   Responsive
-============================== */
+/* Responsive */
 
-/*
-|--------------------------------------------------------------------------
-| ノートPC
-|--------------------------------------------------------------------------
-|
-| 右カラムを縮める。
-| まだ1カラムにはしない。
-|
-*/
+/* ノートPC / 右カラムを縮める。 / まだ1カラムにはしない。 */
 @media (max-width: 1280px) {
     .project-show-layout {
         grid-template-columns:
@@ -947,15 +905,7 @@
     }
 }
 
-/*
-|--------------------------------------------------------------------------
-| タブレット以下
-|--------------------------------------------------------------------------
-|
-| メインと右サイドを1カラム化。
-| 右サイドカード自体は2列。
-|
-*/
+/* タブレット以下 / メインと右サイドを1カラム化。 / 右サイドカード自体は2列。 */
 @media (max-width: 900px) {
     .project-show-layout {
         grid-template-columns: minmax(0, 1fr);
@@ -966,11 +916,7 @@
     }
 }
 
-/*
-|--------------------------------------------------------------------------
-| スマホ
-|--------------------------------------------------------------------------
-*/
+/* スマホ */
 @media (max-width: 760px) {
     .project-hero-card,
     .project-panel,
@@ -1016,11 +962,7 @@
     }
 }
 
-/*
-|--------------------------------------------------------------------------
-| 小型スマホ
-|--------------------------------------------------------------------------
-*/
+/* 小型スマホ */
 @media (max-width: 640px) {
     .project-delete-form,
     .project-delete-form .button {
@@ -1031,9 +973,7 @@
         flex-direction: column;
     }
 
-    /* ==============================
-       Task Summary Mobile
-    ============================== */
+    /* Task Summary Mobile */
 
     .project-task-summary__progress-header {
         flex-direction: column;
@@ -1059,9 +999,7 @@
         width: 100%;
     }
 
-    /* ==============================
-       Detail Cover Mobile
-    ============================== */
+    /* Detail Cover Mobile */
 
     .project-cover--detail .project-cover__fallback-icon {
         width: 36px;
@@ -1074,9 +1012,7 @@
         font-size: 12px;
     }
 
-    /* ==============================
-       Related Tasks Mobile
-    ============================== */
+    /* Related Tasks Mobile */
 
     .project-related-tasks__table-wrap {
         overflow: visible;
@@ -1225,9 +1161,7 @@
     }
 }
 
-/* ==============================
-   Reduced Motion
-============================== */
+/* Reduced Motion */
 
 @media (prefers-reduced-motion: reduce) {
     .project-progress__bar span,

@@ -12,9 +12,6 @@ use Throwable;
 
 class CustomerController extends Controller
 {
-    /**
-     * ログインユーザーが所有する顧客一覧を表示します。
-     */
     public function index()
     {
         $this->authorize('viewAny', Customer::class);
@@ -31,9 +28,6 @@ class CustomerController extends Controller
         );
     }
 
-    /**
-     * 顧客登録画面を表示します。
-     */
     public function create()
     {
         $this->authorize('create', Customer::class);
@@ -41,9 +35,6 @@ class CustomerController extends Controller
         return view('customers.create');
     }
 
-    /**
-     * 顧客と名刺画像を登録します。
-     */
     public function store(
         StoreCustomerRequest $request,
         CustomerBusinessCardService $businessCardService
@@ -62,7 +53,7 @@ class CustomerController extends Controller
         );
 
         /*
-         * 今回Storageへ保存した新画像パスです。
+         * 新しく保存した画像のパス。
          * DB登録に失敗した場合はcleanupします。
          */
         $storedPaths = [];
@@ -102,7 +93,7 @@ class CustomerController extends Controller
         } catch (Throwable $exception) {
             /*
              * DBがrollbackされてもStorageは自動で戻らないため、
-             * 今回保存した新画像だけを削除します。
+             * 新しく保存した画像だけを削除します。
              */
             $businessCardService->deleteMany($storedPaths);
 
@@ -114,9 +105,6 @@ class CustomerController extends Controller
             ->with('success', '顧客を登録しました。');
     }
 
-    /**
-     * 顧客詳細を表示します。
-     */
     public function show(Customer $customer)
     {
         $this->authorize('view', $customer);
@@ -127,9 +115,6 @@ class CustomerController extends Controller
         );
     }
 
-    /**
-     * 顧客編集画面を表示します。
-     */
     public function edit(Customer $customer)
     {
         $this->authorize('update', $customer);
@@ -140,9 +125,6 @@ class CustomerController extends Controller
         );
     }
 
-    /**
-     * 顧客情報と名刺画像を更新します。
-     */
     public function update(
         UpdateCustomerRequest $request,
         Customer $customer,
@@ -171,7 +153,7 @@ class CustomerController extends Controller
         $oldBackPath = $customer->business_card_back_path;
 
         /*
-         * 今回新しく保存した画像パスです。
+         * 新しく保存した画像のパス。
          *
          * DB更新に失敗した場合は、この画像だけを
          * Storageからcleanupします。
@@ -260,9 +242,6 @@ class CustomerController extends Controller
             ->with('success', '顧客情報を更新しました。');
     }
 
-    /**
-     * 顧客を削除します。
-     */
     public function destroy(
         Customer $customer,
         CustomerBusinessCardService $businessCardService
@@ -282,12 +261,6 @@ class CustomerController extends Controller
             $customer->delete();
         });
 
-        /*
-         * DB削除成功後だけStorageを削除します。
-         *
-         * Storage削除失敗時はService内で
-         * warningログのみ記録されます。
-         */
         $businessCardService->deleteMany(
             $businessCardPaths
         );

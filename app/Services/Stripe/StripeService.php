@@ -14,8 +14,6 @@ final class StripeService implements StripeServiceInterface
     private ?StripeClient $client = null;
 
     /**
-     * StripeにPaymentIntentを作成する。
-     *
      * @param  array<string, string>  $metadata
      */
     public function createPaymentIntent(
@@ -47,9 +45,6 @@ final class StripeService implements StripeServiceInterface
         );
     }
 
-    /**
-     * 作成済みのPaymentIntentをStripeから取得する。
-     */
     public function retrievePaymentIntent(
         string $paymentIntentId,
     ): PaymentIntent {

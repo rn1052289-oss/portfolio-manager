@@ -1,6 +1,4 @@
-/* ==============================
-   Tag Page
-============================== */
+/* Tag Page */
 
 .tag-page {
     width: 100%;
@@ -14,9 +12,7 @@
     margin: 0 auto;
 }
 
-/* ==============================
-   Layout
-============================== */
+/* Layout */
 
 .tag-page__layout {
     display: grid;
@@ -58,9 +54,7 @@
     line-height: 1.7;
 }
 
-/* ==============================
-   Form
-============================== */
+/* Form */
 
 .tag-form {
     padding: 22px 20px 20px;
@@ -174,9 +168,7 @@
     color: #0f172a;
 }
 
-/* ==============================
-   Messages
-============================== */
+/* Messages */
 
 .tag-page__success {
     margin: -8px 0 24px;
@@ -189,9 +181,7 @@
     border-radius: 10px;
 }
 
-/* ==============================
-   Tag List
-============================== */
+/* Tag List */
 
 .tag-list-card {
     padding: 16px;
@@ -205,9 +195,7 @@
     margin-bottom: 12px;
 }
 
-/* ==============================
-   Desktop Table
-============================== */
+/* Desktop Table */
 
 .tag-table-wrap {
     width: 100%;
@@ -278,9 +266,7 @@
     background: #eef2ff;
 }
 
-/* ==============================
-   Tag Name
-============================== */
+/* Tag Name */
 
 .tag-table__name,
 .tag-table__name-link {
@@ -321,9 +307,7 @@
     color: #475569;
 }
 
-/* ==============================
-   Count
-============================== */
+/* Count */
 
 .tag-count-link {
     display: inline-flex;
@@ -371,9 +355,7 @@
     white-space: nowrap;
 }
 
-/* ==============================
-   Desktop Actions
-============================== */
+/* Desktop Actions */
 
 .tag-table__actions {
     display: flex;
@@ -428,9 +410,7 @@
     margin: 0;
 }
 
-/* ==============================
-   Mobile Tag Cards
-============================== */
+/* Mobile Tag Cards */
 
 .tag-mobile-list {
     display: none;
@@ -580,17 +560,13 @@
     border-color: #fca5a5;
 }
 
-/* ==============================
-   Pagination
-============================== */
+/* Pagination */
 
 .tag-page__pagination {
     margin-top: 18px;
 }
 
-/* ==============================
-   Empty
-============================== */
+/* Empty */
 
 .tag-empty {
     margin-top: 16px;
@@ -615,9 +591,7 @@
     line-height: 1.7;
 }
 
-/* ==============================
-   Tablet Layout
-============================== */
+/* Tablet Layout */
 
 @media (max-width: 1024px) {
     .tag-page__layout {
@@ -625,10 +599,7 @@
     }
 }
 
-/* ==============================
-   Table -> Cards
-   projects/index.css と同じ切替幅
-============================== */
+/* Table -> Cards / projects/index.css と同じ切替幅 */
 
 @media (max-width: 900px) {
     .tag-table-wrap {
@@ -642,9 +613,7 @@
     }
 }
 
-/* ==============================
-   Mobile
-============================== */
+/* Mobile */
 
 @media (max-width: 640px) {
     .tag-page__inner {
@@ -703,9 +672,7 @@
     }
 }
 
-/* ==============================
-   Small Mobile
-============================== */
+/* Small Mobile */
 
 @media (max-width: 480px) {
     .tag-card__name-link,
@@ -714,9 +681,7 @@
     }
 }
 
-/* ==============================
-   Reduced Motion
-============================== */
+/* Reduced Motion */
 
 @media (prefers-reduced-motion: reduce) {
     .tag-form__button,

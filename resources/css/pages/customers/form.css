@@ -1,6 +1,4 @@
-/* ========================================
-   Customer Form - Shared
-======================================== */
+/* Customer Form - Shared */
 
 .customer-form {
     overflow: hidden;
@@ -49,9 +47,7 @@
     color: #dc2626;
 }
 
-/* ========================================
-   Error Summary
-======================================== */
+/* Error Summary */
 
 .customer-form__error-summary {
     margin: 22px 32px 0;
@@ -77,9 +73,7 @@
     line-height: 1.6;
 }
 
-/* ========================================
-   Sections
-======================================== */
+/* Sections */
 
 .customer-form__sections {
     display: grid;
@@ -120,9 +114,7 @@
     gap: 20px;
 }
 
-/* ========================================
-   Fields
-======================================== */
+/* Fields */
 
 .customer-field {
     min-width: 0;
@@ -219,9 +211,7 @@
     line-height: 1.6;
 }
 
-/* ========================================
-   File Fields
-======================================== */
+/* File Fields */
 
 .customer-field__file {
     display: block;
@@ -267,9 +257,7 @@
     margin-top: 8px;
 }
 
-/* ========================================
-   Actions
-======================================== */
+/* Actions */
 
 .customer-form__actions {
     display: flex;
@@ -347,9 +335,7 @@
     transform: translateY(-1px);
 }
 
-/* ========================================
-   Responsive
-======================================== */
+/* Responsive */
 
 @media (max-width: 768px) {
     .customer-form {

@@ -10,8 +10,6 @@ use Illuminate\Validation\ValidationException;
 class TaskOrderService
 {
     /**
-     * 指定案件に紐づくタスクの並び順を更新する。
-     *
      * @param  array<int, int>  $taskIds
      *
      * @throws ValidationException

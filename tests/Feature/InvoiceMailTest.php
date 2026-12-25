@@ -358,10 +358,6 @@ final class InvoiceMailTest extends TestCase
             Mail::assertSent(
                 InvoiceMail::class,
                 function (InvoiceMail $mail) use ($invoice, $expectedPaymentUrl): bool {
-                    /*
-                     * ループ内で過去に送信した別請求書のMailableは、
-                     * 本文検証を行わずに対象外とします。
-                     */
                     if (! $mail->invoice->is($invoice)) {
                         return false;
                     }
@@ -693,8 +689,6 @@ final class InvoiceMailTest extends TestCase
     }
 
     /**
-     * メール送信に使用する正常な入力値です。
-     *
      * @param  array<string, string>  $overrides
      * @return array<string, string>
      */
@@ -716,8 +710,6 @@ final class InvoiceMailTest extends TestCase
     }
 
     /**
-     * PDF生成に必要な情報が揃った請求書を作成します。
-     *
      * @param  array<string, mixed>  $overrides
      */
     private function createInvoice(

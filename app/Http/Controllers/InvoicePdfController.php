@@ -11,9 +11,6 @@ use Illuminate\Http\Response;
 
 final class InvoicePdfController extends Controller
 {
-    /**
-     * 請求書PDFをブラウザ内で表示します。
-     */
     public function preview(
         Invoice $invoice,
         InvoicePdfService $invoicePdfService
@@ -43,16 +40,10 @@ final class InvoicePdfController extends Controller
             );
     }
 
-    /**
-     * 請求書PDFをファイルとしてダウンロードします。
-     */
     public function download(
         Invoice $invoice,
         InvoicePdfService $invoicePdfService
     ): Response|RedirectResponse {
-        /*
-         * プレビューと同じ所有権ルールを使用します。
-         */
         $this->authorize('view', $invoice);
 
         $missingFields = $invoicePdfService
@@ -73,8 +64,6 @@ final class InvoicePdfController extends Controller
     }
 
     /**
-     * 不足項目を案内して請求書詳細へ戻します。
-     *
      * @param  array<int, string>  $missingFields
      */
     private function redirectWithMissingFields(

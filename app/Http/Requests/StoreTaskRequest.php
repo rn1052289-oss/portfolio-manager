@@ -7,9 +7,6 @@ use Illuminate\Validation\Rule;
 
 class StoreTaskRequest extends FormRequest
 {
-    /**
-     * このリクエストを実行できるユーザーか判定する
-     */
     public function authorize(): bool
     {
         $project = $this->route('project');
@@ -19,9 +16,6 @@ class StoreTaskRequest extends FormRequest
             && $this->user()->can('update', $project);
     }
 
-    /**
-     * タスク登録時のバリデーションルール
-     */
     public function rules(): array
     {
         return [
@@ -62,9 +56,6 @@ class StoreTaskRequest extends FormRequest
         ];
     }
 
-    /**
-     * バリデーションエラーメッセージ
-     */
     public function messages(): array
     {
         return [
@@ -85,9 +76,6 @@ class StoreTaskRequest extends FormRequest
         ];
     }
 
-    /**
-     * フォーム項目名を日本語化する
-     */
     public function attributes(): array
     {
         return [

@@ -15,15 +15,10 @@ use LogicException;
 class TaskFactory extends Factory
 {
     /**
-     * Factoryが対応するModelです。
-     *
      * @var class-string<Task>
      */
     protected $model = Task::class;
 
-    /**
-     * Factoryの追加設定です。
-     */
     public function configure(): static
     {
         return $this->afterMaking(function (Task $task): void {
@@ -49,8 +44,6 @@ class TaskFactory extends Factory
     }
 
     /**
-     * タスクの初期テストデータを定義します。
-     *
      * @return array<string, mixed>
      */
     public function definition(): array
@@ -74,9 +67,6 @@ class TaskFactory extends Factory
         ];
     }
 
-    /**
-     * 指定案件と同じ所有者のタスクを作成します。
-     */
     public function forProject(Project $project): static
     {
         return $this->state(fn (): array => [
@@ -85,9 +75,6 @@ class TaskFactory extends Factory
         ]);
     }
 
-    /**
-     * 未着手状態にします。
-     */
     public function notStarted(): static
     {
         return $this->state(fn (): array => [
@@ -96,9 +83,6 @@ class TaskFactory extends Factory
         ]);
     }
 
-    /**
-     * 進行中状態にします。
-     */
     public function inProgress(): static
     {
         return $this->state(fn (): array => [
@@ -107,9 +91,6 @@ class TaskFactory extends Factory
         ]);
     }
 
-    /**
-     * 完了状態にします。
-     */
     public function completed(): static
     {
         return $this->state(fn (): array => [
@@ -118,9 +99,6 @@ class TaskFactory extends Factory
         ]);
     }
 
-    /**
-     * 優先度を低にします。
-     */
     public function lowPriority(): static
     {
         return $this->state(fn (): array => [
@@ -128,9 +106,6 @@ class TaskFactory extends Factory
         ]);
     }
 
-    /**
-     * 優先度を中にします。
-     */
     public function mediumPriority(): static
     {
         return $this->state(fn (): array => [
@@ -138,9 +113,6 @@ class TaskFactory extends Factory
         ]);
     }
 
-    /**
-     * 優先度を高にします。
-     */
     public function highPriority(): static
     {
         return $this->state(fn (): array => [
@@ -148,9 +120,6 @@ class TaskFactory extends Factory
         ]);
     }
 
-    /**
-     * 指定した期限を設定します。
-     */
     public function dueOn(
         CarbonInterface|string $dueDate
     ): static {
@@ -166,9 +135,6 @@ class TaskFactory extends Factory
         ]);
     }
 
-    /**
-     * 期限なしにします。
-     */
     public function withoutDueDate(): static
     {
         return $this->state(fn (): array => [

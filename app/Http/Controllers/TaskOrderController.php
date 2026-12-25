@@ -9,9 +9,6 @@ use Illuminate\Http\JsonResponse;
 
 class TaskOrderController extends Controller
 {
-    /**
-     * 指定案件に紐づくタスクの並び順を更新する。
-     */
     public function __invoke(
         ReorderTasksRequest $request,
         Project $project,

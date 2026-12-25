@@ -1,6 +1,4 @@
-/* ==============================
-   Tasks Index
-============================== */
+/* Tasks Index */
 
 .task-index-page {
     display: grid;
@@ -33,9 +31,7 @@
     grid-area: project;
 }
 
-/* ==============================
-   Project Card Actions
-============================== */
+/* Project Card Actions */
 
 .task-project-card__actions {
     display: flex;
@@ -94,9 +90,7 @@
     transform: translateY(0);
 }
 
-/* ==============================
-   Flash Message
-============================== */
+/* Flash Message */
 
 .task-index-page > .task-flash {
     grid-area: flash;
@@ -141,9 +135,7 @@
     overflow-wrap: anywhere;
 }
 
-/* ==============================
-   Main Layout
-============================== */
+/* Main Layout */
 
 .task-index-layout {
     display: contents;
@@ -154,9 +146,7 @@
     min-width: 0;
 }
 
-/* ==============================
-   Task List Card
-============================== */
+/* Task List Card */
 
 .task-list-card {
     overflow: hidden;
@@ -182,9 +172,7 @@
     line-height: 1.35;
 }
 
-/* ==============================
-   Task List Header Meta
-============================== */
+/* Task List Header Meta */
 
 .task-list-card__meta {
     display: flex;
@@ -195,9 +183,7 @@
     min-width: 0;
 }
 
-/* ==============================
-   Task Order Status
-============================== */
+/* Task Order Status */
 
 .task-order-status {
     display: inline-flex;
@@ -236,9 +222,7 @@
     color: #dc2626;
 }
 
-/* ==============================
-   Task Count Badge
-============================== */
+/* Task Count Badge */
 
 .task-count-badge {
     display: inline-flex;
@@ -257,9 +241,7 @@
     white-space: nowrap;
 }
 
-/* ==============================
-   Task Table
-============================== */
+/* Task Table */
 
 .task-table-wrap {
     width: 100%;
@@ -336,9 +318,7 @@
     background: #f8fafc;
 }
 
-/* ==============================
-   Task Table Column Width
-============================== */
+/* Task Table Column Width */
 
 /*
  * 1. タスク名
@@ -394,9 +374,7 @@
     text-align: center;
 }
 
-/* ==============================
-   Task Title Cell / Drag Handle
-============================== */
+/* Task Title Cell / Drag Handle */
 
 .task-table__title-cell {
     display: flex;
@@ -451,9 +429,7 @@
     transform: scale(0.96);
 }
 
-/* ==============================
-   Task Table Parts
-============================== */
+/* Task Table Parts */
 
 .task-table__title {
     display: block;
@@ -489,9 +465,7 @@
     white-space: nowrap;
 }
 
-/* ==============================
-   Task Actions
-============================== */
+/* Task Actions */
 
 .task-actions {
     display: flex;
@@ -506,9 +480,7 @@
     margin: 0;
 }
 
-/* ==============================
-   Task Edit Link
-============================== */
+/* Task Edit Link */
 
 .task-edit-link {
     display: inline-flex;
@@ -554,9 +526,7 @@
     transform: translateY(0);
 }
 
-/* ==============================
-   Task Delete Button
-============================== */
+/* Task Delete Button */
 
 .task-delete-button {
     appearance: none;
@@ -604,9 +574,7 @@
     transform: translateY(0);
 }
 
-/* ==============================
-   Priority Badge
-============================== */
+/* Priority Badge */
 
 .task-index-page .priority-badge {
     display: inline-flex;
@@ -640,9 +608,7 @@
     color: #15803d;
 }
 
-/* ==============================
-   Status Badge
-============================== */
+/* Status Badge */
 
 .task-status-badge {
     display: inline-flex;
@@ -676,9 +642,7 @@
     color: #15803d;
 }
 
-/* ==============================
-   Empty State
-============================== */
+/* Empty State */
 
 .task-empty {
     display: grid;
@@ -710,9 +674,7 @@
     margin-top: 20px;
 }
 
-/* ==============================
-   Progress Card
-============================== */
+/* Progress Card */
 
 .task-progress-card {
     grid-area: progress;
@@ -734,9 +696,7 @@
     line-height: 1.4;
 }
 
-/* ==============================
-   Progress Circle
-============================== */
+/* Progress Circle */
 
 .task-progress-circle {
     position: relative;
@@ -788,9 +748,7 @@
     font-weight: 800;
 }
 
-/* ==============================
-   Progress Summary
-============================== */
+/* Progress Summary */
 
 .task-progress-summary {
     display: grid;
@@ -845,9 +803,7 @@
     font-weight: 900;
 }
 
-/* ==============================
-   Tasks Index Responsive
-============================== */
+/* Tasks Index Responsive */
 
 /*
  * ノートPC幅
@@ -1236,9 +1192,7 @@
 }
 }
 
-/* ==============================
-   Reduced Motion
-============================== */
+/* Reduced Motion */
 
 @media (prefers-reduced-motion: reduce) {
     .task-export-button {

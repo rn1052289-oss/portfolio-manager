@@ -9,9 +9,6 @@ use Illuminate\View\View;
 
 class ProfileController extends Controller
 {
-    /**
-     * プロフィール画面を表示する
-     */
     public function show(): View
     {
         $user = auth()->user();
@@ -59,9 +56,6 @@ class ProfileController extends Controller
         ));
     }
 
-    /**
-     * ログインユーザーの事業者プロフィールを保存します。
-     */
     public function updateBusinessProfile(
         UpdateBusinessProfileRequest $request
     ): RedirectResponse {

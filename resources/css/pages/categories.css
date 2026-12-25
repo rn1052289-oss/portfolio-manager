@@ -1,6 +1,4 @@
-/* ==============================
-   Category Page
-============================== */
+/* Category Page */
 
 .category-page {
     width: 100%;
@@ -9,9 +7,7 @@
     margin: 0 auto;
 }
 
-/* ==============================
-   Layout
-============================== */
+/* Layout */
 
 .category-layout {
     display: grid;
@@ -55,9 +51,7 @@
     letter-spacing: -0.02em;
 }
 
-/* ==============================
-   Form
-============================== */
+/* Form */
 
 .category-form {
     display: grid;
@@ -193,9 +187,7 @@
     border-color: #94a3b8;
 }
 
-/* ==============================
-   Desktop Table
-============================== */
+/* Desktop Table */
 
 .category-table-wrap {
     width: 100%;
@@ -267,9 +259,7 @@
     overflow-wrap: anywhere;
 }
 
-/* ==============================
-   Category Name
-============================== */
+/* Category Name */
 
 .category-name {
     display: flex;
@@ -331,9 +321,7 @@
     color: #475569;
 }
 
-/* ==============================
-   Project Count
-============================== */
+/* Project Count */
 
 .category-table__count {
     color: #0f172a;
@@ -386,9 +374,7 @@
     white-space: nowrap;
 }
 
-/* ==============================
-   Desktop Actions
-============================== */
+/* Desktop Actions */
 
 .category-actions {
     display: flex;
@@ -445,9 +431,7 @@
     border-color: #fca5a5;
 }
 
-/* ==============================
-   Mobile Category Cards
-============================== */
+/* Mobile Category Cards */
 
 .category-mobile-list {
     display: none;
@@ -627,9 +611,7 @@
     border-color: #fca5a5;
 }
 
-/* ==============================
-   Empty
-============================== */
+/* Empty */
 
 .category-empty {
     padding: 52px 24px;
@@ -653,9 +635,7 @@
     line-height: 1.7;
 }
 
-/* ==============================
-   Tablet Layout
-============================== */
+/* Tablet Layout */
 
 @media (max-width: 1024px) {
     .category-layout {
@@ -672,10 +652,7 @@
     }
 }
 
-/* ==============================
-   Table -> Cards
-   projects/index.css と同じ切替幅
-============================== */
+/* Table -> Cards / projects/index.css と同じ切替幅 */
 
 @media (max-width: 900px) {
     .category-table-wrap {
@@ -689,9 +666,7 @@
     }
 }
 
-/* ==============================
-   Mobile
-============================== */
+/* Mobile */
 
 @media (max-width: 640px) {
     .category-page {
@@ -743,9 +718,7 @@
     }
 }
 
-/* ==============================
-   Small Mobile
-============================== */
+/* Small Mobile */
 
 @media (max-width: 480px) {
 
@@ -768,9 +741,7 @@
     }
 }
 
-/* ==============================
-   Reduced Motion
-============================== */
+/* Reduced Motion */
 
 @media (prefers-reduced-motion: reduce) {
     .category-name__link,

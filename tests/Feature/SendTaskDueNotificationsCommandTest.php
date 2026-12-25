@@ -16,9 +16,6 @@ class SendTaskDueNotificationsCommandTest extends TestCase
 {
     use RefreshDatabase;
 
-    /**
-     * ドライランでは通知送信と履歴登録を行わないことを確認します。
-     */
     public function test_dry_run_does_not_send_notifications_or_create_histories(): void
     {
         Notification::fake();
@@ -70,9 +67,6 @@ class SendTaskDueNotificationsCommandTest extends TestCase
         );
     }
 
-    /**
-     * 存在しない日付を拒否することを確認します。
-     */
     public function test_it_rejects_an_invalid_date_option(): void
     {
         Notification::fake();
@@ -102,9 +96,6 @@ class SendTaskDueNotificationsCommandTest extends TestCase
         );
     }
 
-    /**
-     * 通常実行で通知し、同じ通知を重複送信しないことを確認します。
-     */
     public function test_it_sends_notifications_and_prevents_duplicate_sends(): void
     {
         Notification::fake();

@@ -20,9 +20,6 @@ final class CreateInvoicePaymentIntentActionTest extends TestCase
 {
     use RefreshDatabase;
 
-    /**
-     * Invoiceの金額と通貨を使ってPaymentIntentとPaymentを作成します。
-     */
     public function test_action_creates_invoice_payment_intent_and_payment(): void
     {
         $invoice = Invoice::factory()
@@ -190,9 +187,6 @@ final class CreateInvoicePaymentIntentActionTest extends TestCase
             $result['payment']->id
         );
 
-        /*
-         * 新しいPaymentIntentは作成していません。
-         */
         $this->assertCount(
             0,
             $fakeStripeService->createPaymentIntentCalls()
@@ -206,9 +200,6 @@ final class CreateInvoicePaymentIntentActionTest extends TestCase
         $this->assertDatabaseCount('payments', 1);
     }
 
-    /**
-     * 下書き請求書ではPaymentIntentを作成しません。
-     */
     public function test_action_rejects_draft_invoice(): void
     {
         $invoice = Invoice::factory()->create();
@@ -243,9 +234,6 @@ final class CreateInvoicePaymentIntentActionTest extends TestCase
         );
     }
 
-    /**
-     * 成功済みPaymentがある請求書では再決済を開始しません。
-     */
     public function test_action_rejects_invoice_with_succeeded_payment(): void
     {
         $invoice = Invoice::factory()
@@ -424,9 +412,6 @@ final class CreateInvoicePaymentIntentActionTest extends TestCase
         return $fake;
     }
 
-    /**
-     * テスト用のPaymentをInvoiceへ紐付けて作成します。
-     */
     private function createPaymentForInvoice(
         Invoice $invoice,
         string $status,
