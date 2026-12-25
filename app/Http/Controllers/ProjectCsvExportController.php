@@ -3,7 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Project;
-use App\Services\ProjectCsvExportService;
+use App\Services\Csv\ProjectCsvExport;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
@@ -14,7 +14,7 @@ class ProjectCsvExportController extends Controller
      */
     public function __invoke(
         Request $request,
-        ProjectCsvExportService $projectCsvExportService
+        ProjectCsvExport $csvExport
     ): StreamedResponse {
         $this->authorize('viewAny', Project::class);
 
@@ -32,7 +32,7 @@ class ProjectCsvExportController extends Controller
             'sort',
         ]);
 
-        return $projectCsvExportService->download(
+        return $csvExport->download(
             $request->user(),
             $filters
         );

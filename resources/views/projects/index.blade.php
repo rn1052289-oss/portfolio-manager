@@ -273,12 +273,7 @@
                                                     </a>
 
                                                     <p class="project-name__code">
-                                                        WEB-{{ str_pad(
-                                $project->id,
-                                4,
-                                '0',
-                                STR_PAD_LEFT
-                            ) }}
+                                                        {{ $project->code() }}
                                                     </p>
                                                 </div>
                                             </div>

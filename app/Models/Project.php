@@ -37,11 +37,19 @@ class Project extends Model
         self::PRIORITY_HIGH,
     ];
 
-    /**
-     * 一括代入を許可するカラムです。
-     *
-     * @var array<int, string>
-     */
+    public const STATUS_LABELS = [
+        'not_started' => '未着手',
+        'in_progress' => '進行中',
+        'completed' => '完了',
+        'paused' => '保留',
+    ];
+
+    public const PRIORITY_LABELS = [
+        self::PRIORITY_HIGH => '高',
+        self::PRIORITY_MEDIUM => '中',
+        self::PRIORITY_LOW => '低',
+    ];
+
     protected $fillable = [
         'user_id',
         'customer_id',
@@ -66,6 +74,14 @@ class Project extends Model
         'start_date' => 'date',
         'deadline' => 'date',
     ];
+
+    /**
+     * 一覧やCSVに表示する案件番号。
+     */
+    public function code(): string
+    {
+        return sprintf('PRJ-%04d', $this->id);
+    }
 
     /**
      * 案件を所有するユーザーです。

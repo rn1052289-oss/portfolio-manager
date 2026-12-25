@@ -188,10 +188,7 @@ class ProjectController extends Controller
 
         $relatedTasks = $project->tasks()
             ->where('user_id', $userId)
-            ->orderBy('sort_order')
-            ->orderByRaw('due_date IS NULL')
-            ->orderBy('due_date')
-            ->orderByDesc('created_at')
+            ->displayOrder()
             ->limit(5)
             ->get();
 

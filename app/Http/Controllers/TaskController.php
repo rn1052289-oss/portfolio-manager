@@ -18,10 +18,7 @@ class TaskController extends Controller
 
         $tasks = $project->tasks()
             ->where('user_id', auth()->id())
-            ->orderBy('sort_order')
-            ->orderByRaw('due_date IS NULL')
-            ->orderBy('due_date')
-            ->orderByDesc('created_at')
+            ->displayOrder()
             ->get();
 
         $totalTasks = $tasks->count();
