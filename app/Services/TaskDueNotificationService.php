@@ -271,7 +271,8 @@ class TaskDueNotificationService
                             function (Builder $userQuery): void {
                                 $userQuery
                                     ->whereNotNull('email')
-                                    ->where('email', '<>', '');
+                                    ->where('email', '<>', '')
+                                    ->whereNotNull('email_verified_at');
                             }
                         );
                 }

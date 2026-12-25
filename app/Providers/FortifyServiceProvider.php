@@ -9,6 +9,7 @@ use App\Actions\Fortify\UpdateUserProfileInformation;
 use App\Http\Responses\PasswordResetLinkResponse;
 use App\Models\User;
 use Illuminate\Auth\Notifications\ResetPassword;
+use Illuminate\Auth\Notifications\VerifyEmail;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -32,6 +33,7 @@ class FortifyServiceProvider extends ServiceProvider
         Fortify::registerView(fn () => view('auth.register'));
         Fortify::requestPasswordResetLinkView(fn () => view('auth.forgot-password'));
         Fortify::resetPasswordView(fn (Request $request) => view('auth.reset-password', ['request' => $request]));
+        Fortify::verifyEmailView(fn () => view('auth.verify-email'));
         Fortify::confirmPasswordView(fn () => view('auth.confirm-password'));
 
         Fortify::createUsersUsing(CreateNewUser::class);
@@ -39,9 +41,19 @@ class FortifyServiceProvider extends ServiceProvider
         Fortify::updateUserPasswordsUsing(UpdateUserPassword::class);
         Fortify::resetUserPasswordsUsing(ResetUserPassword::class);
 
+        // 名前は登録者が自由に決められるため、本人確認前のアドレスへ届くメールには載せない。
+        VerifyEmail::toMailUsing(fn (User $user, string $url): MailMessage => (new MailMessage)
+            ->subject('メールアドレスの確認')
+            ->greeting('メールアドレスの確認をお願いします')
+            ->line('下のボタンを押すと、確認が完了します。')
+            ->action('メールアドレスを確認する', $url)
+            ->line('このリンクの有効期限は'.config('auth.verification.expire', 60).'分です。')
+            ->line('お心当たりがない場合は、このメールを破棄してください。')
+            ->salutation('ClientWork Manager'));
+
         ResetPassword::toMailUsing(fn (User $user, string $token): MailMessage => (new MailMessage)
             ->subject('パスワード再設定のご案内')
-            ->greeting($user->name.' 様')
+            ->greeting('パスワード再設定のご案内')
             ->line('パスワード再設定の申し込みを受け付けました。下のボタンから新しいパスワードを設定してください。')
             ->action('パスワードを再設定する', route('password.reset', ['token' => $token, 'email' => $user->email]))
             ->line('このリンクの有効期限は'.config('auth.passwords.users.expire').'分です。')

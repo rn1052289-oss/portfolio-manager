@@ -116,6 +116,7 @@ Route::middleware('auth')->group(function () {
         });
 
     Route::controller(InvoiceMailController::class)
+        ->middleware('verified')
         ->prefix('invoices/{invoice}/mail')
         ->name('invoices.mail.')
         ->group(function (): void {
