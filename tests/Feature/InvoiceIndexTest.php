@@ -190,4 +190,16 @@ final class InvoiceIndexTest extends TestCase
                 }
             );
     }
+
+    public function test_invoice_can_be_created_from_the_list_and_the_project(): void
+    {
+        $project = Project::factory()->create();
+
+        $this->actingAs($project->user)
+            ->get(route('invoices.index'))
+            ->assertSee(route('invoices.create'));
+
+        $this->get(route('projects.show', $project))
+            ->assertSee(route('invoices.create', ['project_id' => $project->id]));
+    }
 }

@@ -59,6 +59,10 @@
                         </div>
 
                         <div class="project-hero-card__actions">
+                            <a href="{{ route('invoices.create', ['project_id' => $project->id]) }}" class="button button--secondary button--small">
+                                請求書を作成
+                            </a>
+
                             <a href="{{ route('projects.edit', $project) }}" class="button button--secondary button--small">
                                 編集
                             </a>

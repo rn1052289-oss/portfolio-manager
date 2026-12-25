@@ -4,6 +4,12 @@
 @section('page-title', '請求書管理')
 @section('page-description', '案件ごとの請求金額、発行日、支払期限、入金状況を確認できます。')
 
+@section('page-actions')
+    <a href="{{ route('invoices.create') }}" class="button button--primary">
+        請求書を作成
+    </a>
+@endsection
+
 @section('content')
     <section class="invoice-index">
         @if (session('success'))
@@ -58,6 +64,10 @@
                 <p class="invoice-empty__text">
                     請求書を作成すると、案件ごとの請求金額、発行日、支払期限、入金状況を管理できます。
                 </p>
+
+                <a href="{{ route('invoices.create') }}" class="button button--primary">
+                    最初の請求書を作成
+                </a>
             </div>
         @else
             @php
