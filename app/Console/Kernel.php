@@ -13,6 +13,12 @@ class Kernel extends ConsoleKernel
     protected function schedule(Schedule $schedule): void
     {
         $schedule
+            ->command('invoices:mark-overdue')
+            ->dailyAt('00:05')
+            ->timezone(config('app.timezone'))
+            ->withoutOverlapping(60);
+
+        $schedule
             ->command('tasks:send-due-notifications')
             ->name('tasks:send-due-notifications-daily')
             ->dailyAt('09:00')
